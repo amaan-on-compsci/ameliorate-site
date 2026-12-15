@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ameliorate · Stay close to the people you love</title>
+  <meta name="description" content="Ameliorate quietly remembers who you haven't talked to in a while. Say hi, check them off, and they drift to the back of the line. Private, local, and calm.">
+  <meta name="theme-color" content="#050914" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#EDF3FA" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="Ameliorate">
+  <meta property="og:description" content="A calm, private app for staying close to the people you care about.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Fraunces_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Ameliorate home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+        Ameliorate
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="hide-sm" href="#how">How it works</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Shared brand mark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="markSun" cx="38%" cy="34%" r="70%">
+        <stop offset="0" stop-color="#E6F7FF"/><stop offset="0.45" stop-color="#5CA3DB"/><stop offset="1" stop-color="#1D4F86"/>
+      </radialGradient>
+      <radialGradient id="markPlanet" cx="35%" cy="30%" r="70%">
+        <stop offset="0" stop-color="#E8FFFB"/><stop offset="1" stop-color="#2BB5A3"/>
+      </radialGradient>
+      <symbol id="mark" viewBox="0 0 64 64">
+        <ellipse cx="32" cy="33" rx="27" ry="11" fill="none" stroke="#5CE1E6" stroke-opacity="0.6" stroke-width="2.4" transform="rotate(-18 32 33)"/>
+        <circle cx="32" cy="33" r="12" fill="url(#markSun)"/>
+        <circle cx="55" cy="24.5" r="5.5" fill="url(#markPlanet)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow rise">Private · calm · on your phone</span>
+        <h1 class="rise d1">Stay close to the people <em>you love.</em></h1>
+        <p class="lead rise d2">Ameliorate quietly remembers who you haven't talked to in a while. Say hi, check them off, and they drift to the back of the line.</p>
+        <div class="actions rise d3">
+          <span class="btn btn-primary" aria-disabled="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z"/></svg>
+            Google Play <span class="soon">Soon</span>
+          </span>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <div class="orbit-art rise d2" aria-hidden="true">
+        <svg id="orbit" viewBox="0 70 460 320">
+          <defs>
+            <radialGradient id="core" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#3D82B8" stop-opacity="0.45"/><stop offset="1" stop-color="#3D82B8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="sun" cx="38%" cy="32%" r="72%">
+              <stop offset="0" stop-color="#F2FAFF"/><stop offset="0.4" stop-color="#7DB8E6"/><stop offset="1" stop-color="#1D4F86"/>
+            </radialGradient>
+            <radialGradient id="o1" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#E9FEFF"/><stop offset="1" stop-color="#2AAFB5"/></radialGradient>
+            <radialGradient id="o2" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#FFE9E0"/><stop offset="1" stop-color="#E0603B"/></radialGradient>
+            <radialGradient id="o3" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#F3EBFF"/><stop offset="1" stop-color="#7E57D9"/></radialGradient>
+            <radialGradient id="o4" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#E6FFF4"/><stop offset="1" stop-color="#25B47D"/></radialGradient>
+            <radialGradient id="o5" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#FFF6DD"/><stop offset="1" stop-color="#D9A21E"/></radialGradient>
+            <radialGradient id="o6" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#FFE6EF"/><stop offset="1" stop-color="#D9467A"/></radialGradient>
+            <path id="r1" d="M 144 230 a 86 36 0 1 0 172 0 a 86 36 0 1 0 -172 0"/>
+            <path id="r2" d="M 90 230 a 140 58 0 1 0 280 0 a 140 58 0 1 0 -280 0"/>
+            <path id="r3" d="M 30 230 a 200 84 0 1 0 400 0 a 200 84 0 1 0 -400 0"/>
+          </defs>
+
+          <circle cx="230" cy="230" r="200" fill="url(#core)"/>
+          <g fill="none" style="stroke: var(--orbit)" stroke-width="1.3" stroke-dasharray="5 6">
+            <use href="#r1"/><use href="#r2"/><use href="#r3"/>
+          </g>
+
+          <circle cx="230" cy="230" r="30" fill="url(#sun)"/>
+
+          <!-- Inner ring: due soon. Outer rings: recently checked off. -->
+          <circle r="15" fill="url(#o1)"><animateMotion dur="26s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+          <circle r="13" fill="url(#o2)"><animateMotion dur="26s" begin="-13s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+          <circle r="12" fill="url(#o3)"><animateMotion dur="40s" begin="-6s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+          <circle r="12" fill="url(#o4)"><animateMotion dur="40s" begin="-26s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+          <circle r="10" fill="url(#o5)"><animateMotion dur="58s" begin="-10s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+          <circle r="10" fill="url(#o6)"><animateMotion dur="58s" begin="-31s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+          <circle r="9" fill="url(#o1)" opacity="0.8"><animateMotion dur="58s" begin="-48s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+        </svg>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three small steps</h2>
+          <p>No feeds, no streak guilt. Just a gentle memory for the people who matter.</p>
+        </div>
+        <div class="steps">
+          <article class="card step">
+            <div class="num">1</div>
+            <h3>Add people to circles</h3>
+            <p>Each circle has its own pace, like family every few days or old friends every couple of weeks. Import from your contacts in a few taps.</p>
+          </article>
+          <article class="card step">
+            <div class="num">2</div>
+            <h3>See who's due today</h3>
+            <p>The people you haven't talked to longest float closest. Tap one to see your notes and the little things you wanted to follow up on.</p>
+          </article>
+          <article class="card step">
+            <div class="num">3</div>
+            <h3>Talk, then check them off</h3>
+            <p>Logging a hello earns bond XP and sends them to the back of the line, so the next person gets their turn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built to stay out of <em>your way</em></h2>
+        </div>
+        <div class="features">
+          <article class="card feature">
+            <div class="icon" style="background: rgba(94, 234, 212, 0.14); color: var(--calm)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
+            </div>
+            <h3>Check-offs that feel good</h3>
+            <p>Every hello gets a small moment of its own.</p>
+            <ul>
+              <li>Bond XP and levels that grow with each conversation</li>
+              <li>See exactly where they land in the line, and when they're next</li>
+              <li>A weekly goal for how many people you reach</li>
+            </ul>
+          </article>
+          <article class="card feature">
+            <div class="icon" style="background: rgba(92, 163, 219, 0.16); color: var(--accent)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <h3>Notifications that know when to be quiet</h3>
+            <p>Pick a style from Off to Attentive, or tune every detail.</p>
+            <ul>
+              <li>Only nudges on days someone is actually due</li>
+              <li>Goes quiet once you've checked someone off</li>
+              <li>Learns when you usually reach out, and no names on your lock screen</li>
+            </ul>
+          </article>
+          <article class="card feature">
+            <div class="icon" style="background: rgba(255, 151, 112, 0.15); color: var(--warm)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+            </div>
+            <h3>Logging that mostly does itself</h3>
+            <p>Less tapping, same memory.</p>
+            <ul>
+              <li>An end-of-day check-off: tick everyone you talked to at once</li>
+              <li>Call or text from the app and it's logged for you, with undo</li>
+              <li>Recurring auto-log for people you see on a routine</li>
+            </ul>
+          </article>
+          <article class="card feature">
+            <div class="icon" style="background: rgba(179, 136, 255, 0.15); color: var(--violet)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </div>
+            <h3>Private by design</h3>
+            <p>Your relationships are nobody's business but yours.</p>
+            <ul>
+              <li>No account, no servers, no analytics, no ads</li>
+              <li>Optional Face ID or fingerprint lock</li>
+              <li>Export a backup file whenever you like</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap narrow">
+        <div class="card privacy-band">
+          <h2>Everything stays <em>on your phone.</em></h2>
+          <p class="lead" style="margin-inline:auto; max-width: 46ch;">Ameliorate has nothing to sync to and no one to sell to. When you delete the app, your data goes with it.</p>
+          <div class="pills">
+            <span class="pill">No account</span>
+            <span class="pill">No tracking</span>
+            <span class="pill">No ads</span>
+            <span class="pill">Works offline</span>
+          </div>
+          <p style="margin: 26px 0 0"><a href="privacy.html">Read the privacy policy</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <h2>Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does Ameliorate read my messages or call history?</summary>
+            <p>No. It never sees your texts or calls. You tell it when you've talked to someone, or turn on auto-logging for the times you tap Call or Text inside the app.</p>
+          </details>
+          <details>
+            <summary>Is it free?</summary>
+            <p>Yes. There are no ads and no subscriptions. If it helps, you can optionally support its upkeep with a coffee.</p>
+          </details>
+          <details>
+            <summary>Will it nag me?</summary>
+            <p>Not unless you want it to. Notifications start off, and even the most attentive setting caps how many you get, skips days when nobody is due, and respects your quiet hours and quiet days.</p>
+          </details>
+          <details>
+            <summary>Is there an iPhone version?</summary>
+            <p>Android comes first. An iPhone version is planned.</p>
+          </details>
+          <details>
+            <summary>How do I move my data to a new phone?</summary>
+            <p>Export a backup from Settings, move the file however you like, and restore it on the new phone.</p>
+          </details>
+          <details>
+            <summary>How do I delete my data?</summary>
+            <p>Everything lives in the app on your phone, so deleting the app deletes your data. You can also remove people one at a time or in bulk from the People tab.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Ameliorate</span>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="https://buymeacoffee.com/amaan0xb81e" rel="noopener">Support</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Respect reduced motion for the orbiting people.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.getElementById('orbit')?.pauseAnimations();
+    }
+  </script>
+</body>
+</html>
