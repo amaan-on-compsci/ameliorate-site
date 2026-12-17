@@ -4,7 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Ameliorate</title>
-  <meta name="description" content="Ameliorate collects nothing. Everything you enter stays on your phone.">
+  <meta name="description" content="How Ameliorate stores your contacts and notes, what happens when you export or restore, and how to remove your data.">
+  <meta property="og:title" content="Privacy Policy · Ameliorate">
+  <meta property="og:description" content="How contacts, reminders, backups and deletion work in Ameliorate.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://amaan-on-compsci.github.io/ameliorate-site/privacy.html">
+  <meta property="og:url" content="https://amaan-on-compsci.github.io/ameliorate-site/privacy.html">
+  <meta property="og:image" content="https://amaan-on-compsci.github.io/ameliorate-site/share.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Ameliorate. Stay close to the people who matter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://amaan-on-compsci.github.io/ameliorate-site/share.png">
   <meta name="theme-color" content="#050914" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#EDF3FA" media="(prefers-color-scheme: light)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,28 +46,33 @@
 
   <main class="wrap narrow doc">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated 15 December 2026</p>
+    <p class="updated">Last updated 17 December 2026</p>
 
     <div class="card summary">
-      <p style="margin:0"><strong>The short version:</strong> Ameliorate collects nothing. There are no accounts, servers, analytics, ads, or trackers. Everything you enter stays on your phone, and the developer never receives it.</p>
+      <p style="margin:0"><strong>Ameliorate keeps your records in a database on your phone.</strong> The app does not send them to the developer. Your phone may back them up, and you can choose to export a copy.</p>
     </div>
 
-    <h2>What we collect</h2>
-    <p>Nothing. Ameliorate has no accounts, no servers, no analytics, no advertising, and no tracking. The developer never receives your data.</p>
-
-    <h2>What stays on your device</h2>
-    <p>Everything you enter (people, circles, notes, check-ins, reminders, and settings) is stored only in a local database on your phone. It is removed when you delete the app.</p>
+    <h2>What the app stores</h2>
+    <p>Ameliorate saves your people, circles, notes, check-ins, plans, reminders and settings locally. There are no Ameliorate accounts, servers, analytics, ads or trackers.</p>
 
     <h2>Permissions and why they are used</h2>
     <ul>
-      <li><strong>Contacts (read only):</strong> used only when you choose to import people from your phone. Only the name, phone number, email, and birthday of the contacts you pick are copied into the app, and they stay on your device.</li>
-      <li><strong>Notifications:</strong> used to show reminders that are scheduled locally on your phone. No push service is involved, and by default notifications do not show people's names.</li>
-      <li><strong>Biometrics (Face ID / fingerprint):</strong> used only if you turn on the app lock. Verification is handled by your phone's operating system; Ameliorate never sees your biometric data.</li>
-      <li><strong>Photos:</strong> used only if you choose a photo for a contact's avatar. The image stays on your device.</li>
+      <li><strong>Contacts.</strong> If you allow access, Ameliorate can read your address book to show a list for import. It saves the people you choose, including available names, phone numbers, email addresses and birthdays. It does not edit your phone contacts.</li>
+      <li><strong>Notifications.</strong> Reminders are scheduled on your phone. Names are hidden by default. If you turn names on, your lock screen may show them.</li>
+      <li><strong>App lock.</strong> If you turn it on, your phone handles identity checks. Ameliorate does not receive your fingerprint or face data.</li>
+      <li><strong>Photos.</strong> If you choose a picture for someone, Ameliorate stores a reference to it. The picture itself may need to be selected again after a transfer.</li>
     </ul>
 
-    <h2>Backups</h2>
-    <p>If you export a backup, the app creates a file and hands it to your phone's share sheet. Where that file goes (for example, a cloud drive or a message) is your choice and is governed by that service's privacy policy.</p>
+    <h2 id="backups">Backups and transfers</h2>
+    <p><strong>Phone backups.</strong> Depending on your app version, device and settings, Android may back up your app data to your Google account or copy it during a phone transfer. Check the backup settings on your phone to manage these copies.</p>
+    <p><strong>Manual exports.</strong> In Settings → Privacy and backup, Export JSON creates a readable file with your contacts, notes, activity and settings. Anyone who can read the file can see those details. Keep it private. If you choose a storage or sharing service, its privacy policy applies.</p>
+    <p><strong>Restoring.</strong> Restore JSON replaces the records currently in the app with those in the file you choose. Export your current records first if you want to keep them.</p>
+
+    <h2 id="deletion">Removing your data</h2>
+    <p>Records remain in the app until you delete or replace them. Archiving a person keeps the record. Clearing app storage or uninstalling removes the local database. Delete exported files separately and check your device backup settings for other copies.</p>
+
+    <h2>Calls and messages</h2>
+    <p>When you start a call or message, Ameliorate passes the number and any draft text to your chosen app or service. For WhatsApp, the number and draft can be part of the link that opens the service, even before you send a message. Ameliorate does not read your call history or inbox.</p>
 
     <h2>External links</h2>
     <p>The optional "support" link opens Buy Me a Coffee in your browser. Anything you do there is covered by Buy Me a Coffee's privacy policy.</p>
@@ -65,7 +81,7 @@
     <p>This site is a static page hosted on GitHub Pages. It uses no cookies, analytics, or third-party fonts or scripts. GitHub may process basic technical information (such as your IP address) to serve the page, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</p>
 
     <h2>Children</h2>
-    <p>Ameliorate can be used by people of all ages, including children. It collects no personal information from anyone, children included: there are no accounts, ads, analytics or tracking, and everything stays on the device. Parents or guardians with questions can reach the developer using the contact below.</p>
+    <p>Ameliorate can be used by people of all ages, including children. The app does not send children’s records to the developer. The same storage, backup and sharing choices described above apply to all ages. Parents or guardians can use the contact below with questions.</p>
 
     <h2>Changes</h2>
     <p>If this policy changes, the updated version will be published at this address with a new date.</p>

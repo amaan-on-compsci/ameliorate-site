@@ -7,9 +7,17 @@
   <meta name="description" content="Ameliorate quietly remembers who you haven't talked to in a while. Say hi, check them off, and they drift to the back of the line. Private, local, and calm.">
   <meta name="theme-color" content="#050914" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#EDF3FA" media="(prefers-color-scheme: light)">
-  <meta property="og:title" content="Ameliorate">
+  <meta property="og:title" content="Ameliorate · Stay close to the people you love">
   <meta property="og:description" content="A calm, private app for staying close to the people you care about.">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://amaan-on-compsci.github.io/ameliorate-site/">
+  <meta property="og:url" content="https://amaan-on-compsci.github.io/ameliorate-site/">
+  <meta property="og:image" content="https://amaan-on-compsci.github.io/ameliorate-site/share.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Ameliorate. Stay close to the people who matter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://amaan-on-compsci.github.io/ameliorate-site/share.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Fraunces_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -153,7 +161,7 @@
             <ul>
               <li>Only nudges on days someone is actually due</li>
               <li>Goes quiet once you've checked someone off</li>
-              <li>Learns when you usually reach out, and no names on your lock screen</li>
+              <li>Uses your usual timing and hides names by default</li>
             </ul>
           </article>
           <article class="card feature">
@@ -164,7 +172,7 @@
             <p>Less tapping, same memory.</p>
             <ul>
               <li>An end-of-day check-off: tick everyone you talked to at once</li>
-              <li>Call or text from the app and it's logged for you, with undo</li>
+              <li>Turn on automatic logging for calls and texts, with undo</li>
               <li>Recurring auto-log for people you see on a routine</li>
             </ul>
           </article>
@@ -187,8 +195,8 @@
     <section>
       <div class="wrap narrow">
         <div class="card privacy-band">
-          <h2>Everything stays <em>on your phone.</em></h2>
-          <p class="lead" style="margin-inline:auto; max-width: 46ch;">Ameliorate has nothing to sync to and no one to sell to. When you delete the app, your data goes with it.</p>
+          <h2>Your notes are <em>yours.</em></h2>
+          <p class="lead" style="margin-inline:auto; max-width: 46ch;">Ameliorate saves your notes on your phone. There’s no account or sync service. You can export a copy, and your phone’s backup settings may also apply.</p>
           <div class="pills">
             <span class="pill">No account</span>
             <span class="pill">No tracking</span>
@@ -224,11 +232,12 @@
           </details>
           <details>
             <summary>How do I move my data to a new phone?</summary>
-            <p>Export a backup from Settings, move the file however you like, and restore it on the new phone.</p>
+            <p>On your old phone, go to <strong>Settings → Privacy and backup → Export JSON</strong>. Save the file somewhere private. It contains readable contact details and notes.</p>
+            <p>On the new phone, choose <strong>Restore JSON</strong> on the same screen. Restoring replaces existing data, so save a separate copy first if you’ve already used the new phone. Check your people and notes before erasing the old phone. You may need to choose photos again.</p>
           </details>
           <details>
             <summary>How do I delete my data?</summary>
-            <p>Everything lives in the app on your phone, so deleting the app deletes your data. You can also remove people one at a time or in bulk from the People tab.</p>
+            <p>To remove a person, use the People tab. To erase local app data on Android, clear the app’s storage or uninstall it. Delete any exported files separately and check your <a href="privacy.html#backups">device backups</a>.</p>
           </details>
         </div>
       </div>
