@@ -3,11 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Ameliorate</title>
+  <title>Test Ameliorate on Android</title>
   <meta name="description" content="Help test Ameliorate, a quiet app for staying close to the people who matter, before it launches.">
   <meta name="theme-color" content="#130F14" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FAF4EC" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://amaan-on-compsci.github.io/ameliorate-site/join/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Who do you miss? · Test Ameliorate on Android">
+  <meta property="og:description" content="Try Ameliorate on Android for two weeks. Request an invite and tell me where you get stuck.">
+  <meta property="og:url" content="https://amaan-on-compsci.github.io/ameliorate-site/join/">
+  <meta property="og:image" content="https://amaan-on-compsci.github.io/ameliorate-site/join/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Who do you miss? Three flowers orbit beside an invitation to try Ameliorate on Android for two weeks.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://amaan-on-compsci.github.io/ameliorate-site/join/share.png">
+  <meta name="twitter:image:alt" content="Ameliorate’s two-week Android test invitation with three flowers.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <script src="../site.js" defer></script>
@@ -43,7 +54,13 @@
 
   <div class="actions">
     <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
+    <button type="button" id="copy-test" class="jump" hidden>
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+      Copy test page link
+    </button>
   </div>
+  <p id="copy-status" role="status" class="small"></p>
+  <input id="test-link" aria-label="Test page link" type="url" readonly hidden>
   <p class="small">No email app? Write to <span class="email">hello@amaan0xb81e.com</span>. I’ll add your Play address to the Google Play tester list and send you the link.</p>
   <h2 id="iphone">On iPhone?</h2>
   <p>iPhone testing hasn’t opened yet. I can email you when it does.</p>

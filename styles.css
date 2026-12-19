@@ -332,6 +332,18 @@ li::marker { color: var(--pink) }
 .summary { margin-block: 1.5rem 2rem; padding: 1.15rem 1.4rem; border-left: 3px solid var(--pink); background: var(--wash) }
 .updated,.small { font-size: .92rem; color: var(--muted) }
 .email { color: var(--text); user-select: all }
+#copy-status:empty { display: none }
+#test-link {
+  display: block;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  font: inherit;
+  width: 100%;
+  padding: .6rem;
+  margin-block: .65rem;
+}
 
 @media (max-width: 1100px) {
   .wrap { width: 90% }

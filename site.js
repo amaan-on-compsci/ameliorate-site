@@ -24,3 +24,27 @@ themeButton.addEventListener('click', () => {
   try { sessionStorage.setItem('ameliorate-scheme', choice); } catch {}
   applyTheme();
 });
+
+// Always copy the public invitation. A personal email draft, hash or query
+// in the address bar should never accompany a forwarded test page.
+const copyTest = document.getElementById('copy-test');
+if (copyTest) {
+  const status = document.getElementById('copy-status');
+  const manual = document.getElementById('test-link');
+  const address = document.querySelector('link[rel="canonical"]').href;
+  copyTest.hidden = false;
+  copyTest.addEventListener('click', async () => {
+    manual.hidden = true;
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = 'Test page link copied.';
+    } catch {
+      manual.value = address;
+      manual.hidden = false;
+      status.textContent = 'Copy the selected link below.';
+      manual.focus();
+      manual.select();
+    }
+  });
+}
