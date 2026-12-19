@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ameliorate · Stay close to the people you love</title>
-  <meta name="description" content="Ameliorate quietly remembers who you haven't talked to in a while. Say hi, check them off, and they drift to the back of the line. Private, local, and calm.">
-  <meta name="theme-color" content="#050914" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#EDF3FA" media="(prefers-color-scheme: light)">
+  <meta name="description" content="A short daily list of people to reach out to, with the little things you wanted to ask them. Your notes stay on your phone.">
+  <meta name="theme-color" content="#130F14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FAF4EC" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="Ameliorate · Stay close to the people you love">
   <meta property="og:description" content="A calm, private app for staying close to the people you care about.">
   <meta property="og:type" content="website">
@@ -19,201 +19,250 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://amaan-on-compsci.github.io/ameliorate-site/share.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/Fraunces_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="preview.js" defer></script>
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="Ameliorate home">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
-        Ameliorate
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <a class="hide-sm" href="#how">How it works</a>
-        <a class="hide-sm" href="#faq">FAQ</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav wrap">
+    <a class="brand" href="./" aria-label="Ameliorate home">
+      <img src="./favicon.svg" width="44" height="44" alt="">
+      Ameliorate
+    </a>
+    <nav aria-label="Main">
+      <a href="./#how">How it works</a>
+      <a href="./#faq">FAQ</a>
+      <a href="./privacy.html">Privacy</a>
+      <button class="theme" hidden aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
+      </button>
+    </nav>
   </header>
-
-  <!-- Shared brand mark -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- The app’s Herbarium petals and botanical linework, reused at several scales. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="defs">
     <defs>
-      <radialGradient id="markSun" cx="38%" cy="34%" r="70%">
-        <stop offset="0" stop-color="#E6F7FF"/><stop offset="0.45" stop-color="#5CA3DB"/><stop offset="1" stop-color="#1D4F86"/>
-      </radialGradient>
-      <radialGradient id="markPlanet" cx="35%" cy="30%" r="70%">
-        <stop offset="0" stop-color="#E8FFFB"/><stop offset="1" stop-color="#2BB5A3"/>
-      </radialGradient>
-      <symbol id="mark" viewBox="0 0 64 64">
-        <ellipse cx="32" cy="33" rx="27" ry="11" fill="none" stroke="#5CE1E6" stroke-opacity="0.6" stroke-width="2.4" transform="rotate(-18 32 33)"/>
-        <circle cx="32" cy="33" r="12" fill="url(#markSun)"/>
-        <circle cx="55" cy="24.5" r="5.5" fill="url(#markPlanet)"/>
-      </symbol>
+      <linearGradient id="coral" x1="4%" y1="14%" x2="88%" y2="100%">
+        <stop stop-color="#fff4d6"/><stop offset=".28" stop-color="#ffb5a4"/>
+        <stop offset=".58" stop-color="#ef806c"/><stop offset="1" stop-color="#9c484d"/>
+      </linearGradient>
+      <linearGradient id="fern" x1="4%" y1="14%" x2="88%" y2="100%">
+        <stop stop-color="#fff8df"/><stop offset=".28" stop-color="#a3e2bf"/>
+        <stop offset=".58" stop-color="#5ec29a"/><stop offset="1" stop-color="#296158"/>
+      </linearGradient>
+      <linearGradient id="honey" x1="4%" y1="14%" x2="88%" y2="100%">
+        <stop stop-color="#fff8df"/><stop offset=".28" stop-color="#ffdc95"/>
+        <stop offset=".58" stop-color="#eeb250"/><stop offset="1" stop-color="#a96334"/>
+      </linearGradient>
+      <linearGradient id="foliage" x2=".8" y2="1">
+        <stop stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--leaf)" stop-opacity=".06"/>
+      </linearGradient>
+      <linearGradient id="wire">
+        <stop stop-color="var(--warm)"/><stop offset=".5" stop-color="var(--pink)" stop-opacity=".35"/>
+        <stop offset="1" stop-color="var(--gold)"/>
+      </linearGradient>
+      <g id="twig">
+        <path d="M0 0Q-3-46 44-80M7-32Q0-49-9-54M16-48Q30-60 50-54" stroke="var(--leaf)" stroke-width=".9" fill="none"/>
+        <path d="M1-12Q-29-25-20-51Q0-36 1-12M4-24Q14-46 40-40Q31-22 4-24M19-53Q6-77 22-86Q29-67 19-53M31-68Q39-92 64-86Q55-70 31-68" fill="url(#foliage)"/>
+        <circle cx="51" cy="-54" r="2.2" fill="var(--gold)"/><circle cx="-9" cy="-54" r="2.6" fill="var(--warm)"/>
+      </g>
+      <path id="petal" d="M0 0 C-28-23-18-52 0-52 C26-51 21-18 0 0Z"/>
+      <g id="five">
+        <use href="#petal"/><use href="#petal" transform="rotate(72) scale(1.04)"/>
+        <use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216) scale(.94)"/>
+        <use href="#petal" transform="rotate(288)"/>
+      </g>
+      <g id="bloom" stroke="#fff8ef" stroke-opacity=".65" stroke-width=".9">
+        <use href="#five"/><use href="#five" transform="rotate(36) scale(.97)"/>
+        <use href="#five" transform="rotate(15) scale(.68)" fill="#fff3df" fill-opacity=".43"/>
+        <circle r="17" fill="currentColor"/>
+      </g>
+      <g id="lines" stroke="url(#wire)" fill="none" stroke-width=".95">
+        <ellipse rx="149" ry="53" transform="rotate(-13)"/>
+        <ellipse rx="118" ry="71" transform="rotate(17)" opacity=".74"/>
+        <ellipse rx="134" ry="64" transform="rotate(-22)" stroke-dasharray="1 5"/>
+      </g>
+      <g id="orbit">
+        <use href="#lines" transform="translate(180 90)"/>
+        <use href="#twig" transform="translate(38 118) rotate(-20) scale(.94)"/>
+        <use href="#twig" transform="translate(310 55) rotate(151) scale(.84)"/>
+        <g fill="var(--gold)">
+          <circle cx="86" cy="38" r="2.5"/><circle cx="234" cy="20" r="2.3"/>
+          <circle cx="319" cy="93" r="2"/><circle cx="127" cy="144" r="2.2"/>
+        </g>
+        <g fill="var(--pink)">
+          <circle cx="56" cy="147" r="1.6"/><circle cx="257" cy="153" r="1.8"/>
+          <circle cx="280" cy="116" r="1.2"/><circle cx="205" cy="167" r="1.4"/>
+        </g>
+      </g>
+      <path id="tick" d="M4 12.5 9 17.5 20 6.5"/>
     </defs>
   </svg>
-
-  <main>
-    <div class="wrap hero">
-      <div>
-        <span class="eyebrow rise">Private · calm · on your phone</span>
-        <h1 class="rise d1">Stay close to the people <em>you love.</em></h1>
-        <p class="lead rise d2">Ameliorate quietly remembers who you haven't talked to in a while. Say hi, check them off, and they drift to the back of the line.</p>
-        <div class="actions rise d3">
-          <a class="btn btn-primary" href="join/">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z"/></svg>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="intro">
+        <h1 id="hero-title">Stay close to <br>the people <br><em>you love.</em></h1>
+        <p>Ameliorate gives you a short list of people to reach out to today, with the little things you wanted to ask them.</p>
+        <div class="actions">
+          <a class="btn primary" href="join/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z"/></svg>
             Test on Android
           </a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
+          <a class="jump" href="#how">See how it works <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
         </div>
+        <p class="quiet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Free. No account, no ads, no tracking.</p>
       </div>
-
-      <div class="orbit-art rise d2" aria-hidden="true">
-        <svg id="orbit" viewBox="0 70 460 320">
-          <defs>
-            <radialGradient id="core" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#3D82B8" stop-opacity="0.45"/><stop offset="1" stop-color="#3D82B8" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="sun" cx="38%" cy="32%" r="72%">
-              <stop offset="0" stop-color="#F2FAFF"/><stop offset="0.4" stop-color="#7DB8E6"/><stop offset="1" stop-color="#1D4F86"/>
-            </radialGradient>
-            <radialGradient id="o1" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#E9FEFF"/><stop offset="1" stop-color="#2AAFB5"/></radialGradient>
-            <radialGradient id="o2" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#FFE9E0"/><stop offset="1" stop-color="#E0603B"/></radialGradient>
-            <radialGradient id="o3" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#F3EBFF"/><stop offset="1" stop-color="#7E57D9"/></radialGradient>
-            <radialGradient id="o4" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#E6FFF4"/><stop offset="1" stop-color="#25B47D"/></radialGradient>
-            <radialGradient id="o5" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#FFF6DD"/><stop offset="1" stop-color="#D9A21E"/></radialGradient>
-            <radialGradient id="o6" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#FFE6EF"/><stop offset="1" stop-color="#D9467A"/></radialGradient>
-            <path id="r1" d="M 144 230 a 86 36 0 1 0 172 0 a 86 36 0 1 0 -172 0"/>
-            <path id="r2" d="M 90 230 a 140 58 0 1 0 280 0 a 140 58 0 1 0 -280 0"/>
-            <path id="r3" d="M 30 230 a 200 84 0 1 0 400 0 a 200 84 0 1 0 -400 0"/>
-          </defs>
-
-          <circle cx="230" cy="230" r="200" fill="url(#core)"/>
-          <g fill="none" style="stroke: var(--orbit)" stroke-width="1.3" stroke-dasharray="5 6">
-            <use href="#r1"/><use href="#r2"/><use href="#r3"/>
+      <div class="stage">
+        <svg class="branches" viewBox="0 0 640 620" aria-hidden="true">
+          <g transform="translate(319 319) rotate(-19) scale(2.15 2.32)" opacity=".46">
+            <ellipse rx="136" ry="68" fill="none" stroke="url(#wire)" stroke-width=".45"/>
+            <ellipse rx="146" ry="57" transform="rotate(-5)" fill="none" stroke="url(#wire)" stroke-width=".55" stroke-dasharray=".8 4"/>
           </g>
-
-          <circle cx="230" cy="230" r="30" fill="url(#sun)"/>
-
-          <!-- Inner ring: due soon. Outer rings: recently checked off. -->
-          <circle r="15" fill="url(#o1)"><animateMotion dur="26s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
-          <circle r="13" fill="url(#o2)"><animateMotion dur="26s" begin="-13s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
-          <circle r="12" fill="url(#o3)"><animateMotion dur="40s" begin="-6s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
-          <circle r="12" fill="url(#o4)"><animateMotion dur="40s" begin="-26s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
-          <circle r="10" fill="url(#o5)"><animateMotion dur="58s" begin="-10s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
-          <circle r="10" fill="url(#o6)"><animateMotion dur="58s" begin="-31s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
-          <circle r="9" fill="url(#o1)" opacity="0.8"><animateMotion dur="58s" begin="-48s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+          <g stroke="var(--leaf)" stroke-width="1.3" fill="none">
+            <path d="M174 544Q62 433 120 323Q133 291 116 257M468 403Q625 201 484 79M520 258Q581 222 591 169"/>
+          </g>
+          <use href="#twig" transform="translate(132 486) rotate(-42) scale(1.48)"/>
+          <use href="#twig" transform="translate(101 406) rotate(-30) scale(1.18)"/>
+          <use href="#twig" transform="translate(499 367) rotate(11) scale(1.6)"/>
+          <use href="#twig" transform="translate(533 232) rotate(-30) scale(1.2)"/>
+          <use href="#twig" transform="translate(569 219) rotate(9) scale(.74)"/>
+          <use href="#bloom" transform="translate(117 266) rotate(12) scale(.49)" fill="url(#honey)" color="#a86e30"/>
+          <use href="#bloom" transform="translate(497 100) rotate(-16) scale(.89)" fill="url(#coral)" color="#a44850"/>
+          <use href="#bloom" transform="translate(571 348) rotate(18) scale(.32)" fill="url(#honey)" color="#a86e30"/>
+          <use href="#bloom" transform="translate(130 481) rotate(15) scale(.78)" fill="url(#coral)" color="#a44850"/>
+          <path d="M170 178q-43-8-38-36q34 6 38 36M519 480q22-31 41-19q-6 21-41 19" fill="var(--pink)" opacity=".45"/>
+          <path d="M91 205q-15-3-15-17q14 3 15 17M510 533q3-21 23-23q-5 21-23 23" fill="var(--warm)" opacity=".58"/>
+          <g fill="var(--gold)"><circle cx="53" cy="358" r="4"/><circle cx="116" cy="166" r="2.6"/><circle cx="569" cy="417" r="3"/><circle cx="586" cy="137" r="2.4"/><circle cx="93" cy="512" r="3"/></g>
         </svg>
-      </div>
-    </div>
-
-    <section id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Three small steps</h2>
-          <p>No feeds, no streak guilt. Just a gentle memory for the people who matter.</p>
-        </div>
-        <div class="steps">
-          <article class="card step">
-            <div class="num">1</div>
-            <h3>Add people to circles</h3>
-            <p>Each circle has its own pace, like family every few days or old friends every couple of weeks. Import from your contacts in a few taps.</p>
-          </article>
-          <article class="card step">
-            <div class="num">2</div>
-            <h3>See who's due today</h3>
-            <p>The people you haven't talked to longest float closest. Tap one to see your notes and the little things you wanted to follow up on.</p>
-          </article>
-          <article class="card step">
-            <div class="num">3</div>
-            <h3>Talk, then check them off</h3>
-            <p>Logging a hello earns bond XP and sends them to the back of the line, so the next person gets their turn.</p>
-          </article>
-        </div>
+        <section class="demo" aria-label="Ameliorate preview with sample people">
+          <div class="demo-head">
+            <h2 id="screen-title">Today</h2>
+            <span class="sample">Preview</span>
+          </div>
+          <div class="meter">
+            <span id="goal">0 of 3 people this week</span>
+            <div class="track"><div id="progress"></div></div>
+          </div>
+          <div class="screens">
+            <div id="today">
+              <div class="garden">
+                <svg class="orbit" viewBox="0 0 360 180" aria-hidden="true"><use href="#orbit"/></svg>
+                <div id="flowers" role="group" aria-label="Choose a sample person">
+                  <button type="button" data-person="0" aria-pressed="true" aria-label="Maya" class="flower coral" disabled>
+                    <svg viewBox="-62 -62 124 124" aria-hidden="true"><circle class="halo" r="60"/><use href="#bloom" fill="url(#coral)"/><circle r="26" class="heart"/></svg>
+                    <span aria-hidden="true">MA</span>
+                  </button>
+                  <button type="button" data-person="1" aria-pressed="false" aria-label="Sam" class="flower honey" disabled>
+                    <svg viewBox="-62 -62 124 124" aria-hidden="true"><circle class="halo" r="60"/><use href="#bloom" fill="url(#honey)"/><circle r="26" class="heart"/></svg>
+                    <span aria-hidden="true">SA</span>
+                  </button>
+                  <button type="button" data-person="2" aria-pressed="false" aria-label="Lina" class="flower fern right" disabled>
+                    <svg viewBox="-62 -62 124 124" aria-hidden="true"><circle class="halo" r="60"/><use href="#bloom" fill="url(#fern)"/><circle r="26" class="heart"/></svg>
+                    <span aria-hidden="true">LI</span>
+                  </button>
+                </div>
+                <svg id="complete" hidden viewBox="-62 -62 124 124" aria-hidden="true"><use href="#bloom" fill="url(#fern)" color="#337361"/></svg>
+              </div>
+              <div class="person">
+                <p id="context">Friends · 8 days since you talked</p>
+                <h3 id="name">Maya</h3>
+                <p id="memory">Ask how the pottery class went.</p>
+                <div class="choices">
+                  <button class="log" id="reach" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a9 9 0 1 1 4 3L3 21Z"/></svg>Reach out</button>
+                  <button class="log" id="log" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span>Log check-in</span></button>
+                </div>
+              </div>
+            </div>
+            <div id="list" hidden></div>
+            <div id="draft" hidden>
+              <h3 id="recipient"></h3>
+              <p>Try editing this sample. Nothing gets sent.</p>
+              <textarea aria-label="Sample message" rows="4" autocomplete="off" spellcheck="false"></textarea>
+              <button class="log" id="back">Back to Today</button>
+            </div>
+          </div>
+          <div id="feedback" role="status"></div>
+          <nav class="tabs" aria-label="App preview">
+            <button data-view="today" aria-current="page" disabled><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>Today</button>
+            <button data-view="people" disabled><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20a7 6 0 0 1 14 0ZM16 5a3 3 0 0 1 0 6m2 3q4 1 4 6h-3"/></svg>People</button>
+            <button data-view="reflect" disabled><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M9 17a4 4 0 0 1-4-6 4 4 0 0 1 4-6 5 5 0 0 1 8 1 5 5 0 0 1 1 10 5 5 0 0 1-9 1Z"/><circle cx="5" cy="20" r="1.4"/></svg>Reflect</button>
+          </nav>
+        </section>
       </div>
     </section>
+    <section class="wrap how" id="how" aria-labelledby="how-title">
+      <div class="chapter">
+        <h2 id="how-title">Three <em>small</em> steps</h2>
+        <p>From “we should catch up” to your next conversation.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Add people to circles</h3>
+          <p>Each circle has its own pace, like family every few days or old friends every couple of weeks. Start with a nickname or import the contacts you choose.</p>
+        </li>
+        <li>
+          <h3>See who’s due today</h3>
+          <p>Today gives you a short list. Tap a flower to see when you last talked and what you wanted to ask next.</p>
+        </li>
+        <li>
+          <h3>Talk, then check them off</h3>
+          <p>Log a hello and your list gets shorter. Add a note for next time, or find a past conversation in Reflect.</p>
+        </li>
+      </ol>
+    </section>
 
-    <section>
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Built to stay out of <em>your way</em></h2>
-        </div>
-        <div class="features">
-          <article class="card feature">
-            <div class="icon" style="background: rgba(94, 234, 212, 0.14); color: var(--calm)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
-            </div>
-            <h3>Check-offs that feel good</h3>
-            <p>Every hello gets a small moment of its own.</p>
-            <ul>
-              <li>Bond XP and levels that grow with each conversation</li>
-              <li>See exactly where they land in the line, and when they're next</li>
-              <li>A weekly goal for how many people you reach</li>
+    <section class="wrap split" aria-labelledby="features-title">
+      <h2 id="features-title">Built to stay out of <em>your way</em></h2>
+      <div class="disclosures">
+        <details>
+          <summary>Pick up where you left off</summary>
+          <ul>
+              <li>Save a follow-up while the conversation is fresh</li>
+              <li>Edit a conversation starter before opening your messaging app</li>
+              <li>Set a weekly goal and see how many people you’ve reached</li>
             </ul>
-          </article>
-          <article class="card feature">
-            <div class="icon" style="background: rgba(92, 163, 219, 0.16); color: var(--accent)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            </div>
-            <h3>Notifications that know when to be quiet</h3>
-            <p>Pick a style from Off to Attentive, or tune every detail.</p>
-            <ul>
-              <li>Only nudges on days someone is actually due</li>
-              <li>Goes quiet once you've checked someone off</li>
-              <li>Uses your usual timing and hides names by default</li>
+        </details>
+        <details>
+          <summary>Choose when to get reminders</summary>
+          <ul>
+              <li>Get a reminder only when someone is due</li>
+              <li>Pause reminders with quiet hours or quiet days</li>
+              <li>Keep names off the lock screen by default</li>
             </ul>
-          </article>
-          <article class="card feature">
-            <div class="icon" style="background: rgba(255, 151, 112, 0.15); color: var(--warm)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-            </div>
-            <h3>Logging that mostly does itself</h3>
-            <p>Less tapping, same memory.</p>
-            <ul>
-              <li>An end-of-day check-off: tick everyone you talked to at once</li>
-              <li>Turn on automatic logging for calls and texts, with undo</li>
-              <li>Recurring auto-log for people you see on a routine</li>
+        </details>
+        <details>
+          <summary>Log several conversations at once</summary>
+          <ul>
+              <li>Check off everyone you talked to at the end of the day</li>
+              <li>Optionally log taps on Call or Text in the app, with undo</li>
+              <li>Schedule recurring check-ins for people you see regularly</li>
             </ul>
-          </article>
-          <article class="card feature">
-            <div class="icon" style="background: rgba(179, 136, 255, 0.15); color: var(--violet)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            </div>
-            <h3>Private by design</h3>
-            <p>Your relationships are nobody's business but yours.</p>
-            <ul>
+        </details>
+        <details>
+          <summary>Private by design</summary>
+          <ul>
               <li>No account, no servers, no analytics, no ads</li>
-              <li>Optional Face ID or fingerprint lock</li>
+              <li>Optional biometric lock on supported devices</li>
               <li>Export a backup file whenever you like</li>
             </ul>
-          </article>
-        </div>
+        </details>
       </div>
     </section>
 
-    <section>
-      <div class="wrap narrow">
-        <div class="card privacy-band">
-          <h2>Your notes are <em>yours.</em></h2>
-          <p class="lead" style="margin-inline:auto; max-width: 46ch;">Ameliorate saves your notes on your phone. There’s no account or sync service. You can export a copy, and your phone’s backup settings may also apply.</p>
-          <div class="pills">
-            <span class="pill">No account</span>
-            <span class="pill">No tracking</span>
-            <span class="pill">No ads</span>
-            <span class="pill">Works offline</span>
-          </div>
-          <p style="margin: 26px 0 0"><a href="privacy.html">Read the privacy policy</a></p>
-        </div>
+    <section class="privacy-band" aria-labelledby="private-title">
+      <div class="wrap">
+        <svg class="sprig" viewBox="0 0 108 72" aria-hidden="true"><use href="#twig" transform="translate(26 68) rotate(14) scale(.76)"/></svg>
+        <h2 id="private-title">Your notes are <em>yours.</em></h2>
+        <p>Ameliorate saves your notes on your phone. There’s no account or sync service. You can export a copy, and your phone’s backup settings may also apply.</p>
+        <a href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <section id="faq">
-      <div class="wrap narrow">
-        <div class="section-head">
-          <h2>Questions</h2>
-        </div>
-        <div class="faq">
+    <section class="wrap split" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="disclosures">
           <details>
             <summary>Does Ameliorate read my messages or call history?</summary>
             <p>No. It never sees your texts or calls. You tell it when you've talked to someone, or turn on auto-logging for the times you tap Call or Text inside the app.</p>
@@ -239,26 +288,16 @@
             <summary>How do I delete my data?</summary>
             <p>To remove a person, use the People tab. To erase local app data on Android, clear the app’s storage or uninstall it. Delete any exported files separately and check your <a href="privacy.html#backups">device backups</a>.</p>
           </details>
-        </div>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© 2026 Ameliorate</span>
-      <nav aria-label="Footer">
-        <a href="privacy.html">Privacy</a>
-        <a href="https://buymeacoffee.com/amaan0xb81e" rel="noopener">Support</a>
-      </nav>
-    </div>
+  <footer class="wrap foot">
+    <span>© 2026 Ameliorate</span>
+    <nav aria-label="Footer">
+      <a href="./">Home</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="https://buymeacoffee.com/amaan0xb81e" rel="noopener">Support</a>
+    </nav>
   </footer>
-
-  <script>
-    // Respect reduced motion for the orbiting people.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.getElementById('orbit')?.pauseAnimations();
-    }
-  </script>
 </body>
 </html>
