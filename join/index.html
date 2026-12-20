@@ -41,16 +41,51 @@
     </nav>
   </header>
   <main class="invite wrap" id="main">
-  <h1>Who do <em>you</em> miss?</h1>
-  <p>Ameliorate gently reminds you who you haven’t reached in a while. Your notes stay on your phone. <strong>No feed, no followers, no ads.</strong></p>
-  <p>I’m looking for people to try it on Android for two weeks. I’d love to hear where you get stuck.</p>
-
-  <h2>How to join on Android</h2>
-  <ol>
-    <li><strong>Request an invite by email.</strong> Include the Google account you use for the Play Store.</li>
-    <li><strong>Open the link I send back.</strong> Choose that same account, opt in on Google Play and install Ameliorate.</li>
-    <li><strong>Stay opted in for 14 days.</strong> Try a reminder or log a catch-up. You can use nicknames and skip contact access.</li>
-  </ol>
+  <div class="invitation-title">
+    <h1>Who do <em>you</em> miss?</h1>
+    <svg viewBox="0 0 152 144" aria-hidden="true">
+      <defs>
+        <linearGradient id="coral" x1="4%" y1="14%" x2="88%" y2="100%">
+          <stop stop-color="#fff4d6"/><stop offset=".28" stop-color="#ffb5a4"/>
+          <stop offset=".58" stop-color="#ef806c"/><stop offset="1" stop-color="#9c484d"/>
+        </linearGradient>
+        <linearGradient id="honey" x1="4%" y1="14%" x2="88%" y2="100%">
+          <stop stop-color="#fff8df"/><stop offset=".28" stop-color="#ffdc95"/>
+          <stop offset=".58" stop-color="#eeb250"/><stop offset="1" stop-color="#a96334"/>
+        </linearGradient>
+        <linearGradient id="foliage" x2=".8" y2="1">
+          <stop stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--leaf)" stop-opacity=".06"/>
+        </linearGradient>
+        <g id="twig">
+          <path d="M0 0Q-3-46 44-80M7-32Q0-49-9-54M16-48Q30-60 50-54" stroke="var(--leaf)" stroke-width=".9" fill="none"/>
+          <path d="M1-12Q-29-25-20-51Q0-36 1-12M4-24Q14-46 40-40Q31-22 4-24M19-53Q6-77 22-86Q29-67 19-53M31-68Q39-92 64-86Q55-70 31-68" fill="url(#foliage)"/>
+          <circle cx="51" cy="-54" r="2.2" fill="var(--gold)"/><circle cx="-9" cy="-54" r="2.6" fill="var(--warm)"/>
+        </g>
+        <path id="petal" d="M0 0 C-28-23-18-52 0-52 C26-51 21-18 0 0Z"/>
+        <g id="five">
+          <use href="#petal"/><use href="#petal" transform="rotate(72) scale(1.04)"/>
+          <use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216) scale(.94)"/>
+          <use href="#petal" transform="rotate(288)"/>
+        </g>
+        <g id="bloom" stroke="#fff8ef" stroke-opacity=".65" stroke-width=".9">
+          <use href="#five"/><use href="#five" transform="rotate(36) scale(.97)"/>
+          <use href="#five" transform="rotate(15) scale(.68)" fill="#fff3df" fill-opacity=".43"/>
+          <circle r="17" fill="currentColor"/>
+        </g>
+      </defs>
+      <g fill="none" stroke="var(--leaf)" stroke-width="1.35">
+        <path d="M18 133Q68 109 91 47M38 121Q50 91 32 71M56 104Q85 94 125 98"/>
+      </g>
+      <use href="#twig" transform="translate(29 126) rotate(-26) scale(.74)"/>
+      <use href="#twig" transform="translate(54 105) rotate(20) scale(.96)"/>
+      <use href="#bloom" transform="translate(94 43) rotate(8) scale(.77)" fill="url(#coral)" color="#913c4e"/>
+      <use href="#bloom" transform="translate(30 67) rotate(-7) scale(.42)" fill="url(#honey)" color="#85431c"/>
+      <circle cx="126" cy="98" r="4" fill="var(--warm)"/>
+      <circle cx="101" cy="116" r="2.5" fill="var(--gold)"/>
+    </svg>
+  </div>
+  <p>Ameliorate reminds you who you’ve been meaning to call and what you wanted to ask. Your notes stay on your phone.</p>
+  <p>Could you try it on <strong>Android for two weeks</strong>? Send me the email address you use on Google Play and I’ll send you an invite.</p>
 
   <div class="actions">
     <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
@@ -61,7 +96,21 @@
   </div>
   <p id="copy-status" role="status" class="small"></p>
   <input id="test-link" aria-label="Test page link" type="url" readonly hidden>
-  <p class="small">No email app? Write to <span class="email">hello@amaan0xb81e.com</span>. I’ll add your Play address to the Google Play tester list and send you the link.</p>
+  <p class="small">No email app? Write to <span class="email">hello@amaan0xb81e.com</span> and ask to test Ameliorate on Android.</p>
+
+  <h2>When your invite arrives</h2>
+  <ol>
+    <li>Open the link with the <strong>same Google Play account</strong> you gave me.</li>
+    <li>Opt in on Google Play, then install Ameliorate. Sending an email alone doesn’t enroll you.</li>
+    <li><strong>Stay opted in for 14 days.</strong> You can use nicknames and skip contact access.</li>
+  </ol>
+  <details id="first-try">
+    <summary>What should I try first?</summary>
+    <p>Add a made-up friend. On <strong>Today</strong>, tap <strong>Reach out</strong> and edit a draft. You can close it without sending.</p>
+    <p>Log a check-in with the note “Job interview tomorrow.” Try saving a follow-up. Close the app, then look for your note in <strong>Reflect</strong>.</p>
+    <p>Where did you hesitate? In <strong>Settings → Send feedback</strong>, tell me what you expected and what happened. Leave out real names, numbers and private notes.</p>
+    <p>Still waiting for your invite? <a href="../#preview">Try the sample with fictional friends</a>.</p>
+  </details>
   <h2 id="iphone">On iPhone?</h2>
   <p>iPhone testing hasn’t opened yet. I can email you when it does.</p>
   <div class="actions">

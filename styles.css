@@ -120,6 +120,8 @@ button,a,summary { touch-action: manipulation }
   align-items: center;
 }
 .nav,.foot,.demo-head { justify-content: space-between }
+.nav,.foot,.nav nav,.foot nav { flex-wrap: wrap; row-gap: .5rem }
+.nav nav { margin-left: auto }
 .nav { padding-block: clamp(1rem, 2.4vw, 2.25rem) }
 .nav a,.foot a,.actions a { text-decoration: none }
 .brand { color: var(--text); gap: .6rem; font-size: 1.6rem }
@@ -141,7 +143,7 @@ nav a:hover,.jump:hover { color: var(--pink); text-decoration: underline }
 .foot { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem }
 
 /* A working sample of Today, using only fictional contacts. */
-main { overflow: clip }
+main { overflow: clip; overflow-wrap: anywhere; container: page / inline-size }
 .hero {
   display: grid;
   grid-template-columns: 48% 52%;
@@ -165,9 +167,10 @@ main { overflow: clip }
 .jump .icon { width: 1.1em }
 .quiet { margin-top: 1rem; color: var(--muted); gap: .45rem; font-size: .85rem }
 .quiet .icon { width: 1rem }
-.stage { position: relative; display: grid; place-items: center; min-width: 0 }
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0 }
 .branches { position: absolute; width: 107%; pointer-events: none }
 .demo {
+  container: preview / inline-size;
   --inset: 1.4rem;
   width: min(100%, 22rem);
   position: relative;
@@ -180,6 +183,7 @@ main { overflow: clip }
   box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line), 0 24px 60px var(--shadow);
   font-size: .85rem;
 }
+.demo-head { flex-wrap: wrap; gap: .25rem }
 .demo-head h2 { font-size: 2rem }
 .sample { color: var(--muted); font-size: .8rem; font-weight: 600 }
 .meter { color: var(--secondary); margin-top: .65rem }
@@ -228,7 +232,7 @@ main { overflow: clip }
 .choices .icon { width: 1.05rem }
 #reach:not([hidden]) + #log { background: transparent; color: var(--text); border: 1px solid var(--line) }
 #reach:not([hidden]) + #log:enabled:hover { background: var(--blush) }
-#draft { grid-area: 1 / 1; padding-block: 1.5rem }
+#draft { grid-area: 1 / 1; min-width: 0; padding-block: 1.5rem }
 #draft p,#memory { margin-top: .4rem }
 textarea {
   display: block;
@@ -271,7 +275,7 @@ textarea {
 }
 .tabs .icon { width: 1.1rem }
 .tabs [aria-current],.tabs button:enabled:hover { background: var(--blush); color: var(--pink) }
-.screens { display: grid }
+.screens { display: grid; grid-template-columns: minmax(0, 1fr) }
 #list,#today { grid-area: 1 / 1; min-width: 0 }
 #today[inert] { visibility: hidden }
 #list { padding-block: 1.4rem .5rem }
@@ -326,6 +330,17 @@ li::marker { color: var(--pink) }
   overflow-wrap: anywhere;
 }
 .doc h1,.invite h1 { font-size: clamp(2.9rem, 5.5vw, 4.5rem); margin-bottom: 1.5rem }
+.invitation-title {
+  display: grid;
+  grid-template-columns: 1fr 31%;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+.invitation-title h1 { margin: 0; max-width: 8ch }
+.invitation-title svg { width: 100%; max-width: 10.5rem; justify-self: end }
+.invite .actions { margin-top: 1.35rem }
+.invite .btn { text-align: center }
+.invite details { border-top: 1px solid var(--line); margin-top: 1.75rem }
 .doc h2,.invite h2 { margin: 2.25rem 0 .8rem; font-size: 1.85rem }
 .doc p + p,.invite p + p,.invite .small { margin-top: .8rem }
 .doc ul,.invite ol { margin-block: 1rem }
@@ -345,6 +360,21 @@ li::marker { color: var(--pink) }
   margin-block: .65rem;
 }
 
+/* Use the available text width, including larger type on a narrow phone. */
+@container preview (width < 17rem) {
+  .tabs button { flex-direction: column; line-height: 1.2 }
+  .choices .icon { display: none }
+}
+@container preview (width < 14rem) {
+  .choices,.tabs { flex-direction: column }
+  .choices { gap: 0 }
+  .choices button { padding: .4rem }
+  .tabs { align-items: stretch; border-radius: 1rem }
+  .tabs button { flex-direction: row; padding: .35rem }
+  .person { padding: .55rem }
+  .row,#feedback { flex-wrap: wrap }
+  .row button { padding-inline: 0 }
+}
 @media (max-width: 1100px) {
   .wrap { width: 90% }
   .hero { grid-template-columns: 50% 50% }
@@ -386,10 +416,16 @@ li::marker { color: var(--pink) }
   .nav a[href$="#faq"] { display: none }
   .hero .actions { flex-direction: column; gap: .3rem }
   .quiet { margin-top: .2rem }
-  .choices .icon { display: none }
-  .tabs button { flex-direction: column; line-height: 1.2 }
   .demo { --inset: .85rem }
   .invite .btn { font-size: .94rem }
+}
+@container page (width < 17rem) {
+  .invitation-title { display: block }
+  .invitation-title svg { display: none }
+  .invite h1,.doc h1,.intro h1 { font-size: 2.1rem }
+  .steps li { padding-left: 0 }
+  .steps li::before { position: static; margin-bottom: .5rem }
+  .btn { padding-inline: .8em }
 }
 @media (prefers-reduced-motion: no-preference) {
   .branches { animation: unfurl .8s ease-out }
