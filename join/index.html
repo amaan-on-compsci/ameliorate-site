@@ -21,102 +21,94 @@
   <meta name="twitter:image:alt" content="Ameliorate’s two-week Android test invitation with three flowers.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="preload" href="../fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../site.js" defer></script>
+  <script src="../scene.js" defer></script>
 </head>
-<body>
+<body class="lakeside">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav wrap">
-    <a class="brand" href="../" aria-label="Ameliorate home">
-      <img src="../favicon.svg" width="44" height="44" alt="">
-      Ameliorate
-    </a>
-    <nav aria-label="Main">
-      <a href="../#how">How it works</a>
-      <a href="../#faq">FAQ</a>
-      <a href="../privacy.html">Privacy</a>
-      <button class="theme" hidden aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
-      </button>
-    </nav>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Ameliorate home">
+        <img src="../favicon.svg" width="40" height="40" alt="">
+        Ameliorate
+      </a>
+      <nav aria-label="Main">
+        <a href="../#inside">How it works</a>
+        <a href="../#test">The test</a>
+        <a href="../#faq">FAQ</a>
+        <a href="../privacy.html">Privacy</a>
+        <button class="theme" hidden aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
+        </button>
+      </nav>
+    </div>
   </header>
-  <main class="invite wrap" id="main">
-  <div class="invitation-title">
-    <h1>Who do <em>you</em> miss?</h1>
-    <svg viewBox="0 0 152 144" aria-hidden="true">
-      <defs>
-        <linearGradient id="coral" x1="4%" y1="14%" x2="88%" y2="100%">
-          <stop stop-color="#fff4d6"/><stop offset=".28" stop-color="#ffb5a4"/>
-          <stop offset=".58" stop-color="#ef806c"/><stop offset="1" stop-color="#9c484d"/>
-        </linearGradient>
-        <linearGradient id="honey" x1="4%" y1="14%" x2="88%" y2="100%">
-          <stop stop-color="#fff8df"/><stop offset=".28" stop-color="#ffdc95"/>
-          <stop offset=".58" stop-color="#eeb250"/><stop offset="1" stop-color="#a96334"/>
-        </linearGradient>
-        <linearGradient id="foliage" x2=".8" y2="1">
-          <stop stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--leaf)" stop-opacity=".06"/>
-        </linearGradient>
-        <g id="twig">
-          <path d="M0 0Q-3-46 44-80M7-32Q0-49-9-54M16-48Q30-60 50-54" stroke="var(--leaf)" stroke-width=".9" fill="none"/>
-          <path d="M1-12Q-29-25-20-51Q0-36 1-12M4-24Q14-46 40-40Q31-22 4-24M19-53Q6-77 22-86Q29-67 19-53M31-68Q39-92 64-86Q55-70 31-68" fill="url(#foliage)"/>
-          <circle cx="51" cy="-54" r="2.2" fill="var(--gold)"/><circle cx="-9" cy="-54" r="2.6" fill="var(--warm)"/>
-        </g>
-        <path id="petal" d="M0 0 C-28-23-18-52 0-52 C26-51 21-18 0 0Z"/>
-        <g id="five">
-          <use href="#petal"/><use href="#petal" transform="rotate(72) scale(1.04)"/>
-          <use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216) scale(.94)"/>
-          <use href="#petal" transform="rotate(288)"/>
-        </g>
-        <g id="bloom" stroke="#fff8ef" stroke-opacity=".65" stroke-width=".9">
-          <use href="#five"/><use href="#five" transform="rotate(36) scale(.97)"/>
-          <use href="#five" transform="rotate(15) scale(.68)" fill="#fff3df" fill-opacity=".43"/>
-          <circle r="17" fill="currentColor"/>
-        </g>
-      </defs>
-      <g fill="none" stroke="var(--leaf)" stroke-width="1.35">
-        <path d="M18 133Q68 109 91 47M38 121Q50 91 32 71M56 104Q85 94 125 98"/>
-      </g>
-      <use href="#twig" transform="translate(29 126) rotate(-26) scale(.74)"/>
-      <use href="#twig" transform="translate(54 105) rotate(20) scale(.96)"/>
-      <use href="#bloom" transform="translate(94 43) rotate(8) scale(.77)" fill="url(#coral)" color="#913c4e"/>
-      <use href="#bloom" transform="translate(30 67) rotate(-7) scale(.42)" fill="url(#honey)" color="#85431c"/>
-      <circle cx="126" cy="98" r="4" fill="var(--warm)"/>
-      <circle cx="101" cy="116" r="2.5" fill="var(--gold)"/>
-    </svg>
-  </div>
-  <p>Ameliorate reminds you who you’ve been meaning to call and what you wanted to ask. Your notes stay on your phone.</p>
-  <p>Could you try it on <strong>Android for two weeks</strong>? Send me the email address you use on Google Play and I’ll send you an invite.</p>
-
-  <div class="actions">
-    <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
-    <button type="button" id="copy-test" class="jump" hidden>
-      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
-      Copy test page link
-    </button>
-  </div>
-  <p id="copy-status" role="status" class="small"></p>
-  <input id="test-link" aria-label="Test page link" type="url" readonly hidden>
-  <p class="small">No email app? Write to <span class="email">hello@amaan0xb81e.com</span> and ask to test Ameliorate on Android.</p>
-
-  <h2>When your invite arrives</h2>
-  <ol>
-    <li>Open the link with the <strong>same Google Play account</strong> you gave me.</li>
-    <li>Opt in on Google Play, then install Ameliorate. Sending an email alone doesn’t enroll you.</li>
-    <li><strong>Stay opted in for 14 days.</strong> You can use nicknames and skip contact access.</li>
-  </ol>
-  <details id="first-try">
-    <summary>What should I try first?</summary>
-    <p>Add a made-up friend. On <strong>Today</strong>, tap <strong>Reach out</strong> and edit a draft. You can close it without sending.</p>
-    <p>Log a check-in with the note “Job interview tomorrow.” Try saving a follow-up. Close the app, then look for your note in <strong>Reflect</strong>.</p>
-    <p>Where did you hesitate? In <strong>Settings → Send feedback</strong>, tell me what you expected and what happened. Leave out real names, numbers and private notes.</p>
-    <p>Still waiting for your invite? <a href="../#preview">Try the sample with fictional friends</a>.</p>
-  </details>
-  <h2 id="iphone">On iPhone?</h2>
-  <p>iPhone testing hasn’t opened yet. I can email you when it does.</p>
-  <div class="actions">
-    <a class="btn secondary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the iPhone waitlist</a>
-  </div>
-
+  <main id="main">
+    <section class="asking" aria-labelledby="ask-title">
+      <div class="lake" data-live aria-hidden="true">
+        <i class="sky"></i>
+        <i class="plate stars"></i>
+        <i class="twinkles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+        <svg class="orb" viewBox="-40 -40 80 80">
+          <circle class="sun-disc" r="11"/>
+          <path class="moon-disc" d="M3.68-10.37A11 11 0 1 1-10.36 3.68C0 9 10-1 3.67-10.4Z"/>
+        </svg>
+        <i class="plate ridge"></i>
+        <i class="plate island"><b class="lamp"></b></i>
+        <i class="plate shore-r"></i>
+        <i class="plate shore-l"><b class="lamp"></b></i>
+        <canvas class="motes"></canvas>
+        <i class="plate meadow"></i>
+        <i class="touch dusk-switch"></i>
+        <i class="touch send-light"></i>
+      </div>
+      <div class="wrap">
+        <h1 id="ask-title">Who do <em>you</em> miss?</h1>
+        <p>Ameliorate reminds you who you’ve been meaning to call and what you wanted to ask. Your notes stay on your phone.</p>
+        <p>Could you try it on <strong>Android for two weeks</strong>? Send me the email address you use on Google Play and I’ll send you an invite.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
+          <button type="button" id="copy-test" class="jump" hidden>
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+            Copy test page link
+          </button>
+        </div>
+        <p id="copy-status" role="status" class="small"></p>
+        <input id="test-link" aria-label="Test page link" type="url" readonly hidden>
+        <p class="small">No email app? Write to <span class="email">hello@amaan0xb81e.com</span> and ask to test Ameliorate on Android.</p>
+      </div>
+    </section>
+    <div class="wrap invite">
+      <h2>When your invite arrives</h2>
+      <ol class="path">
+        <li>
+          <h3>Use the same account</h3>
+          <p>Open the link with the <strong>same Google Play account</strong> you gave me.</p>
+        </li>
+        <li>
+          <h3>Opt in, then install</h3>
+          <p>Opt in on Google Play, then install Ameliorate. Sending an email alone doesn’t enroll you.</p>
+        </li>
+        <li>
+          <h3>Stay opted in for 14 days</h3>
+          <p>Use it as much or as little as you like. Nicknames are enough, and you can skip contact access.</p>
+        </li>
+      </ol>
+      <details id="first-try">
+        <summary>What should I try first?</summary>
+        <p>Add a made-up friend. On <strong>Today</strong>, tap <strong>Reach out</strong> and edit a draft. You can close it without sending.</p>
+        <p>Log a check-in with the note “Job interview tomorrow.” Try saving a follow-up. Close the app, then look for your note in <strong>Reflect</strong>.</p>
+        <p>Where did you hesitate? In <strong>Settings → Send feedback</strong>, tell me what you expected and what happened. Leave out real names, numbers and private notes.</p>
+        <p>Still waiting for your invite? <a href="../#preview">Try the sample with fictional friends</a>.</p>
+      </details>
+      <h2 id="iphone">On iPhone?</h2>
+      <p>iPhone testing hasn’t opened yet. I can email you when it does.</p>
+      <div class="actions">
+        <a class="btn secondary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the iPhone waitlist</a>
+      </div>
+    </div>
   </main>
   <footer class="wrap foot">
     <span>© 2026 Ameliorate</span>

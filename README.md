@@ -2,10 +2,20 @@
 
 [Ameliorate](https://amaan-on-compsci.github.io/ameliorate-site/) runs on GitHub Pages under `/ameliorate-site/`. Keep links relative so the homepage, tester invitations at `join/`, and store policy at `privacy.html` work from that subdirectory.
 
-No build step, trackers or third-party requests. The sample names and check-ins in `preview.js` live in memory until reload. Only an explicit theme choice is saved to session storage by `site.js`. The Android and iPhone invitation links open an email draft.
+No build step, trackers or third-party requests. The sample names, check-ins, plans and edited drafts in `preview.js` live in memory until reload, and so does a name typed under “Who do you miss?”. Only an explicit theme choice is saved to session storage by `site.js`. The Android and iPhone invitation links open an email draft.
 
-The site uses the app’s Herbarium palette, mark and botanical illustrations. Fonts are self-hosted under the SIL Open Font License. The CSS loads Latin WOFF2 subsets of the Fraunces and Plus Jakarta Sans files in `fonts/`.
+The site uses the app’s Herbarium palette, mark, lake and portraits. Light theme is the lake at dawn and dark theme is the same lake at dusk. Fonts are self-hosted under the SIL Open Font License. The CSS loads Latin WOFF2 subsets of the Fraunces and Plus Jakarta Sans files in `fonts/`.
+
+## Artwork
+
+Everything in `art/` is generated, so edit the source and repaint instead of touching the files. `python3 tools/build-art.py` needs Pillow with WebP, Chrome and Node, and expects the app checkout beside this one.
+
+- `tools/paint.html` paints the lake in separate layers (sky, ridges and water, two cabins, the right bank, the meadow) with the brushes from the app’s `scripts/render-landscapes.mjs`. `styles.css` stacks them at any width. Every length there is a multiple of `--u`, one painted unit.
+- The portraits are the app’s charm bakes at twice the size. A CSS mask takes the tint and the light sits on top, as in the app.
+- `screen-*.webp` are the Play screenshots without their status bar. `preview.js` uses the app’s own first lines and the same name-to-flower hash, so update them when the app changes.
+
+`scene.js` draws the fireflies, the glints on the water and the light that crosses to the far cabin when a preview check-in is logged. It stops when the lake is off screen and holds still for reduced motion.
 
 Keep the three canonical addresses in `sitemap.xml`. The 1200 × 630 preview at `join/share.png` is specific to the invitation. Copy test page link uses the canonical page, even from a private preview or a URL with tracking parameters. The email draft and the Play opt-in are separate steps.
 
-Before publishing, check both themes and reduced motion at desktop and phone widths. Select each flower, log and undo a check-in, inspect People and Reflect, finish all three and restart. Verify that the invite and privacy links still work without JavaScript.
+Before publishing, check both themes and reduced motion at desktop and phone widths. Select each flower, log and undo a check-in, open Reach out and Another day, inspect People and Reflect, finish all three and restart. Switch the theme on the homepage and on the invitation. Verify that the invite and privacy links still work without JavaScript.

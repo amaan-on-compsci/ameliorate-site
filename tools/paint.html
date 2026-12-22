@@ -1,0 +1,412 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ameliorate landscape plates</title>
+<!--
+  Paints the lake in separate layers for the website. The brushes come from
+  the app's scripts/render-landscapes.mjs, so both use one hand. Open through
+  tools/build-art.py, which reads the <pre> blocks this page leaves behind.
+  Add ?show to look at the layers in a browser instead.
+-->
+<body style="background:#777;margin:0">
+<script>
+const show = location.search.includes('show');
+const only = new URLSearchParams(location.search).get('only');
+
+function painter(day, seed) {
+  let state = seed;
+  const r = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const range = (a, b) => a + (b - a) * r();
+  let c;
+  function canvas(w, h, k) {
+    const el = document.createElement('canvas');
+    el.width = Math.round(w * k);
+    el.height = Math.round(h * k);
+    c = el.getContext('2d');
+    c.scale(k, k);
+    return el;
+  }
+  function ramp(g, stops) {
+    for (const [i, k] of stops) g.addColorStop(i, k);
+    return g;
+  }
+  function grad(a, b, colors) {
+    return ramp(c.createLinearGradient(0, a, 0, b), colors.map((co, i) => [i / (colors.length - 1), co]));
+  }
+  function rect(x, y, w, h, color) {
+    c.fillStyle = color;
+    c.fillRect(x, y, w, h);
+  }
+  function oval(x, y, rx, ry, color, a = 0) {
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2);
+    c.fillStyle = color;
+    c.fill();
+  }
+  function path(pts, color, stroke = 0) {
+    c.beginPath();
+    pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+    if (stroke) {
+      c.lineWidth = stroke;
+      c.strokeStyle = color;
+      c.stroke();
+    } else {
+      c.fillStyle = color;
+      c.fill();
+    }
+  }
+  function glow(x, y, rad, color, a = 1) {
+    c.save();
+    c.translate(x, y);
+    c.scale(1, a);
+    rect(-rad, -rad, 2 * rad, 2 * rad, ramp(c.createRadialGradient(0, 0, 0, 0, 0, rad), [
+      [0, color],
+      [1, color.slice(0, 7) + '00'],
+    ]));
+    c.restore();
+  }
+  function tree(x, y, s, col) {
+    path([[x - s * 0.019, y], [x, y - s], [x + s * 0.018, y]], col);
+    for (let t = 0; t < 26; t++) {
+      const f = range(0.14, 0.96),
+        d = s * f * 0.23 * range(0.55, 1.25) * (t % 2 ? 1 : -1),
+        a = y - s + s * f * 0.92;
+      path([
+        [x, a - s * f * 0.31],
+        [x + d * 0.69, a - s * f * 0.08],
+        [x + d * 0.62, a - s * f * 0.075],
+        [x + d, a],
+        [x + d * 0.36, a - s * 0.012],
+        [x + d * 0.43, a + s * 0.025],
+        [x, a],
+      ], col);
+    }
+  }
+  function leaf(x, y, l, a, col) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(a);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.bezierCurveTo(l * 0.68, -l * 0.4, l * 0.79, 0.1 * l, l, 0);
+    c.quadraticCurveTo(l * 0.3, l * 0.27, 0, 0);
+    c.fillStyle = col;
+    c.fill();
+    c.restore();
+  }
+  function flower(x, y, s, color) {
+    const k = r() * Math.PI;
+    for (let j = 0; j < 6; j++) {
+      const ang = k + (Math.PI * j) / 3;
+      const xx = x + Math.cos(ang) * s * 0.6,
+        yy = y + Math.sin(ang) * s * 0.5;
+      oval(xx, yy, s * 0.65, s * 0.42, color, ang);
+      oval(xx, yy, s * 0.37, s * 0.1, '#ffdfcb5a', ang);
+    }
+    oval(x, y, s * 0.37, s * 0.32, '#83334e');
+    for (let j = 0; j < 9; j++)
+      oval(x + range(-0.29, 0.29) * s, y + range(-0.24, 0.24) * s, s * 0.08, s * 0.076, '#ffe9a2');
+  }
+  function fade(w, h, stops, across) {
+    c.globalCompositeOperation = 'destination-in';
+    rect(0, 0, w, h, ramp(across ? c.createLinearGradient(0, 0, w, 0) : c.createLinearGradient(0, 0, 0, h), stops));
+    c.globalCompositeOperation = 'source-over';
+  }
+  function reflections(x, y, span, k) {
+    for (let i = 0; i < 70; i++) {
+      const d = Math.pow(r(), 1.35);
+      rect(x + range(-1, 1) * k * (0.5 + d) - 2, y + span * d, r() * 5.3, range(0.16, 0.93), i % 3 === 0 ? '#fff4cf98' : '#ffc48b78');
+    }
+  }
+  const cols = day
+    ? ['#ce9e90', '#ae8083', '#82758a', '#62697e', '#375269', '#254459']
+    : ['#c07b85', '#935f78', '#734e71', '#513956', '#362b4a', '#241e36'];
+
+  function cabin(X) {
+    rect(X - 11, -20, 24, 17, '#492e40');
+    rect(X + 4, -20, 10, 17, '#704051');
+    path([[X - 14, -17], [X - 7, -27], [X + 9, -27], [X + 17, -17]], '#24192e');
+    path([[X + 1, -17], [X + 9, -27], [X + 16, -17]], '#603747');
+    path([[X - 14, -17], [X - 7, -27], [X + 9, -27]], '#382238');
+    rect(X - 6, -31, 2.8, 6, '#2d2235');
+    for (const j of [-8, -3, 8]) {
+      rect(X + j, -13, 2.4, 5.4, '#ffe6a2');
+      rect(X + j, -11.5, 3, 0.45, '#a16a4b');
+      glow(X + j, -10, 8, '#ffc15a77');
+    }
+    oval(X + 9, -20, 1.3, 1.3, '#ffe49b');
+  }
+
+  return {
+    /** Stars and thin cloud. The sky's colour itself is a CSS gradient. */
+    sky() {
+      const W = 960, H = 430, el = canvas(W, H, 2);
+      for (let i = 0; i < 190; i++) {
+        const x = range(-20, W), y = H - range(14, 150), wide = range(5, 44);
+        for (let j = 0; j < 9; j++)
+          oval(x + r() * wide, y + r() * 2, wide * r(), r() * 1.2, day ? '#fffef51c' : '#ffb48510', -0.046);
+      }
+      for (let i = 0; i < 620; i++) {
+        const x = r() * W, y = r() * r() * (H - 30), s = 0.15 + 0.7 * Math.pow(r(), 6);
+        oval(x, y, s, s, day ? '#fffefd9d' : '#fff6e0ac');
+        if (s > 0.65) {
+          glow(x, y, 6, '#fff2a53b');
+          oval(x, y, 0.29, 2, '#fff4d1af');
+          oval(x, y, 1.6, 0.29, '#fff4d1af');
+        }
+      }
+      // A small flock, left of the sun, as in the app.
+      for (let i = 0; i < 8; i++) {
+        const x = 456 + r() * 38, y = H - 106 + r() * 15, s = range(1.0, 2.8);
+        path([[x - s, y - 0.35 * s], [x, y + s * 0.4], [x + s * 0.82, y - s * 0.52]], day ? '#40304498' : '#ffdfbab0', 0.54);
+      }
+      fade(W, H, [[0, '#0000'], [0.04, '#000'], [0.96, '#000'], [1, '#0000']], true);
+      return el;
+    },
+
+    /** Four ridges, the far town and the water. The horizon sits 96 units down. */
+    ridge() {
+      const W = 960, lake = 96, depth = 150, H = lake + depth, sun = 540, el = canvas(W, H, 2.5);
+      function line(heights, col, trees, grain) {
+        const outline = [[0, lake]];
+        let shake = 0;
+        for (let j = 1; j < heights.length; j++) {
+          const [x0, h0] = heights[j - 1], [x1, h1] = heights[j];
+          for (let x = x0; x < x1; x += 0.56) {
+            shake = (shake + range(-1, 1) * grain) * 0.87;
+            const y = lake - (h0 + ((h1 - h0) * (x - x0)) / (x1 - x0)) + shake;
+            outline.push([x, y]);
+            if (trees && y < lake && r() < 0.49) tree(x, y + 1, range(1.5, trees), col);
+          }
+        }
+        path([...outline, [W, lake]], col);
+      }
+      line([[0, 44], [70, 40], [130, 34], [185, 28], [240, 33], [300, 25], [345, 30], [400, 22], [450, 27], [500, 14], [545, 18], [590, 12], [640, 34], [700, 52], [760, 70], [815, 86], [870, 78], [915, 84], [960, 72]], cols[0], 0, 1.1);
+      line([[0, 50], [40, 46], [62, 48], [110, 40], [150, 34], [200, 28], [250, 23], [310, 28], [360, 18], [420, 23], [470, 10], [520, 4], [575, 8], [625, 22], [680, 44], [725, 40], [790, 66], [850, 58], [905, 70], [960, 60]], cols[1], 0, 0.95);
+      line([[0, 40], [55, 36], [95, 34], [170, 24], [215, 18], [270, 20], [330, 10], [390, 14], [450, 4], [540, 1], [610, 10], [660, 24], [700, 22], [770, 44], [840, 40], [900, 52], [960, 48]], cols[2], 3, 0.55);
+      line([[0, 36], [50, 28], [130, 18], [180, 9], [240, 12], [300, 3], [380, 6], [440, 0], [560, -1], [620, 8], [690, 16], [740, 14], [800, 30], [870, 26], [960, 40]], cols[3], 6, 0.35);
+      for (let i = 0; i < 260; i++) {
+        const x = range(110, 905), y = range(lake - 6, lake - 1);
+        if (x > 455 && x < 612) continue;
+        oval(x, y, 0.6, 0.41, '#ffeeae');
+        glow(x, y, 2, '#fac28d57');
+      }
+      rect(0, lake, W, depth, grad(lake, lake + 104, day ? ['#e9c5aa', '#72969d', '#405970', '#313d51'] : ['#b47587', '#624360', '#423352', '#271f36']));
+      glow(sun - 14, lake, 151, '#ffc49b77', 0.38);
+      for (let i = 0; i < 4300; i++) {
+        const x = r() * W, y = range(lake, lake + depth - 8), l = range(0.2, 12);
+        rect(x, y, l, range(0.13, 0.55), r() < 0.44 ? '#24153127' : '#fee0d037');
+      }
+      reflections(sun, lake, 40, 9);
+      for (let i = 0; i < 120; i++) {
+        const x = range(60, 900), y = range(lake + 14, lake + 70);
+        oval(x, y, r() * 4 + 0.6, 0.52, '#f6ad9840');
+      }
+      fade(W, H, [[0, '#000'], [0.64, '#000'], [0.86, '#0007'], [1, '#0000']]);
+      return el;
+    },
+
+    /** The near shore with your cabin. It leans against the left edge. */
+    shoreL() {
+      const W = 200, up = 104, H = up + 34, el = canvas(W, H, 4);
+      c.translate(0, up);
+      path([[0, 0], [0, -59], [57, -29], [103, -9], [163, -4], [179, 0]], cols[4]);
+      for (let i = 0; i < 81; i++) {
+        const u = range(0, 141);
+        tree(u, -(138 - u) * 0.095, (145 - u) * range(0.06, 0.46), cols[4]);
+      }
+      path([[0, 0], [0, -48], [52, -20], [119, -5], [172, -1], [186, 0]], cols[5]);
+      for (let i = 0; i < 34; i++) {
+        const u = range(0, 98);
+        tree(u, -(99 - u) * 0.12, range(0.18, 0.94) * (103 - u), cols[5]);
+      }
+      for (const a of [41, 66, 88, 90, 97, 104, 118, 145]) {
+        rect(a, -5, 1.5, 1.1, '#ffebb5');
+        glow(a, -4.5, 7, '#ffc47375');
+      }
+      cabin(124);
+      for (const a of [108, 103, 141]) tree(a, -2, range(13, 35), cols[5]);
+      rect(0, -4, 158, 4, cols[5]);
+      reflections(124, 2, 27, 6);
+      for (let i = 0; i < 72; i++) rect(r() * 162, r() * 14, r() * 8, 0.55, cols[5] + '6a');
+      return el;
+    },
+
+    /** Their cabin, on a spit of land out in the lake. */
+    island() {
+      const W = 190, up = 62, H = up + 34, el = canvas(W, H, 4);
+      c.translate(W / 2, up);
+      path([[-84, 0], [-66, -2.6], [-38, -6], [-4, -8.5], [34, -7], [62, -3.4], [88, 0]], cols[4]);
+      for (let i = 0; i < 46; i++) {
+        const u = range(-72, 74);
+        tree(u, -5 + Math.abs(u) * 0.05, (1 - Math.abs(u) / 96) * range(6, 34), cols[4]);
+      }
+      path([[-74, 0], [-44, -3.4], [0, -4.6], [42, -3.6], [78, 0]], cols[5]);
+      for (let i = 0; i < 20; i++) {
+        let u = range(-64, 66);
+        if (u > -22 && u < 26) u += u < 2 ? -26 : 28;
+        tree(u, -2, (1 - Math.abs(u) / 100) * range(8, 30), cols[5]);
+      }
+      for (const a of [-52, -37, -29, 34, 47, 58]) {
+        rect(a, -5, 1.5, 1.1, '#ffebb5');
+        glow(a, -4.5, 7, '#ffc47375');
+      }
+      cabin(0);
+      for (const a of [-19, 21, 27]) tree(a, -2, range(15, 31), cols[5]);
+      rect(-70, -3.6, 144, 3.6, cols[5]);
+      reflections(0, 2, 27, 6);
+      for (let i = 0; i < 60; i++) rect(range(-80, 74), r() * 13, r() * 8, 0.55, cols[5] + '6a');
+      return el;
+    },
+
+    /** A wooded bank for the right edge. No one lives here. */
+    shoreR() {
+      const W = 220, up = 118, H = up + 26, el = canvas(W, H, 4);
+      c.translate(W, up);
+      c.scale(-1, 1);
+      path([[0, 0], [0, -70], [48, -40], [103, -15], [170, -5], [196, 0]], cols[4]);
+      for (let i = 0; i < 96; i++) {
+        const u = range(0, 160);
+        tree(u, -(160 - u) * 0.1, (168 - u) * range(0.06, 0.44), cols[4]);
+      }
+      path([[0, 0], [0, -52], [52, -22], [124, -5], [186, -1], [204, 0]], cols[5]);
+      for (let i = 0; i < 44; i++) {
+        const u = range(0, 122);
+        tree(u, -(122 - u) * 0.12, range(0.18, 0.9) * (128 - u), cols[5]);
+      }
+      for (const a of [58, 83, 112, 131, 160]) {
+        rect(a, -5, 1.5, 1.1, '#ffebb5');
+        glow(a, -4.5, 7, '#ffc47375');
+      }
+      rect(0, -4, 176, 4, cols[5]);
+      for (let i = 0; i < 80; i++) rect(r() * 180, r() * 14, r() * 8, 0.55, cols[5] + '6a');
+      return el;
+    },
+
+    /** The meadow in front: low in the middle, taller toward both edges. */
+    meadow() {
+      const W = 800, H = 190, el = canvas(W, H, 3);
+      const grass = day ? ['#304756', '#476461', '#608273', '#8f9c72'] : ['#1a1727', '#2b2339', '#32444b', '#577261'];
+      const lift = (x) => {
+        const e = Math.abs(x - W * 0.47) / (W * 0.53);
+        return 34 + 62 * Math.pow(e, 1.55) + 5 * Math.sin(x / 31) + 3 * Math.sin(x / 11 + 2);
+      };
+      const ground = [[0, H]];
+      for (let x = 0; x <= W; x += 4) ground.push([x, H - lift(x) + 16]);
+      path([...ground, [W, H]], grass[0]);
+      for (let layer = 0; layer < 3; layer++) {
+        for (let i = 0; i < 620; i++) {
+          const x = r() * W,
+            y = H - lift(x) + layer * 15 + range(-6, 6),
+            d = range(3, 29),
+            s = range(-15, 15);
+          path([[x, y + 10], [x, y], [x + s, y - d]], grass[Math.floor(r() * 2)], 1);
+          for (let j = 0; j < 5; j++)
+            leaf(x + s * (j / 5), y - d * (j / 5), range(4, 17), range(-2.9, -0.12), grass[Math.floor(r() * 3)]);
+          if (r() < 0.16) flower(x + s, y - d, range(0.8, 2.7), ['#964357', '#db816f', '#bc637c'][Math.floor(r() * 3)]);
+        }
+      }
+      // Long stems that carry a bloom above the grass, mostly near the edges.
+      for (const [x0, a, l] of [
+        [14, 1.0, 104], [38, 0.45, 132], [70, 0.5, 86], [104, -0.2, 70], [128, 0.8, 60], [176, 0.9, 52], [236, 0.3, 44],
+        [560, -0.4, 40], [622, -0.9, 50], [664, 0.2, 62], [700, -0.8, 78], [731, -0.45, 96], [764, -0.5, 126], [788, -1.0, 100],
+      ]) {
+        let x = x0, y = H - lift(x0) + 34;
+        const curve = x0 > W / 2 ? 0.9 : -0.62;
+        for (let j = 1; j <= 34; j++) {
+          const angle = -Math.PI / 2 + a * (1 - j / 34) + (curve * j) / 34;
+          const x2 = x + (Math.cos(angle) * l) / 34, y2 = y + (Math.sin(angle) * l) / 34;
+          path([[x, y], [x2, y2]], grass[2], 1.45 - j / 30);
+          if (j > 5 && j % 3 === 0)
+            leaf(x, y, range(11, 25) * (1.28 - j / 53), angle + (j % 2 ? 1 : -1) * range(0.5, 1.16), grass[1 + Math.floor(r() * 3)]);
+          x = x2;
+          y = y2;
+        }
+        flower(x, y, range(3, 6), r() < 0.5 ? '#f19e8e' : '#ca6279');
+      }
+      for (let i = 0; i < 44; i++) {
+        const x = range(8, W - 8), edge = Math.abs(x - W * 0.47) / (W * 0.53);
+        if (r() > 0.25 + edge) continue;
+        flower(x, H - lift(x) + range(-4, 34), range(3.4, 8.6) * (0.55 + 0.6 * edge), r() < 0.45 ? '#ffb595' : '#e47d90');
+      }
+      for (let i = 0; i < 40; i++) {
+        const x = range(10, W - 10), y = H - lift(x) + range(-30, 40), s = 0.25 + r() ** 3 * 1.12;
+        glow(x, y, 7 * s, '#ffbe529e');
+        oval(x, y, s, s, '#ffe596');
+      }
+      fade(W, H, [[0, '#000'], [0.66, '#000'], [0.88, '#0007'], [1, '#0000']]);
+      return el;
+    },
+
+    /** The low hills from Reflect, wide enough to cross a desktop. */
+    field() {
+      const W = 960, H = 150, el = canvas(W, H, 2.5);
+      const { sin, cos } = Math;
+      const palette = day ? ['#657e6a', '#557c68', '#47606a', '#3b504c'] : ['#494061', '#303450', '#203739', '#1e2831'];
+      glow(W * 0.4, 98, 330, day ? '#e6b17888' : '#9e496043', 0.44);
+      glow(W * 0.7, 84, 260, day ? '#accfc870' : '#ffa97020', 0.34);
+      for (let k = 0; k < 4; k++) {
+        const col = palette[k], y = 80 + k * 13, amp = [11, 5, 3, 3][k];
+        const contour = [[0, H]];
+        for (let x = 0; x <= W; x += 1) {
+          const z = y + amp * (sin(x / 68 + k) + 0.4 * cos(x / 22 + k) + 0.24 * sin(x / 13 + 2)) + range(-1.4, 1.4);
+          contour.push([x, z]);
+          if (k < 2) tree(x, z + 1, r() ** 3 * 9 + 1, col + (k === 0 ? '45' : '80'));
+          if (k > 1) {
+            for (let j = 0; j < 3; j++)
+              leaf(x, z + 6, range(5, 17), range(-2.8, -0.2), r() < 0.5 ? col : day ? '#81a383' : '#496859');
+          }
+        }
+        path([...contour, [W, H]], col + ['42', '71', 'bc', 'bf'][k]);
+      }
+      for (let i = 0; i < 190; i++) {
+        const x = range(0, W), y = range(28, 118), s = 0.25 + r() ** 3 * 1.4;
+        glow(x, y, 6 * s, '#ffb45468');
+        oval(x, y, s, s, day ? '#fffdf0' : '#ffdd93');
+      }
+      for (const edge of [0, 1]) {
+        c.save();
+        if (edge) {
+          c.translate(W, 0);
+          c.scale(-1, 1);
+        }
+        for (let k = 0; k < 9; k++) {
+          let x = r() * 80, y = 128;
+          const s = range(4.3, 8.3);
+          for (let i = 0; i < 11; i++) {
+            const a = -1.9 + k * 0.14 - i * 0.043;
+            const xx = x + Math.cos(a) * s, yy = y + Math.sin(a) * s;
+            path([[x, y], [xx, yy]], day ? '#4e7a59' : '#719677', 0.85);
+            if (i % 2 === 0) leaf(x, y, s * 1.72, a + (i % 4 === 0 ? 0.86 : -0.77), day ? '#4a785ece' : '#649780b0');
+            x = xx;
+            y = yy;
+          }
+          oval(x, y, 1.5, 2.2, '#f2aa76');
+        }
+        c.restore();
+      }
+      fade(W, H, [[0, '#0000'], [0.34, '#000'], [0.74, '#000'], [1, '#0000']]);
+      fade(W, H, [[0, '#0000'], [0.05, '#000'], [0.95, '#000'], [1, '#0000']], true);
+      return el;
+    },
+  };
+}
+
+const seeds = { sky: 26, ridge: 31, shoreL: 26, island: 7, shoreR: 44, meadow: 12, field: 26 };
+for (const day of [true, false]) {
+  for (const [name, seed] of Object.entries(seeds)) {
+    if (only && only !== name) continue;
+    const el = painter(day, seed)[name]();
+    if (show) {
+      el.style.cssText = 'display:block;max-width:100%;margin:8px 0;background:' + (day ? '#f4dab4' : '#352347');
+      document.body.append(el);
+    } else {
+      const pre = document.createElement('pre');
+      pre.dataset.name = (day ? 'dawn-' : 'dusk-') + name.replace(/[LR]$/, (s) => '-' + s.toLowerCase());
+      pre.textContent = el.toDataURL();
+      document.body.append(pre);
+    }
+  }
+}
+document.title = 'done';
+</script>
+</body>

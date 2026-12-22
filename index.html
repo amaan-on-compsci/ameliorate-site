@@ -23,86 +23,63 @@
   <link rel="preload" href="fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <script src="scene.js" defer></script>
   <script src="preview.js" defer></script>
 </head>
-<body>
+<body class="lakeside home">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="nav wrap">
-    <a class="brand" href="./" aria-label="Ameliorate home">
-      <img src="./favicon.svg" width="44" height="44" alt="">
-      Ameliorate
-    </a>
-    <nav aria-label="Main">
-      <a href="./#how">How it works</a>
-      <a href="./#faq">FAQ</a>
-      <a href="./privacy.html">Privacy</a>
-      <button class="theme" hidden aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
-      </button>
-    </nav>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Ameliorate home">
+        <img src="./favicon.svg" width="40" height="40" alt="">
+        Ameliorate
+      </a>
+      <nav aria-label="Main">
+        <a href="./#inside">How it works</a>
+        <a href="./#test">The test</a>
+        <a href="./#faq">FAQ</a>
+        <a href="./privacy.html">Privacy</a>
+        <button class="theme" hidden aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
+        </button>
+        <a class="btn primary join" href="join/">Join the test</a>
+      </nav>
+    </div>
   </header>
-  <!-- The app’s Herbarium petals and botanical linework, reused at several scales. -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="defs">
     <defs>
-      <linearGradient id="coral" x1="4%" y1="14%" x2="88%" y2="100%">
-        <stop stop-color="#fff4d6"/><stop offset=".28" stop-color="#ffb5a4"/>
-        <stop offset=".58" stop-color="#ef806c"/><stop offset="1" stop-color="#9c484d"/>
-      </linearGradient>
-      <linearGradient id="fern" x1="4%" y1="14%" x2="88%" y2="100%">
-        <stop stop-color="#fff8df"/><stop offset=".28" stop-color="#a3e2bf"/>
-        <stop offset=".58" stop-color="#5ec29a"/><stop offset="1" stop-color="#296158"/>
-      </linearGradient>
-      <linearGradient id="honey" x1="4%" y1="14%" x2="88%" y2="100%">
-        <stop stop-color="#fff8df"/><stop offset=".28" stop-color="#ffdc95"/>
-        <stop offset=".58" stop-color="#eeb250"/><stop offset="1" stop-color="#a96334"/>
-      </linearGradient>
       <linearGradient id="foliage" x2=".8" y2="1">
         <stop stop-color="var(--leaf)"/><stop offset="1" stop-color="var(--leaf)" stop-opacity=".06"/>
-      </linearGradient>
-      <linearGradient id="wire">
-        <stop stop-color="var(--warm)"/><stop offset=".5" stop-color="var(--pink)" stop-opacity=".35"/>
-        <stop offset="1" stop-color="var(--gold)"/>
       </linearGradient>
       <g id="twig">
         <path d="M0 0Q-3-46 44-80M7-32Q0-49-9-54M16-48Q30-60 50-54" stroke="var(--leaf)" stroke-width=".9" fill="none"/>
         <path d="M1-12Q-29-25-20-51Q0-36 1-12M4-24Q14-46 40-40Q31-22 4-24M19-53Q6-77 22-86Q29-67 19-53M31-68Q39-92 64-86Q55-70 31-68" fill="url(#foliage)"/>
         <circle cx="51" cy="-54" r="2.2" fill="var(--gold)"/><circle cx="-9" cy="-54" r="2.6" fill="var(--warm)"/>
       </g>
-      <path id="petal" d="M0 0 C-28-23-18-52 0-52 C26-51 21-18 0 0Z"/>
-      <g id="five">
-        <use href="#petal"/><use href="#petal" transform="rotate(72) scale(1.04)"/>
-        <use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216) scale(.94)"/>
-        <use href="#petal" transform="rotate(288)"/>
-      </g>
-      <g id="bloom" stroke="#fff8ef" stroke-opacity=".65" stroke-width=".9">
-        <use href="#five"/><use href="#five" transform="rotate(36) scale(.97)"/>
-        <use href="#five" transform="rotate(15) scale(.68)" fill="#fff3df" fill-opacity=".43"/>
-        <circle r="17" fill="currentColor"/>
-      </g>
-      <g id="lines" stroke="url(#wire)" fill="none" stroke-width=".95">
-        <ellipse rx="149" ry="53" transform="rotate(-13)"/>
-        <ellipse rx="118" ry="71" transform="rotate(17)" opacity=".74"/>
-        <ellipse rx="134" ry="64" transform="rotate(-22)" stroke-dasharray="1 5"/>
-      </g>
-      <g id="orbit">
-        <use href="#lines" transform="translate(180 90)"/>
-        <use href="#twig" transform="translate(38 118) rotate(-20) scale(.94)"/>
-        <use href="#twig" transform="translate(310 55) rotate(151) scale(.84)"/>
-        <g fill="var(--gold)">
-          <circle cx="86" cy="38" r="2.5"/><circle cx="234" cy="20" r="2.3"/>
-          <circle cx="319" cy="93" r="2"/><circle cx="127" cy="144" r="2.2"/>
-        </g>
-        <g fill="var(--pink)">
-          <circle cx="56" cy="147" r="1.6"/><circle cx="257" cy="153" r="1.8"/>
-          <circle cx="280" cy="116" r="1.2"/><circle cx="205" cy="167" r="1.4"/>
-        </g>
-      </g>
       <path id="tick" d="M4 12.5 9 17.5 20 6.5"/>
     </defs>
   </svg>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- The app's lake, painted in layers. Light theme is dawn, dark theme is dusk. -->
+      <div class="lake" data-live aria-hidden="true">
+        <i class="sky"></i>
+        <i class="plate stars"></i>
+        <i class="twinkles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+        <svg class="orb" viewBox="-40 -40 80 80">
+          <circle class="sun-disc" r="11"/>
+          <path class="moon-disc" d="M3.68-10.37A11 11 0 1 1-10.36 3.68C0 9 10-1 3.67-10.4Z"/>
+        </svg>
+        <i class="plate ridge"></i>
+        <i class="plate island"><b class="lamp"></b></i>
+        <i class="plate shore-r"></i>
+        <i class="plate shore-l"><b class="lamp"></b></i>
+        <canvas class="motes"></canvas>
+        <i class="plate meadow"></i>
+        <i class="touch dusk-switch"></i>
+        <i class="touch send-light"></i>
+      </div>
       <div class="intro">
         <h1 id="hero-title">Stay close to <br>the people <br><em>you love.</em></h1>
         <p>Ameliorate gives you a short list of people to reach out to today, with the little things you wanted to ask them.</p>
@@ -111,35 +88,17 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.5-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z"/></svg>
             Test on Android
           </a>
-          <a class="jump" href="#how">See how it works <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <a class="jump" href="#inside">See how it works <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
         </div>
         <p class="quiet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Free. No account, no ads, no tracking.</p>
       </div>
       <div class="stage">
-        <svg class="branches" viewBox="0 0 640 620" aria-hidden="true">
-          <g transform="translate(319 319) rotate(-19) scale(2.15 2.32)" opacity=".46">
-            <ellipse rx="136" ry="68" fill="none" stroke="url(#wire)" stroke-width=".45"/>
-            <ellipse rx="146" ry="57" transform="rotate(-5)" fill="none" stroke="url(#wire)" stroke-width=".55" stroke-dasharray=".8 4"/>
-          </g>
-          <g stroke="var(--leaf)" stroke-width="1.3" fill="none">
-            <path d="M174 544Q62 433 120 323Q133 291 116 257M468 403Q625 201 484 79M520 258Q581 222 591 169"/>
-          </g>
-          <use href="#twig" transform="translate(132 486) rotate(-42) scale(1.48)"/>
-          <use href="#twig" transform="translate(101 406) rotate(-30) scale(1.18)"/>
-          <use href="#twig" transform="translate(499 367) rotate(11) scale(1.6)"/>
-          <use href="#twig" transform="translate(533 232) rotate(-30) scale(1.2)"/>
-          <use href="#twig" transform="translate(569 219) rotate(9) scale(.74)"/>
-          <use href="#bloom" transform="translate(117 266) rotate(12) scale(.49)" fill="url(#honey)" color="#a86e30"/>
-          <use href="#bloom" transform="translate(497 100) rotate(-16) scale(.89)" fill="url(#coral)" color="#a44850"/>
-          <use href="#bloom" transform="translate(571 348) rotate(18) scale(.32)" fill="url(#honey)" color="#a86e30"/>
-          <use href="#bloom" transform="translate(130 481) rotate(15) scale(.78)" fill="url(#coral)" color="#a44850"/>
-          <path d="M170 178q-43-8-38-36q34 6 38 36M519 480q22-31 41-19q-6 21-41 19" fill="var(--pink)" opacity=".45"/>
-          <path d="M91 205q-15-3-15-17q14 3 15 17M510 533q3-21 23-23q-5 21-23 23" fill="var(--warm)" opacity=".58"/>
-          <g fill="var(--gold)"><circle cx="53" cy="358" r="4"/><circle cx="116" cy="166" r="2.6"/><circle cx="569" cy="417" r="3"/><circle cx="586" cy="137" r="2.4"/><circle cx="93" cy="512" r="3"/></g>
-        </svg>
         <section class="demo" id="preview" aria-label="Ameliorate preview with sample people">
           <div class="demo-head">
-            <h2 id="screen-title">Today</h2>
+            <div>
+              <p id="date">A sample day</p>
+              <h2 id="screen-title">Today</h2>
+            </div>
             <span class="sample">Preview</span>
           </div>
           <div class="meter">
@@ -149,42 +108,67 @@
           <div class="screens">
             <div id="today">
               <div class="garden">
-                <svg class="orbit" viewBox="0 0 360 180" aria-hidden="true"><use href="#orbit"/></svg>
-                <div id="flowers" role="group" aria-label="Choose a sample person">
-                  <button type="button" data-person="0" aria-pressed="true" aria-label="Maya" class="flower coral" disabled>
-                    <svg viewBox="-62 -62 124 124" aria-hidden="true"><circle class="halo" r="60"/><use href="#bloom" fill="url(#coral)"/><circle r="26" class="heart"/></svg>
-                    <span aria-hidden="true">MA</span>
-                  </button>
-                  <button type="button" data-person="1" aria-pressed="false" aria-label="Sam" class="flower honey" disabled>
-                    <svg viewBox="-62 -62 124 124" aria-hidden="true"><circle class="halo" r="60"/><use href="#bloom" fill="url(#honey)"/><circle r="26" class="heart"/></svg>
-                    <span aria-hidden="true">SA</span>
-                  </button>
-                  <button type="button" data-person="2" aria-pressed="false" aria-label="Lina" class="flower fern right" disabled>
-                    <svg viewBox="-62 -62 124 124" aria-hidden="true"><circle class="halo" r="60"/><use href="#bloom" fill="url(#fern)"/><circle r="26" class="heart"/></svg>
-                    <span aria-hidden="true">LI</span>
-                  </button>
+                <div class="lake mini" aria-hidden="true">
+                  <i class="sky"></i>
+                  <svg class="orb" viewBox="-40 -40 80 80">
+                    <circle class="sun-disc" r="11"/>
+                    <path class="moon-disc" d="M3.68-10.37A11 11 0 1 1-10.36 3.68C0 9 10-1 3.67-10.4Z"/>
+                  </svg>
+                  <i class="plate ridge"></i>
+                  <i class="plate island"></i>
+                  <i class="plate shore-l"></i>
+                  <i class="plate meadow"></i>
                 </div>
-                <svg id="complete" hidden viewBox="-62 -62 124 124" aria-hidden="true"><use href="#bloom" fill="url(#fern)" color="#337361"/></svg>
+                <div id="flowers" role="group" aria-label="Choose a sample person">
+                  <button type="button" data-person="0" aria-pressed="true" aria-label="Maya" class="charm bloom coral" disabled><i></i><span aria-hidden="true">MA</span></button>
+                  <button type="button" data-person="1" aria-pressed="false" aria-label="Theo" class="charm daisy honey" disabled><i></i><span aria-hidden="true">TH</span></button>
+                  <button type="button" data-person="2" aria-pressed="false" aria-label="Lina" class="charm blossom coral right" disabled><i></i><span aria-hidden="true">LI</span></button>
+                </div>
+                <div id="complete" hidden aria-hidden="true">
+                  <div class="charm bloom coral"><i></i></div>
+                  <div class="charm daisy honey"><i></i></div>
+                  <div class="charm blossom coral"><i></i></div>
+                </div>
               </div>
               <div class="person">
-                <p id="context">Friends · 8 days since you talked</p>
+                <p id="context"><i class="dot coral"></i><span>Friends · 8 days since you talked</span></p>
                 <h3 id="name">Maya</h3>
                 <p id="memory">Ask how the pottery class went.</p>
+                <p class="label" id="start-label">A way to start</p>
+                <p id="opener">Hey Maya! How did the pottery class go? Been wondering.</p>
                 <div class="choices">
                   <button class="log" id="reach" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a9 9 0 1 1 4 3L3 21Z"/></svg>Reach out</button>
                   <button class="log" id="log" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span>Log check-in</span></button>
                 </div>
+                <button class="later" id="later" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>Another day</button>
               </div>
             </div>
             <div id="list" hidden></div>
-            <div id="draft" hidden>
+            <div id="draft" class="sheet" hidden>
               <h3 id="recipient"></h3>
-              <p>Try editing this sample. Nothing gets sent.</p>
+              <div class="tones" role="group" aria-label="Kind of message">
+                <button type="button" data-tone="specific" aria-pressed="true">Follow up</button>
+                <button type="button" data-tone="light" aria-pressed="false">Say hi</button>
+                <button type="button" data-tone="deeper" aria-pressed="false">Catch up</button>
+                <button type="button" data-tone="post" aria-pressed="false">Saw a post</button>
+              </div>
               <textarea aria-label="Sample message" rows="4" autocomplete="off" spellcheck="false"></textarea>
+              <p>Try editing this sample. Nothing gets sent. In the app you pick where to send it, and Ameliorate never sends for you.</p>
               <button class="log" id="back">Back to Today</button>
             </div>
+            <div id="plan" class="sheet" hidden>
+              <h3 id="plan-title"></h3>
+              <p>Move them to a day that works. No streak to break.</p>
+              <div class="days" role="radiogroup" aria-labelledby="plan-title"></div>
+              <label for="plan-note">Private note to yourself · optional</label>
+              <input id="plan-note" type="text" autocomplete="off" maxlength="80" placeholder="After lunch, ask about the book">
+              <div class="choices">
+                <button class="log" id="plan-save">Save plan</button>
+                <button class="log ghost" id="plan-cancel">Cancel</button>
+              </div>
+            </div>
           </div>
-          <div id="feedback" role="status"></div>
+          <div id="feedback" role="status"><noscript>This sample needs JavaScript. Everything else on the page works without it.</noscript></div>
           <nav class="tabs" aria-label="App preview">
             <button data-view="today" aria-current="page" disabled><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>Today</button>
             <button data-view="people" disabled><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20a7 6 0 0 1 14 0ZM16 5a3 3 0 0 1 0 6m2 3q4 1 4 6h-3"/></svg>People</button>
@@ -193,72 +177,141 @@
         </section>
       </div>
     </section>
-    <section class="wrap how" id="how" aria-labelledby="how-title">
-      <div class="chapter">
-        <h2 id="how-title">Three <em>small</em> steps</h2>
-        <p>From “we should catch up” to your next conversation.</p>
+
+    <section class="wrap why" aria-labelledby="why-title">
+      <svg class="sprig" viewBox="0 0 108 72" aria-hidden="true"><use href="#twig" transform="translate(26 68) rotate(14) scale(.76)"/></svg>
+      <h2 id="why-title" class="reveal">You saw their photo and meant to say hello. <em>By evening, the thought had slipped away.</em></h2>
+      <p class="reveal">Ameliorate gives that thought a place to land. One name, a first line that sounds like you, and a day that suits you.</p>
+    </section>
+
+    <section class="inside" id="inside" aria-labelledby="inside-title">
+      <div class="wrap chapter">
+        <h2 id="inside-title">A look <em>inside</em></h2>
+        <p>Four moments from the Android test build. The names are made up.</p>
       </div>
-      <ol class="steps">
-        <li>
-          <h3>Add people to circles</h3>
-          <p>Each circle has its own pace, like family every few days or old friends every couple of weeks. Start with a nickname or import the contacts you choose.</p>
+      <ol class="shelf" tabindex="0" aria-label="App screens. Scroll sideways for more.">
+        <li class="reveal">
+          <figure>
+            <div class="screen"><img src="art/screen-hello.webp" width="720" height="1224" loading="lazy" decoding="async" alt="The first screen asks “Who do you miss?” above a field for one name and a choice of Family, Friends or Outer."></div>
+            <figcaption>
+              <h3>Start with one name</h3>
+              <p>A nickname is enough. Add more whenever you like, or import only the contacts you choose.</p>
+            </figcaption>
+          </figure>
         </li>
-        <li>
-          <h3>See who’s due today</h3>
-          <p>Today gives you a short list. Tap a flower to see when you last talked and what you wanted to ask next.</p>
+        <li class="reveal">
+          <figure>
+            <div class="screen"><img src="art/screen-letter.webp" width="720" height="1224" loading="lazy" decoding="async" alt="A letter reads “Hey Maya, you crossed my mind today. Just sending a little hello.” with choices such as Ask how they are and Suggest a walk."></div>
+            <figcaption>
+              <h3>Find the first words</h3>
+              <p>Each person comes with a way to start. Edit it, then send it from your own messaging app.</p>
+            </figcaption>
+          </figure>
         </li>
-        <li>
-          <h3>Talk, then check them off</h3>
-          <p>Log a hello and your list gets shorter. Add a note for next time, or find a past conversation in Reflect.</p>
+        <li class="reveal">
+          <figure>
+            <div class="screen"><img src="art/screen-plan.webp" width="720" height="1224" loading="lazy" decoding="async" alt="A sheet titled “A day for Maya” offers Tomorrow, Wednesday or Sunday and a private note to yourself."></div>
+            <figcaption>
+              <h3>Not today? Pick another day</h3>
+              <p>Busy days happen. Move someone to a day that works and leave yourself a private note.</p>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure>
+            <div class="screen"><img src="art/screen-reflect.webp" width="720" height="1224" loading="lazy" decoding="async" alt="Reflect shows this week as a small garden, with a saved moment: “We picked a day for our lake walk.”"></div>
+            <figcaption>
+              <h3>Keep what you learned</h3>
+              <p>Log a hello and a note for next time. Reflect keeps your week, notes and follow-ups together.</p>
+            </figcaption>
+          </figure>
         </li>
       </ol>
     </section>
 
-    <section class="wrap split" aria-labelledby="features-title">
-      <h2 id="features-title">Built to stay out of <em>your way</em></h2>
-      <div class="disclosures">
-        <details>
-          <summary>Pick up where you left off</summary>
-          <ul>
-              <li>Save a follow-up while the conversation is fresh</li>
-              <li>Edit a conversation starter before opening your messaging app</li>
-              <li>Set a weekly goal and see how many people you’ve reached</li>
-            </ul>
-        </details>
-        <details>
-          <summary>Choose when to get reminders</summary>
-          <ul>
-              <li>Get a reminder only when someone is due</li>
-              <li>Pause reminders with quiet hours or quiet days</li>
-              <li>Keep names off the lock screen by default</li>
-            </ul>
-        </details>
-        <details>
-          <summary>Log several conversations at once</summary>
-          <ul>
-              <li>Check off everyone you talked to at the end of the day</li>
-              <li>Optionally log taps on Call or Text in the app, with undo</li>
-              <li>Schedule recurring check-ins for people you see regularly</li>
-            </ul>
-        </details>
-        <details>
-          <summary>Private by design</summary>
-          <ul>
-              <li>No account, no servers, no analytics, no ads</li>
-              <li>Optional biometric lock on supported devices</li>
-              <li>Export a backup file whenever you like</li>
-            </ul>
-        </details>
+    <section class="wrap quietly" aria-labelledby="features-title">
+      <div class="chapter">
+        <h2 id="features-title">Built to stay out of <em>your way</em></h2>
       </div>
+      <figure class="notice reveal">
+        <div class="notice-card" aria-hidden="true">
+          <img src="./favicon.svg" width="28" height="28" alt="">
+          <p><strong>Ameliorate · Evening</strong><span>Someone is due for a hello.</span></p>
+          <time>7:30 PM</time>
+        </div>
+        <figcaption class="caption">A reminder, if you turn them on: “Someone is due for a hello.”</figcaption>
+      </figure>
+      <ul class="traits">
+        <li class="reveal">
+          <h3>Reminders are off until you ask</h3>
+          <p>Turn them on and they still skip days when nobody is due, and keep to your quiet hours and quiet days.</p>
+        </li>
+        <li class="reveal">
+          <h3>Names stay off the lock screen</h3>
+          <p>A reminder says someone is due. It only says who if you choose that.</p>
+        </li>
+        <li class="reveal">
+          <h3>A pace for each circle</h3>
+          <p>Family every few days, old friends every couple of weeks. Change it whenever life does.</p>
+        </li>
+        <li class="reveal">
+          <h3>Catch up on logging</h3>
+          <p>Check off everyone you talked to at the end of the day. Every check-in has an undo.</p>
+        </li>
+        <li class="reveal">
+          <h3>Make it feel like yours</h3>
+          <p>Five colour worlds, flowers or charms for portraits, light and dark, and a Lightweight mode for older phones.</p>
+        </li>
+        <li class="reveal">
+          <h3>Lock it, back it up, take it with you</h3>
+          <p>Optional fingerprint or face lock. Export a readable backup whenever you like.</p>
+        </li>
+      </ul>
     </section>
 
     <section class="privacy-band" aria-labelledby="private-title">
+      <picture class="field">
+        <source srcset="art/dusk-field-s.webp 1200w, art/dusk-field.webp 2400w" sizes="100vw" media="(prefers-color-scheme: dark)" data-night>
+        <img src="art/dawn-field.webp" srcset="art/dawn-field-s.webp 1200w, art/dawn-field.webp 2400w" sizes="100vw" width="2400" height="375" loading="lazy" decoding="async" alt="">
+      </picture>
       <div class="wrap">
-        <svg class="sprig" viewBox="0 0 108 72" aria-hidden="true"><use href="#twig" transform="translate(26 68) rotate(14) scale(.76)"/></svg>
         <h2 id="private-title">Your notes are <em>yours.</em></h2>
         <p>Ameliorate saves your notes on your phone. There’s no account or sync service. You can export a copy, and your phone’s backup settings may also apply.</p>
+        <ul class="nots">
+          <li>No account</li><li>No servers</li><li>No analytics</li><li>No ads</li>
+        </ul>
         <a href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
       </div>
+    </section>
+
+    <section class="wrap test" id="test" aria-labelledby="test-title">
+      <div class="note">
+        <h2 id="test-title">Two weeks. <em>A few minutes.</em></h2>
+        <p>I see posts from friends I haven’t actually talked to in months. I built Ameliorate to turn “I should message them” into a small plan I’ll remember.</p>
+        <p>I’m looking for people to try it on Android for two weeks. A few minutes today and another look tomorrow would help a lot. I’d especially like to hear where it feels awkward, slow or too personal.</p>
+        <div class="actions">
+          <a class="btn primary" href="join/">Request an Android invite</a>
+          <a class="jump" href="join/#iphone">On iPhone? Join the waitlist</a>
+        </div>
+      </div>
+      <ol class="path">
+        <li class="reveal">
+          <h3>Ask for an invite</h3>
+          <p>Email me the address you use on Google Play. That’s the only thing I need from you.</p>
+        </li>
+        <li class="reveal">
+          <h3>Opt in, then install</h3>
+          <p>Open the invite with that same account. Sending the email alone doesn’t enroll you.</p>
+        </li>
+        <li class="reveal">
+          <h3>Stay opted in for 14 days</h3>
+          <p>Use it as much or as little as you like. Nicknames are enough, and you can skip contact access.</p>
+        </li>
+        <li class="reveal">
+          <h3>Tell me one thing</h3>
+          <p>Where did you hesitate? One sentence from Settings → Send feedback is plenty.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="wrap split" id="faq" aria-labelledby="faq-title">
@@ -277,6 +330,10 @@
             <p>Not unless you want it to. Notifications start off, and even the most attentive setting caps how many you get, skips days when nobody is due, and respects your quiet hours and quiet days.</p>
           </details>
           <details>
+            <summary>Do I have to give it my contacts?</summary>
+            <p>No. You can type a name or a nickname and never grant contact access. If you do import, you pick which people come in.</p>
+          </details>
+          <details>
             <summary>Is there an iPhone version?</summary>
             <p>Android comes first. You can <a href="join/#iphone">request an email when iPhone testing opens</a>.</p>
           </details>
@@ -291,11 +348,41 @@
           </details>
       </div>
     </section>
+
+    <section class="miss" aria-labelledby="miss-title">
+      <div class="lake still" aria-hidden="true">
+        <i class="sky"></i>
+        <i class="plate stars"></i>
+        <svg class="orb" viewBox="-40 -40 80 80">
+          <circle class="sun-disc" r="11"/>
+          <path class="moon-disc" d="M3.68-10.37A11 11 0 1 1-10.36 3.68C0 9 10-1 3.67-10.4Z"/>
+        </svg>
+        <i class="plate ridge"></i>
+        <i class="plate island"></i>
+        <i class="plate shore-r"></i>
+        <i class="plate shore-l"></i>
+        <i class="plate meadow"></i>
+      </div>
+      <div class="wrap">
+        <h2 id="miss-title">Who do you <em>miss?</em></h2>
+        <form class="grow" id="grow" hidden>
+          <div class="charm bloom coral big" aria-hidden="true"><i></i><span></span></div>
+          <label for="grow-name">Type a name and see the flower they’d get in the app.</label>
+          <input id="grow-name" type="text" aria-describedby="grow-note" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="A name or a nickname">
+          <p class="small" id="grow-note">Nothing you type leaves this page.</p>
+        </form>
+        <div class="actions">
+          <a class="btn primary" href="join/">Request an Android invite</a>
+          <a class="jump" href="join/#iphone">iPhone waitlist</a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="wrap foot">
     <span>© 2026 Ameliorate</span>
     <nav aria-label="Footer">
       <a href="./">Home</a>
+      <a href="./join/">Join the test</a>
       <a href="./privacy.html">Privacy</a>
       <a href="https://buymeacoffee.com/amaan0xb81e" rel="noopener">Support</a>
     </nav>
