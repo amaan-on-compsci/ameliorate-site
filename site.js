@@ -63,6 +63,80 @@ function noteScroll() {
 window.addEventListener('scroll', noteScroll, { passive: true });
 noteScroll();
 
+// Once the evening half of the homepage is under the header, the header joins it.
+const evening = document.querySelector('main .evening');
+const header = document.querySelector('.nav');
+if (evening) {
+  const dusk = () => header.classList.toggle('evening', evening.getBoundingClientRect().top < header.offsetHeight / 2);
+  window.addEventListener('scroll', dusk, { passive: true });
+  window.addEventListener('resize', dusk);
+  dusk();
+}
+
+// A look inside: on a wide screen the four screens become one large phone and its
+// four moments. It turns by itself until someone points at a moment or picks one.
+const inside = document.querySelector('.inside');
+const wide = window.matchMedia('(min-width: 901px)');
+if (inside) {
+  const moments = [...inside.querySelectorAll('.shelf li')];
+  const titles = moments.map(moment => moment.querySelector('h3'));
+  const names = titles.map(title => title.textContent);
+  let picks = [];
+  moments.forEach((moment, i) => {
+    const caption = moment.querySelector('figcaption');
+    caption.addEventListener('pointerenter', () => wide.matches && show(i, true));
+    caption.addEventListener('click', () => wide.matches && show(i, true));
+  });
+  // The titles are only buttons while there is something for them to switch.
+  function label() {
+    picks = titles.map((title, i) => {
+      if (!wide.matches) return void (title.textContent = names[i]);
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'pick';
+      pick.textContent = names[i];
+      pick.addEventListener('click', () => show(i, true));
+      pick.addEventListener('focus', () => show(i, true));
+      title.replaceChildren(pick);
+      return pick;
+    });
+  }
+  let current = -1, timer = 0, inView = false;
+  function show(i, byHand) {
+    if (byHand) hold();
+    if (i === current) return;
+    current = i;
+    moments.forEach((moment, n) => moment.classList.toggle('on', n === i));
+    picks.forEach((pick, n) => pick?.setAttribute('aria-pressed', String(n === i)));
+  }
+  function hold() {
+    clearInterval(timer);
+    timer = 0;
+    inside.classList.remove('auto');
+  }
+  function turn() {
+    const should = wide.matches && inView && !still.matches && !document.hidden && inside.classList.contains('auto');
+    if (should && !timer) timer = setInterval(() => show((current + 1) % moments.length), 5200);
+    if (!should && timer) { clearInterval(timer); timer = 0; }
+  }
+  function arrange() {
+    inside.classList.toggle('focus', wide.matches);
+    if (!wide.matches) hold();
+    label();
+    current = -1;
+    show(0);
+    turn();
+  }
+  inside.classList.add('auto');
+  wide.addEventListener('change', arrange);
+  document.addEventListener('visibilitychange', turn);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    turn();
+  }, { threshold: 0.35 }).observe(inside);
+  arrange();
+}
+
 // Sections ease in the first time they are seen.
 const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !still.matches) {

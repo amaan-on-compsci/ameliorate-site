@@ -229,59 +229,68 @@
       </ol>
     </section>
 
+    <!-- The sun sets here. On the light theme everything below is evening. -->
+    <div class="sunset" aria-hidden="true"><i class="disc"></i><i class="plate hills"></i></div>
+    <div class="evening">
     <section class="wrap quietly" aria-labelledby="features-title">
-      <div class="chapter">
-        <h2 id="features-title">Built to stay out of <em>your way</em></h2>
-      </div>
-      <figure class="notice reveal">
-        <div class="notice-card" aria-hidden="true">
-          <img src="./favicon.svg" width="28" height="28" alt="">
-          <p><strong>Ameliorate · Evening</strong><span>Someone is due for a hello.</span></p>
-          <time>7:30 PM</time>
+      <figure class="lockscreen reveal">
+        <div class="lock" aria-hidden="true">
+          <div class="lake mini">
+            <i class="sky"></i>
+            <i class="plate stars"></i>
+            <svg class="orb" viewBox="-40 -40 80 80">
+              <circle class="sun-disc" r="11"/>
+              <path class="moon-disc" d="M3.68-10.37A11 11 0 1 1-10.36 3.68C0 9 10-1 3.67-10.4Z"/>
+            </svg>
+            <i class="plate ridge"></i>
+            <i class="plate island"></i>
+            <i class="plate shore-l"></i>
+            <i class="plate meadow"></i>
+          </div>
+          <p class="clock">7:30<small>Evening</small></p>
+          <div class="notice-card">
+            <img src="./favicon.svg" width="28" height="28" alt="">
+            <p><strong>Ameliorate · Evening</strong><span>Someone is due for a hello.</span></p>
+            <span class="when">now</span>
+          </div>
         </div>
-        <figcaption class="caption">A reminder, if you turn them on: “Someone is due for a hello.”</figcaption>
+        <figcaption class="caption">A reminder, if you turn them on. It says someone is due, and no more.</figcaption>
       </figure>
-      <ul class="traits">
-        <li class="reveal">
-          <h3>Reminders are off until you ask</h3>
-          <p>Turn them on and they still skip days when nobody is due, and keep to your quiet hours and quiet days.</p>
-        </li>
-        <li class="reveal">
-          <h3>Names stay off the lock screen</h3>
-          <p>A reminder says someone is due. It only says who if you choose that.</p>
-        </li>
-        <li class="reveal">
-          <h3>A pace for each circle</h3>
-          <p>Family every few days, old friends every couple of weeks. Change it whenever life does.</p>
-        </li>
-        <li class="reveal">
-          <h3>Catch up on logging</h3>
-          <p>Check off everyone you talked to at the end of the day. Every check-in has an undo.</p>
-        </li>
-        <li class="reveal">
-          <h3>Make it feel like yours</h3>
-          <p>Five colour worlds, flowers or charms for portraits, light and dark, and a Lightweight mode for older phones.</p>
-        </li>
-        <li class="reveal">
-          <h3>Lock it, back it up, take it with you</h3>
-          <p>Optional fingerprint or face lock. Export a readable backup whenever you like.</p>
-        </li>
-      </ul>
+      <div class="lede">
+        <h2 id="features-title">Built to stay out of <em>your way</em></h2>
+        <ul class="traits">
+          <li class="reveal">
+            <div class="charm bloom coral" aria-hidden="true"><i></i></div>
+            <div>
+              <h3>Quiet until you ask</h3>
+              <p>Reminders start switched off. Turn them on and they keep to your quiet hours and quiet days, skip days when nobody is due, and leave names off the lock screen unless you choose otherwise.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="charm star honey" aria-hidden="true"><i></i></div>
+            <div>
+              <h3>Your pace, your look</h3>
+              <p>Family every few days, old friends every couple of weeks. Five colour worlds, flowers or charms for portraits, and a Lightweight mode for older phones.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="charm shell rose" aria-hidden="true"><i></i></div>
+            <div>
+              <h3>Easy to keep up with</h3>
+              <p>Check off everyone you talked to at the end of the day, with undo. Lock the app with a fingerprint or your face, and export a readable backup whenever you like.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <section class="privacy-band" aria-labelledby="private-title">
-      <picture class="field">
-        <source srcset="art/dusk-field-s.webp 1200w, art/dusk-field.webp 2400w" sizes="100vw" media="(prefers-color-scheme: dark)" data-night>
-        <img src="art/dawn-field.webp" srcset="art/dawn-field-s.webp 1200w, art/dawn-field.webp 2400w" sizes="100vw" width="2400" height="375" loading="lazy" decoding="async" alt="">
-      </picture>
-      <div class="wrap">
-        <h2 id="private-title">Your notes are <em>yours.</em></h2>
-        <p>Ameliorate saves your notes on your phone. There’s no account or sync service. You can export a copy, and your phone’s backup settings may also apply.</p>
-        <ul class="nots">
-          <li>No account</li><li>No servers</li><li>No analytics</li><li>No ads</li>
-        </ul>
-        <a href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
-      </div>
+    <section class="wrap yours" aria-labelledby="private-title">
+      <h2 id="private-title">Your notes are <em>yours.</em></h2>
+      <p>Ameliorate saves your notes on your phone. There’s no account or sync service. You can export a copy, and your phone’s backup settings may also apply.</p>
+      <ul class="nots">
+        <li>No account</li><li>No servers</li><li>No analytics</li><li>No ads</li>
+      </ul>
+      <a href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="wrap test" id="test" aria-labelledby="test-title">
@@ -315,7 +324,11 @@
     </section>
 
     <section class="wrap split" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions</h2>
+      <div class="ask">
+        <h2 id="faq-title">Questions</h2>
+        <p>Something else on your mind? Write to <a href="mailto:hello@amaan0xb81e.com?subject=A%20question%20about%20Ameliorate">hello@amaan0xb81e.com</a>.</p>
+        <i class="cabin" aria-hidden="true"></i>
+      </div>
       <div class="disclosures">
           <details>
             <summary>Does Ameliorate read my messages or call history?</summary>
@@ -377,7 +390,9 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
+  <div class="evening">
   <footer class="wrap foot">
     <span>© 2026 Ameliorate</span>
     <nav aria-label="Footer">
@@ -387,5 +402,6 @@
       <a href="https://buymeacoffee.com/amaan0xb81e" rel="noopener">Support</a>
     </nav>
   </footer>
+  </div>
 </body>
 </html>

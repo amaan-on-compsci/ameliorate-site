@@ -3,9 +3,10 @@
 
   python3 tools/build-art.py [scene] [charms] [shots]
 
-scene   the layered lake and the field from tools/paint.html (needs Chrome)
+scene   the layered lake and the sunset hills from tools/paint.html (needs Chrome).
+        PAINT='?only=hills,ridge' repaints just those layers.
 charms  the 3D portrait bakes, at twice the app's size (needs Node)
-shots   the Play screenshots, cropped below the status bar
+shots   the four Play screenshots the page shows, cropped below the status bar
 
 With no names it does everything. The app checkout is expected beside this
 one (../ameliorate) or at $AMELIORATE_APP. Needs Pillow with WebP.
@@ -33,7 +34,7 @@ if 'scene' in jobs:
     chrome = os.environ.get('CHROME', 'google-chrome')
     dom = subprocess.run(
         [chrome, '--headless=new', '--no-sandbox', '--disable-gpu', '--virtual-time-budget=60000',
-         '--dump-dom', (site / 'tools' / 'paint.html').as_uri()],
+         '--dump-dom', (site / 'tools' / 'paint.html').as_uri() + os.environ.get('PAINT', '')],
         capture_output=True, text=True, timeout=600).stdout
     plates = re.findall(r'<pre data-name="([\w-]+)">data:image/png;base64,([^<]+)</pre>', dom)
     if not plates:
@@ -64,8 +65,7 @@ if 'charms' in jobs:
             save(light, f'charm-{shape}', 76, width=288, alpha_quality=88)
 
 if 'shots' in jobs:
-    names = ['today', 'letter', 'plan', 'reflect', 'rhythm', 'look', 'one', 'hello']
-    for i, name in enumerate(names, 1):
+    for i, name in ((2, 'letter'), (3, 'plan'), (4, 'reflect'), (8, 'hello')):
         shot = Image.open(app / 'assets' / 'store' / 'screenshots' / f'play-phone-{i:02d}-{name}.png').convert('RGB')
         # The capture's status bar belongs to a different phone than the reader's.
         shot = shot.crop((0, 84, shot.width, shot.height))

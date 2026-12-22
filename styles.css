@@ -24,66 +24,33 @@
   font-display: swap;
 }
 
-:root {
-  color-scheme: light;
-  --bg: #faf4ec;
-  --wash: #f2e6dc;
-  --surface: #fffbf6;
-  --line: #e4d4c5;
-  --text: #261c1b;
-  --secondary: #614d4a;
-  --muted: #765d59;
-  --pink: #a5365b;
-  --blush: #f6e1e5;
-  --leaf: #2e7a5d;
-  --warm: #c94e3d;
-  --gold: #a86e16;
-  --shadow: #6b3f341b;
-  --serif: Fraunces, Georgia, serif;
-  --nav-h: 5rem;
-  /* One of these is empty and the other invalid, so var(--day, A) var(--night, B) picks a side. */
-  --day: initial;
-  --night: ;
+/* Light theme is the lake at dawn and dark theme is the same lake at dusk.
+   One of --day and --night is empty and the other invalid, so
+   var(--day, A) var(--night, B) picks a side. .evening pins part of a page to dusk:
+   on the light homepage the day ends half-way down. */
+:root { color-scheme: light; --day: initial; --night: ; --serif: Fraunces, Georgia, serif; --nav-h: 5rem }
+:root[data-scheme=dark],.evening { color-scheme: dark; --day: ; --night: initial }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme]) { color-scheme: dark; --day: ; --night: initial }
 }
-:root[data-scheme=dark] {
-  color-scheme: dark;
-  --bg: #130f14;
-  --wash: #271c29;
-  --surface: #1c151e;
-  --line: #473648;
-  --text: #faf2f4;
-  --secondary: #cbb8c0;
-  --muted: #b49ea9;
-  --pink: #f29ab5;
-  --blush: #412430;
-  --leaf: #70c7a1;
-  --warm: #f28b79;
-  --gold: #f0bd5e;
-  --shadow: #0004;
-  --day: ;
-  --night: initial;
+:root,.evening {
+  --bg: var(--day, #faf4ec) var(--night, #130f14);
+  --wash: var(--day, #f2e6dc) var(--night, #271c29);
+  --surface: var(--day, #fffbf6) var(--night, #1c151e);
+  --line: var(--day, #e4d4c5) var(--night, #473648);
+  --text: var(--day, #261c1b) var(--night, #faf2f4);
+  --secondary: var(--day, #614d4a) var(--night, #cbb8c0);
+  --muted: var(--day, #765d59) var(--night, #b49ea9);
+  --pink: var(--day, #a5365b) var(--night, #f29ab5);
+  --blush: var(--day, #f6e1e5) var(--night, #412430);
+  --leaf: var(--day, #2e7a5d) var(--night, #70c7a1);
+  --warm: var(--day, #c94e3d) var(--night, #f28b79);
+  --gold: var(--day, #a86e16) var(--night, #f0bd5e);
+  --shadow: var(--day, #6b3f341b) var(--night, #0004);
+  --deep: var(--day, #2a152030) var(--night, #0008);
 }
-@supports (color: light-dark(white, black)) {
-  :root:not([data-scheme]) {
-    color-scheme: light dark;
-    --bg: light-dark(#faf4ec, #130f14);
-    --wash: light-dark(#f2e6dc, #271c29);
-    --surface: light-dark(#fffbf6, #1c151e);
-    --line: light-dark(#e4d4c5, #473648);
-    --text: light-dark(#261c1b, #faf2f4);
-    --secondary: light-dark(#614d4a, #cbb8c0);
-    --muted: light-dark(#765d59, #b49ea9);
-    --pink: light-dark(#a5365b, #f29ab5);
-    --blush: light-dark(#f6e1e5, #412430);
-    --leaf: light-dark(#2e7a5d, #70c7a1);
-    --warm: light-dark(#c94e3d, #f28b79);
-    --gold: light-dark(#a86e16, #f0bd5e);
-    --shadow: light-dark(#6b3f341b, #0004);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-scheme]) { --day: ; --night: initial }
-  }
-}
+.evening { background: var(--bg); color: var(--text) }
+.nav.evening { background: none }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + .5rem) }
 body {
@@ -95,7 +62,7 @@ body {
 }
 [hidden] { display: none !important }
 h1,h2,h3,p,ol,ul,figure { margin: 0 }
-h1,h2,h3,.brand { font: 600 1em/1.1 var(--serif); letter-spacing: -.035em; text-wrap: balance }
+h1,h2,h3,.brand { font: 600 1em/1.1 var(--serif); letter-spacing: -.035em; text-wrap: balance; color: var(--text) }
 h1 { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.015; letter-spacing: -.052em }
 h2 { font-size: clamp(2.4rem, 4.3vw, 4rem) }
 h3 { font-size: 1.65rem }
@@ -104,6 +71,8 @@ p,li { color: var(--secondary); text-wrap: pretty }
 strong { color: var(--text); font-weight: 600 }
 a { color: var(--pink); font-weight: 600; text-underline-offset: .25em; text-decoration-thickness: 1px }
 a:hover { text-decoration-thickness: 2px }
+/* The address has a 0x in it, which the font would otherwise set as a multiplication sign. */
+a[href^="mailto:"],.email { font-variant-ligatures: none; font-feature-settings: "calt" 0 }
 button { font: inherit; background: none; border: 0; color: inherit; padding: 0 }
 button:enabled,summary { cursor: pointer }
 button,a,summary { touch-action: manipulation }
@@ -185,7 +154,7 @@ main { overflow: clip; overflow-wrap: anywhere; container: page / inline-size }
 .lake {
   --u: 1.5px;
   --hz: 60%;
-  --sx: 56%;
+  --sx: 56.25%;
   --ix: 55%;
   --x0: calc(var(--sx) - 540 * var(--u));
   --sun: var(--day, 1) var(--night, 0);
@@ -259,7 +228,7 @@ main { overflow: clip; overflow-wrap: anywhere; container: page / inline-size }
 .meadow {
   --w: max(100%, 46rem);
   left: 50%;
-  bottom: calc(-40 * var(--u));
+  bottom: 0;
   width: var(--w);
   margin-left: calc(var(--w) / -2);
   aspect-ratio: 800 / 190;
@@ -310,6 +279,8 @@ html:not(.js) .touch { display: none }
   display: grid;
   grid-template-columns: 1fr calc(var(--inner) * .49) calc(var(--inner) * .51) 1fr;
   min-height: max(100svh, 45rem);
+  /* The far layers sink as the page scrolls. They stay inside the hero. */
+  overflow: clip;
 }
 /* The sky runs up behind the header. */
 .lakeside main { margin-top: calc(-1 * var(--nav-h)) }
@@ -535,76 +506,186 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
 #list h3 { margin: .6rem 0 .5rem }
 #list > p { margin-top: .5rem }
 
-/* After the lake */
-.chapter,.privacy-band,.why,.miss { text-align: center }
+/* After the lake: morning on paper, a sunset, then the evening half. */
+.chapter,.why,.yours,.miss { text-align: center }
 .chapter p { margin-top: 1rem; font-size: 1.08rem }
-.why { padding-block: clamp(5rem, 11vw, 9rem) clamp(4rem, 8vw, 7rem); max-width: 60rem }
+.hero::after,.asking::after {
+  content: "";
+  position: relative;
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: end;
+  height: calc(64 * var(--u));
+  background: linear-gradient(transparent, var(--bg) 82%);
+  pointer-events: none;
+}
+.why { padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3.5rem, 7vw, 6rem); max-width: 60rem }
 .why h2 { font-size: clamp(2rem, 4.1vw, 3.5rem); line-height: 1.14 }
 .why p { max-width: 33rem; margin: 1.75rem auto 0; font-size: 1.12rem }
 .sprig { width: 6rem; margin-bottom: .6rem }
 
-.inside { padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 9vw, 8rem); background: linear-gradient(var(--bg), var(--wash) 22%, var(--wash) 74%, var(--bg)) }
+.inside { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem) }
 .shelf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1.25rem, 3vw, 3rem);
   width: min(87%, 75rem);
-  margin: 3.5rem auto 0;
+  margin: 3rem auto 0;
   padding: 0;
   list-style: none;
 }
-.shelf li:nth-child(even) { margin-top: 3.5rem }
+.shelf li { margin: 0 }
 .screen {
   overflow: hidden;
-  border-radius: clamp(1.3rem, 2.2vw, 2rem);
-  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--line), 0 26px 50px #2a152030;
-  background: var(--surface);
+  border: clamp(4px, .5vw, 7px) solid #241a20;
+  border-radius: clamp(1.4rem, 2.4vw, 2.4rem);
+  box-shadow: 0 0 0 1px #6a55604d, 0 30px 60px var(--deep), 0 8px 18px var(--deep);
+  background: #241a20;
 }
 .screen img { display: block; width: 100% }
-.shelf figcaption { padding: 1.6rem .2rem 0 }
+.shelf figcaption { padding: 1.5rem .2rem 0 }
 .shelf h3 { font-size: 1.4rem }
 .shelf p { margin-top: .5rem; font-size: .95rem }
+.pick { text-align: left; font: inherit; letter-spacing: inherit; color: inherit }
+/* With JavaScript on a wide screen: one large phone, and its four moments beside it. */
+.focus .shelf {
+  grid-template-columns: minmax(0, 27rem) minmax(0, 22.5rem);
+  grid-template-rows: repeat(4, auto);
+  justify-content: center;
+  align-content: center;
+  column-gap: clamp(3rem, 8vw, 7.5rem);
+  row-gap: 0;
+}
+.focus .shelf li,.focus .shelf figure { display: contents }
+.focus .screen { grid-area: 1 / 2 / 5 / 3; align-self: center; opacity: 0; scale: .965; pointer-events: none }
+.focus li.on .screen { opacity: 1; scale: 1; pointer-events: auto }
+.focus figcaption {
+  position: relative;
+  grid-column: 1;
+  padding: 1.35rem 0 1.35rem 1.6rem;
+  border-left: 1px solid var(--line);
+  cursor: pointer;
+}
+.focus figcaption::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--pink);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.focus li.on figcaption::before { transform: none }
+.focus .shelf h3 { font-size: 1.7rem; color: var(--secondary) }
+.focus .shelf p { max-width: 24em; font-size: 1rem; opacity: .72 }
+.focus li.on h3 { color: var(--text) }
+.focus li.on p { opacity: 1 }
 
-.quietly,.test,.split { padding-block: clamp(4rem, 8vw, 7.5rem) }
-.quietly { display: grid; grid-template-columns: 38% 55%; justify-content: space-between; row-gap: 2.5rem }
-.quietly .chapter { text-align: left }
-.notice { grid-column: 1; align-self: start }
+/* The sun goes down between the two halves of the page. */
+.sunset {
+  --u: max(calc(100vw / 960), 1.15px);
+  position: relative;
+  height: calc(250 * var(--u));
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse calc(230 * var(--u)) calc(120 * var(--u)) at 62% calc(100% - 96 * var(--u)), var(--day, #fff3d2e6) var(--night, #ff936b66), transparent 72%),
+    linear-gradient(#130f14, #130f14) 0 100% / 100% calc(60 * var(--u)) no-repeat,
+    var(--day, linear-gradient(var(--bg), #f8e6cc 30%, #f6cfa4 56%, #eba88c 80%, #cf8489))
+    var(--night, linear-gradient(var(--bg), #1b1424 34%, #2c1d3b 60%, #5a3858 86%, #8e5870));
+}
+.sunset > * { position: absolute }
+.sunset .disc {
+  left: 62%;
+  bottom: calc(86 * var(--u));
+  width: calc(46 * var(--u));
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #fff6dc;
+  box-shadow: 0 0 calc(30 * var(--u)) calc(8 * var(--u)) #fff1c9aa;
+  opacity: var(--day, 1) var(--night, 0);
+}
+.sunset .hills {
+  left: 50%;
+  bottom: 0;
+  width: max(100%, 960 * var(--u));
+  margin-left: calc(max(100%, 960 * var(--u)) / -2);
+  aspect-ratio: 960 / 132;
+  background-image: url(art/dusk-hills.webp);
+}
+
+.quietly,.yours,.test,.split { padding-block: clamp(3rem, 6vw, 5.5rem) }
+.quietly { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 37rem); justify-content: center; align-items: center; gap: 3rem clamp(3rem, 8vw, 7.5rem); padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem) }
+.lockscreen { justify-self: center; width: min(100%, 21rem) }
+.lock {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: .62;
+  overflow: hidden;
+  border: 7px solid #241a20;
+  border-radius: 2.6rem;
+  box-shadow: 0 0 0 1px #6a556066, 0 34px 70px #0009;
+  background: var(--bg);
+}
+.lock .lake.mini { --u: calc(100cqi / 250); --hz: 71%; --sx: 64%; --ix: 78%; -webkit-mask: none; mask: none }
+.lock .mini .meadow { --w: 250%; bottom: -1% }
+.lock .mini .shore-l { --s: 1.1; left: calc(-62 * var(--u)) }
+.clock { position: absolute; inset: 9% 0 auto; text-align: center; color: var(--text); font: 600 clamp(3rem, 25cqi, 4.6rem)/1 var(--serif); letter-spacing: -.04em }
+.clock small { display: block; margin-top: .5rem; font: 400 .8rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--secondary) }
 .notice-card {
+  position: absolute;
+  inset: 33% .6rem auto;
   display: flex;
   align-items: center;
-  gap: .8rem;
-  max-width: 23rem;
-  padding: .85rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 1.3rem;
-  background: var(--surface);
-  box-shadow: 0 14px 34px var(--shadow);
-  font-size: .88rem;
-  line-height: 1.4;
+  gap: .6rem;
+  padding: .7rem .75rem;
+  border-radius: 1.2rem;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 8px 22px #0006;
+  font-size: .8rem;
+  line-height: 1.35;
 }
 .notice-card img { border-radius: 8px; flex: none }
 .notice-card p { flex: 1; color: var(--secondary) }
-.notice-card strong { display: block; font-size: .8rem }
-.notice-card time { align-self: start; color: var(--muted); font-size: .74rem; white-space: nowrap }
-.caption { margin-top: .8rem; color: var(--muted); font-size: .85rem }
-.traits { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8%; padding: 0; list-style: none; border-top: 1px solid var(--line) }
-.traits li { margin: 0; padding-block: 1.5rem 1.6rem; border-bottom: 1px solid var(--line) }
-.traits h3 { font-size: 1.3rem; line-height: 1.2 }
-.traits p { margin-top: .5rem; font-size: .96rem }
+.notice-card strong { display: block; font-size: .74rem }
+.when { align-self: start; color: var(--muted); font-size: .7rem }
+.caption { margin-top: 1.3rem; text-align: center; color: var(--muted); font-size: .85rem }
+.traits { display: grid; gap: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: 0; list-style: none }
+.traits li { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 1.8rem); margin: 0; padding-block: 1.5rem; border-top: 1px solid var(--line) }
+.traits .charm { position: relative; left: auto; top: auto; translate: none; flex: none; width: clamp(3.6rem, 7vw, 5.2rem); min-width: 0 }
+.traits h3 { font-size: 1.45rem; line-height: 1.2 }
+.traits p { margin-top: .4rem; font-size: .98rem }
 
-.privacy-band { position: relative; background: var(--wash); padding-block: 0 5rem }
-.field { display: block; height: clamp(7rem, 15vw, 13rem); overflow: hidden }
-.field img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55% }
-.privacy-band p { max-width: 34rem; margin: 1rem auto 1.5rem }
+.yours { position: relative; max-width: 46rem }
+.yours p { max-width: 34rem; margin: 1.1rem auto 1.6rem; font-size: 1.06rem }
 .nots { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 0 0 1.6rem; padding: 0; list-style: none; font-weight: 600 }
 .nots li { display: flex; align-items: center; gap: .5rem; margin: 0; color: var(--text) }
 .nots li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--leaf) }
+/* A few fireflies stay with the promise. */
+.yours::before,.yours::after {
+  content: "";
+  position: absolute;
+  inset: 0 -30%;
+  z-index: -1;
+  background:
+    radial-gradient(circle 5px at 8% 30%, #ffd98a, #ffbe5244 45%, transparent 100%),
+    radial-gradient(circle 4px at 21% 78%, #ffd98a, #ffbe5244 45%, transparent 100%),
+    radial-gradient(circle 6px at 84% 22%, #ffd98a, #ffbe5244 45%, transparent 100%),
+    radial-gradient(circle 4px at 93% 64%, #ffd98a, #ffbe5244 45%, transparent 100%),
+    radial-gradient(circle 3px at 68% 92%, #ffd98a, #ffbe5244 45%, transparent 100%);
+  pointer-events: none;
+}
+.yours::after { inset: 12% -22% -8%; transform: scaleX(-1); opacity: .6 }
+.evening .yours,.evening .quietly,.evening .test,.evening .split { isolation: isolate }
 
-.test { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; align-items: start }
+.test { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; align-items: start; padding-bottom: clamp(2rem, 4vw, 3.5rem) }
+.note h2 em { display: inline-block }
 .note p { margin-top: 1.2rem; font-size: 1.06rem; max-width: 30em }
 .note .actions { margin-top: 2rem }
 .path { padding: 0; list-style: none; counter-reset: step }
 .path li { position: relative; margin: 0; padding: 0 0 2rem 4.2rem; counter-increment: step }
+.path li:last-child { padding-bottom: 0 }
 .path li::before {
   content: counter(step);
   position: absolute;
@@ -625,6 +706,20 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
 .path p { margin-top: .4rem }
 
 .split { display: grid; grid-template-columns: 37% 55%; justify-content: space-between }
+.ask p { margin-top: 1.2rem; max-width: 22em }
+/* Someone is home: the near cabin, on its own. */
+.cabin {
+  --u: 1.6px;
+  display: block;
+  width: calc(210 * var(--u));
+  height: calc(136 * var(--u));
+  margin: 1.6rem 0 0 calc(-14 * var(--u));
+  background:
+    url(art/dusk-shore-l.webp) calc(-26 * var(--u)) calc(-30 * var(--u)) / calc(240 * var(--u)) calc(165.6 * var(--u)) no-repeat,
+    radial-gradient(ellipse 34% 38% at 58% 56%, #ffb45a26, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 60% 62% at 56% 54%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 62% at 56% 54%, #000 40%, transparent 100%);
+}
 .disclosures { border-top: 1px solid var(--line) }
 details { border-bottom: 1px solid var(--line) }
 summary {
@@ -648,21 +743,20 @@ li + li { margin-top: .45rem }
 li::marker { color: var(--pink) }
 
 /* The last look at the lake, and a flower for whoever came to mind. */
-.miss { position: relative; display: grid; padding-block: clamp(4rem, 9vw, 7rem) 0; --u: max(calc(100vw / 960), 1.15px) }
+.miss { position: relative; display: grid; padding-block: clamp(3rem, 7vw, 5.5rem) 0; --u: max(calc(100vw / 960), 1.15px) }
 .miss > * { grid-area: 1 / 1 }
-.miss > .lake { --u: inherit; --hz: calc(100% - 120 * var(--u)); --sx: 50%; --ix: 74% }
-.miss > .lake .meadow { bottom: calc(-10 * var(--u)) }
-.miss > .wrap { position: relative; padding-bottom: calc(250 * var(--u)) }
+.miss > .lake { --u: inherit; --hz: calc(100% - 172 * var(--u)); --ix: 76% }
+.miss > .wrap { position: relative; padding-bottom: calc(300 * var(--u)) }
 .miss h2 { font-size: clamp(2.8rem, 6vw, 5rem) }
 .miss .actions { justify-content: center }
 .miss .jump { color: var(--text) }
 .grow { display: grid; justify-items: center; max-width: 24rem; margin: 1.5rem auto 0 }
-.grow label { margin-top: 1rem; color: var(--text) }
+.grow label { margin-top: 1rem; max-width: 19em; color: var(--text); text-wrap: balance }
 .grow input { margin-top: .8rem; text-align: center; border-radius: 999px; background: color-mix(in srgb, var(--surface) 86%, transparent) }
 .charm.big { position: relative; left: auto; top: auto; translate: none; width: 8.5rem; margin-top: .6rem; font-size: 2.1rem }
 .small { font-size: .92rem; color: var(--muted) }
 .grow .small { margin-top: .5rem; color: var(--secondary) }
-.home .foot { border-top: 0 }
+.evening .foot { border-top: 0 }
 
 /* Invitations and the store policy */
 .doc,.invite {
@@ -674,10 +768,10 @@ li::marker { color: var(--pink) }
 }
 .doc h1,.asking h1 { font-size: clamp(2.9rem, 5.5vw, 4.5rem); margin-bottom: 1.5rem }
 /* The invitation is asked from the near shore. */
-.asking { --u: max(calc(100vw / 960), 1.15px); display: grid; font-size: 1.06rem; line-height: 1.75 }
+.asking { --u: max(calc(100vw / 760), 1.15px); display: grid; font-size: 1.06rem; line-height: 1.75 }
 .asking > * { grid-area: 1 / 1 }
-.asking > .lake { --u: inherit; --hz: calc(100% - 150 * var(--u)); --sx: 71%; --ix: 70% }
-.asking > .wrap { position: relative; padding-block: calc(var(--nav-h) + clamp(1.5rem, 5vw, 4rem)) calc(205 * var(--u)) }
+.asking > .lake { --u: inherit; --hz: calc(100% - 132 * var(--u)); --sx: 71.05%; --ix: 66% }
+.asking > .wrap { position: relative; padding-block: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) calc(176 * var(--u)) }
 .asking > .wrap > * { max-width: 34rem }
 .asking h1 { max-width: 9ch }
 .asking p { color: var(--text) }
@@ -742,7 +836,7 @@ li::marker { color: var(--pink) }
   .asking > .lake { --hz: calc(100% - 128 * var(--u)); --sx: 74%; --ix: 77% }
   .asking > .lake .shore-r { display: none }
   .asking > .wrap { padding-bottom: calc(196 * var(--u)) }
-  .hero > .lake .meadow { bottom: calc(-24 * var(--u)) }
+  .hero::after { grid-area: 2 / 1 }
   .intro { grid-area: 1 / 1; text-align: center; padding: calc(var(--nav-h) + 1.4rem) 5% 0 }
   .intro h1 { max-width: 10em; margin: auto; font-size: clamp(2.85rem, 9vw, 4rem) }
   .intro br { display: none }
@@ -753,19 +847,26 @@ li::marker { color: var(--pink) }
   .shelf {
     display: flex;
     width: auto;
-    margin-top: 2.5rem;
-    padding: .6rem 5% 2rem;
-    gap: 1.4rem;
+    margin-top: 2.2rem;
+    padding: .6rem 7% 2.5rem;
+    gap: 1.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 5%;
+    scroll-padding-inline: 7%;
     scrollbar-width: none;
   }
   .shelf::-webkit-scrollbar { display: none }
-  .shelf li { flex: 0 0 min(66vw, 17rem); margin: 0 !important; scroll-snap-align: start }
-  .quietly,.test,.split { grid-template-columns: minmax(0, 1fr); gap: 2rem }
-  .traits { grid-column: 1; grid-row: auto }
+  .shelf li { flex: 0 0 min(72vw, 19rem); scroll-snap-align: start }
+  .inside { padding-bottom: 0 }
+  .demo { box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line), 0 16px 34px #2a152024 }
+  .sunset { height: calc(200 * var(--u)) }
+  .quietly,.test,.split { grid-template-columns: minmax(0, 1fr); gap: 2.5rem }
+  .quietly { justify-items: center }
+  .lede { display: contents }
+  .quietly h2 { order: -1; justify-self: start }
+  .traits { margin-top: 0 }
   .test { gap: 3rem }
+  .cabin { display: none }
 }
 @media (max-width: 700px) {
   :root { --nav-h: 4.25rem }
@@ -781,14 +882,13 @@ li::marker { color: var(--pink) }
   .quiet { margin-top: .7rem; font-size: .8rem }
   .stage { padding-inline: 2.5% }
   .demo { --inset: 1.08rem }
-  .traits { grid-template-columns: minmax(0, 1fr) }
-  .privacy-band { padding-bottom: 3.5rem }
   .stars { background-image: var(--day, url(art/dawn-sky-s.webp)) var(--night, url(art/dusk-sky-s.webp)) }
   .ridge { background-image: var(--day, url(art/dawn-ridge-s.webp)) var(--night, url(art/dusk-ridge-s.webp)) }
   .island { background-image: var(--day, url(art/dawn-island-s.webp)) var(--night, url(art/dusk-island-s.webp)) }
   .shore-l { background-image: var(--day, url(art/dawn-shore-l-s.webp)) var(--night, url(art/dusk-shore-l-s.webp)) }
   .shore-r { background-image: var(--day, url(art/dawn-shore-r-s.webp)) var(--night, url(art/dusk-shore-r-s.webp)) }
   .meadow { background-image: var(--day, url(art/dawn-meadow-s.webp)) var(--night, url(art/dusk-meadow-s.webp)) }
+  .sunset .hills { background-image: url(art/dusk-hills-s.webp) }
 }
 @media (max-width: 380px) {
   .nav nav a[href$="#faq"] { display: none }
@@ -867,8 +967,22 @@ li::marker { color: var(--pink) }
 
   .js .reveal { transition: opacity .8s ease-out, translate .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--n, 0) * 90ms) }
   .js .reveal:not(.seen) { opacity: 0; translate: 0 1.6rem }
-  .screen { transition: translate .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s }
-  .shelf li:hover .screen { translate: 0 -8px; box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--line), 0 36px 60px #2a152040 }
+  @supports (animation-timeline: view()) {
+    /* The thought that slipped away comes back into focus as you reach it. */
+    .why em { animation: recall linear both; animation-timeline: view(); animation-range: entry 10% cover 42% }
+    @keyframes recall { from { filter: blur(7px); opacity: .25 } }
+    /* The sun sinks behind the hills as the seam goes by. */
+    .sunset .disc { animation: set linear both; animation-timeline: view(); animation-range: entry 20% exit 80% }
+    @keyframes set { from { translate: -50% -120% } to { translate: -50% 150% } }
+  }
+  .focus .screen { transition: opacity .5s ease, scale .7s cubic-bezier(.2,.8,.2,1) }
+  .focus figcaption::before { transition: transform .35s ease }
+  .focus.auto li.on figcaption::before { animation: fill 5.2s linear both }
+  @keyframes fill { from { transform: scaleY(0) } }
+  .focus .shelf h3,.focus .shelf p { transition: color .3s, opacity .3s }
+  .yours::before { animation: hover-a 9s ease-in-out infinite alternate }
+  .yours::after { animation: hover-a 12s ease-in-out infinite alternate-reverse }
+  @keyframes hover-a { from { translate: -1.2% 3%; opacity: .45 } to { translate: 1.5% -4%; opacity: 1 } }
   details p,details ul { animation: swap .3s ease-out }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -876,8 +990,10 @@ li::marker { color: var(--pink) }
 }
 
 /* Moving between the three pages, and between dawn and dusk. */
-@view-transition { navigation: auto }
-.brand { view-transition-name: brand }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  .brand { view-transition-name: brand }
+}
 ::view-transition-old(root),::view-transition-new(root) { animation-duration: .35s }
 .nightfall::view-transition-old(root),.daybreak::view-transition-old(root) { animation: none; mix-blend-mode: normal }
 .nightfall::view-transition-new(root),.daybreak::view-transition-new(root) {
