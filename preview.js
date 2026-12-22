@@ -45,6 +45,24 @@ const historyIds = [];      // checked in, newest first
 const plans = new Map();    // id → { day, note }
 const edits = new Map();    // "id tone" → text typed over a suggestion
 let selected = 0, tone = 'specific';
+const screens = document.querySelector('.screens');
+let tallest = 0, lastWidth = window.innerWidth;
+function keepHeight(again) {
+  if (again) {
+    tallest = 0;
+    screens.style.minHeight = '';
+  }
+  if (!people[selected]) return;
+  tallest = Math.max(tallest, screens.offsetHeight);
+  screens.style.minHeight = tallest + 'px';
+}
+window.addEventListener('resize', () => {
+  // A phone's address bar also resizes the window. Only a new width changes the layout.
+  if (window.innerWidth === lastWidth) return;
+  lastWidth = window.innerWidth;
+  keepHeight(true);
+});
+document.fonts?.ready.then(() => keepHeight(true));
 
 const due = id => !historyIds.includes(id) && !plans.has(id);
 const nextDue = () => people.findIndex((_, i) => due(i));
@@ -99,6 +117,8 @@ function showToday(id) {
     reach.setAttribute('aria-label', 'Reach out to ' + person.name);
     later.setAttribute('aria-label', 'Pick another day for ' + person.name);
   }
+  // The phone keeps its size once everyone is done, so the page below never jumps.
+  keepHeight();
   // Let the card's words ease in again when the person changes.
   const card = today.querySelector('.person');
   card.classList.remove('swap');

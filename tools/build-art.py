@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Repaint the website's artwork into art/.
 
-  python3 tools/build-art.py [scene] [charms] [shots]
+  python3 tools/build-art.py [scene] [charms] [shots] [share]
 
 scene   the layered lake and the sunset hills from tools/paint.html (needs Chrome).
         PAINT='?only=hills,ridge' repaints just those layers.
 charms  the 3D portrait bakes, at twice the app's size (needs Node)
 shots   the four Play screenshots the page shows, cropped below the status bar
+share   the link preview cards, share.png and join/share.png, photographed from
+        tools/share.html (needs Chrome; run it after scene)
 
 With no names it does everything. The app checkout is expected beside this
 one (../ameliorate) or at $AMELIORATE_APP. Needs Pillow with WebP.
 """
-import base64, io, os, re, subprocess, sys, tempfile
+import base64, functools, http.server, io, os, re, subprocess, sys, tempfile, threading
 from pathlib import Path
 from PIL import Image
 
@@ -19,7 +21,7 @@ site = Path(__file__).resolve().parent.parent
 app = Path(os.environ.get('AMELIORATE_APP', site.parent / 'ameliorate'))
 art = site / 'art'
 art.mkdir(exist_ok=True)
-jobs = sys.argv[1:] or ['scene', 'charms', 'shots']
+jobs = sys.argv[1:] or ['scene', 'charms', 'shots', 'share']
 
 
 def save(image, name, quality=80, width=None, **more):
@@ -70,3 +72,26 @@ if 'shots' in jobs:
         # The capture's status bar belongs to a different phone than the reader's.
         shot = shot.crop((0, 84, shot.width, shot.height))
         save(shot, f'screen-{name}', 80, width=720)
+
+if 'share' in jobs:
+    chrome = os.environ.get('CHROME', 'google-chrome')
+    # Served over http so the fonts load the way they do on the site.
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
+    handler.log_message = lambda *a: None
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        for query, target in (('', site / 'share.png'), ('?join', site / 'join' / 'share.png')):
+            with tempfile.TemporaryDirectory() as tmp:
+                raw = Path(tmp) / 'card.png'
+                subprocess.run(
+                    [chrome, '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
+                     '--window-size=1200,630', '--force-device-scale-factor=1', '--virtual-time-budget=8000',
+                     f'--screenshot={raw}', f'http://127.0.0.1:{server.server_port}/tools/share.html{query}'],
+                    capture_output=True, timeout=300)
+                card = Image.open(raw).convert('RGB').crop((0, 0, 1200, 630))
+                # 256 colours with dithering keeps a painted sky under the size chat apps accept.
+                card.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(target, optimize=True)
+                print(f'{target.relative_to(site)}  {card.width}x{card.height}  {target.stat().st_size / 1024:.0f} KB')
+    finally:
+        server.shutdown()

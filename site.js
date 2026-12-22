@@ -63,11 +63,14 @@ function noteScroll() {
 window.addEventListener('scroll', noteScroll, { passive: true });
 noteScroll();
 
-// Once the evening half of the homepage is under the header, the header joins it.
-const evening = document.querySelector('main .evening');
+// The header turns to evening as the sunset's hills pass under it.
+const seam = document.querySelector('.sunset');
 const header = document.querySelector('.nav');
-if (evening) {
-  const dusk = () => header.classList.toggle('evening', evening.getBoundingClientRect().top < header.offsetHeight / 2);
+if (seam) {
+  const dusk = () => {
+    const box = seam.getBoundingClientRect();
+    header.classList.toggle('evening', box.bottom - box.height * 0.45 < header.offsetHeight * 0.6);
+  };
   window.addEventListener('scroll', dusk, { passive: true });
   window.addEventListener('resize', dusk);
   dusk();
@@ -119,8 +122,13 @@ if (inside) {
     if (should && !timer) timer = setInterval(() => show((current + 1) % moments.length), 5200);
     if (!should && timer) { clearInterval(timer); timer = 0; }
   }
+  const shelf = inside.querySelector('.shelf');
   function arrange() {
     inside.classList.toggle('focus', wide.matches);
+    // The row only needs keyboard focus while it scrolls sideways.
+    if (wide.matches) shelf.removeAttribute('tabindex');
+    else shelf.tabIndex = 0;
+    shelf.setAttribute('aria-label', wide.matches ? 'App screens' : 'App screens. Scroll sideways for more.');
     if (!wide.matches) hold();
     label();
     current = -1;
