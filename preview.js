@@ -142,6 +142,16 @@ function unplan(id) {
   later.focus({ preventScroll: true });
 }
 
+// A small copy of someone's flower, for lists and sheets.
+function portrait(id) {
+  const flower = flowers[id].cloneNode(true);
+  const small = document.createElement('div');
+  small.className = flower.className.replace('right', '').replace('leaving', '');
+  small.setAttribute('aria-hidden', 'true');
+  small.append(...flower.childNodes);
+  return small;
+}
+
 function showList(view) {
   const reflect = view === 'reflect';
   const ids = reflect ? historyIds : people.map((_, i) => i);
@@ -162,11 +172,6 @@ function showList(view) {
     const saved = plans.get(id);
     const row = document.createElement('div');
     row.className = 'row';
-    const flower = flowers[id].cloneNode(true);
-    const portrait = document.createElement('div');
-    portrait.className = flower.className.replace('right', '');
-    portrait.setAttribute('aria-hidden', 'true');
-    portrait.append(...flower.childNodes);
     const copy = document.createElement('p');
     const name = document.createElement('strong');
     name.textContent = person.name;
@@ -181,7 +186,7 @@ function showList(view) {
         showView('today');
         log.focus({ preventScroll: true });
       }, ' on Today');
-    row.append(portrait, copy, button);
+    row.append(portrait(id), copy, button);
     list.append(row);
   }
 }
@@ -212,6 +217,9 @@ function showView(view) {
 function openSheet(sheet) {
   today.setAttribute('inert', '');
   feedback.replaceChildren();
+  const who = sheet.querySelector('.who');
+  who.querySelector('.charm')?.remove();
+  who.prepend(portrait(selected));
   sheet.hidden = false;
 }
 

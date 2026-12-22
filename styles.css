@@ -51,6 +51,23 @@
 }
 .evening { background: var(--bg); color: var(--text) }
 .nav.evening { background: none }
+/* The evening half is one night sky: near black under the hills, plum by the time it
+   reaches the lake, with a few stars on three tiles that never line up. */
+.evening.night {
+  --sky-top: #0000;
+  --sky-2: #221931;
+  background:
+    radial-gradient(circle at 12% 21%, #fff3dc 0 .9px, #0000 1.5px) 0 0 / 613px 431px,
+    radial-gradient(circle at 71% 63%, #fff3dcb3 0 .8px, #0000 1.4px) 0 0 / 613px 431px,
+    radial-gradient(circle at 43% 88%, #fff3dc80 0 1.1px, #0000 1.7px) 0 0 / 613px 431px,
+    radial-gradient(circle at 88% 12%, #ffe9c499 0 .8px, #0000 1.4px) 0 0 / 467px 587px,
+    radial-gradient(circle at 27% 47%, #fff3dc73 0 .7px, #0000 1.3px) 0 0 / 467px 587px,
+    radial-gradient(circle at 58% 79%, #fff3dcb3 0 1px, #0000 1.6px) 0 0 / 467px 587px,
+    radial-gradient(circle at 6% 71%, #fff3dc8c 0 .8px, #0000 1.4px) 0 0 / 733px 379px,
+    radial-gradient(circle at 49% 9%, #ffe9c4b3 0 1px, #0000 1.6px) 0 0 / 733px 379px,
+    radial-gradient(circle at 83% 38%, #fff3dc66 0 .7px, #0000 1.3px) 0 0 / 733px 379px,
+    linear-gradient(#130f14, #130f14 6rem, #221931);
+}
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + .5rem) }
 body {
@@ -174,8 +191,8 @@ main { overflow: clip; overflow-wrap: anywhere; container: page / inline-size }
     radial-gradient(ellipse calc(42 * var(--u)) calc(42 * var(--u)) at var(--sx) calc(100% - 62 * var(--u)), var(--day, #fffcedc4) var(--night, #ffdb9c4a), transparent),
     radial-gradient(ellipse calc(120 * var(--u)) calc(52 * var(--u)) at var(--at), var(--day, #fffdf2) var(--night, #ffbf87b8), transparent 72%),
     radial-gradient(ellipse calc(250 * var(--u)) calc(150 * var(--u)) at var(--at), var(--day, #fffbe7d6) var(--night, #ff936b7a), transparent 72%),
-    var(--day, linear-gradient(var(--bg), #f6f0e3 26%, #f1ead8 48%, #f6ddb9 76%, #ffcf9c))
-    var(--night, linear-gradient(var(--bg), #1b1424 24%, #2c1d3b 50%, #4a2e4f 78%, #774a67 94%, #a4657a));
+    var(--day, linear-gradient(var(--sky-top, var(--bg)), #f6f0e3 26%, #f1ead8 48%, #f6ddb9 76%, #ffcf9c))
+    var(--night, linear-gradient(var(--sky-top, var(--bg)), var(--sky-2, #1b1424) 24%, #2c1d3b 50%, #4a2e4f 78%, #774a67 94%, #a4657a));
 }
 .stars {
   left: var(--x0);
@@ -438,7 +455,10 @@ html:not(.js) .touch { display: none }
 .later { width: 100%; min-height: 44px; color: var(--secondary); font-size: .84rem; font-weight: 400 }
 .later:enabled:hover { color: var(--pink) }
 .later .icon { width: 1.05rem }
-.sheet { grid-area: 1 / 1; min-width: 0; padding-block: 1.2rem .4rem }
+.sheet { grid-area: 1 / 1; min-width: 0; padding-block: 1.2rem .4rem; display: flex; flex-direction: column }
+.who { display: flex; align-items: center; gap: .7rem }
+#draft textarea { flex: 1; min-height: 6.5rem }
+#plan .choices { margin-top: auto }
 .sheet p,.sheet label { display: block; margin-top: .5rem; font-size: .8rem }
 .sheet h3 { font-size: 1.6rem }
 textarea,.demo input,.grow input {
@@ -506,7 +526,7 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
 .row p { flex: 1; min-width: 0; font-size: .8rem }
 .row strong { display: block; font: 600 1.25rem/1.2 var(--serif) }
 .row button { min-height: 44px }
-.row .charm { position: relative; left: auto; top: auto; translate: none; width: 2.6rem; min-width: 0; flex: none; font-size: .62rem }
+.row .charm,.who .charm { position: relative; left: auto; top: auto; translate: none; width: 2.6rem; min-width: 0; flex: none; font-size: .62rem }
 #list h3 { margin: .6rem 0 .5rem }
 #list > p { margin-top: .5rem }
 
@@ -661,7 +681,7 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
 .traits h3 { font-size: 1.45rem; line-height: 1.2 }
 .traits p { margin-top: .4rem; font-size: .98rem }
 
-.yours { position: relative; max-width: 46rem }
+.yours { position: relative; max-width: 46rem; padding-bottom: clamp(1rem, 3vw, 2.5rem) }
 .yours p { max-width: 34rem; margin: 1.1rem auto 1.6rem; font-size: 1.06rem }
 .nots { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 0 0 1.6rem; padding: 0; list-style: none; font-weight: 600 }
 .nots li { display: flex; align-items: center; gap: .5rem; margin: 0; color: var(--text) }
@@ -682,9 +702,34 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
 }
 .yours::after { inset: 12% -22% -8%; transform: scaleX(-1); opacity: .6 }
 .evening .yours,.evening .quietly,.evening .test,.evening .split { isolation: isolate }
+/* The far shore, with its lights on. */
+.shore {
+  --u: max(calc(100vw / 960), 1.15px);
+  display: block;
+  height: calc(114 * var(--u));
+  margin-top: -1rem;
+  background: url(art/dusk-ridge.webp) 50% 0 / calc(960 * var(--u)) calc(246 * var(--u)) no-repeat;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(#000 76%, #0000);
+  mask-image: linear-gradient(#000 76%, #0000);
+}
 
 .test { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; align-items: start; padding-bottom: clamp(2rem, 4vw, 3.5rem) }
 .note h2 em { display: inline-block }
+.note { position: relative }
+.note::after {
+  content: "";
+  position: absolute;
+  inset: auto -12% -6.5rem -8%;
+  height: 8.5rem;
+  z-index: -1;
+  background:
+    radial-gradient(circle 5px at 9% 58%, #ffd98a, #ffbe5244 45%, #0000 100%),
+    radial-gradient(circle 3px at 31% 86%, #ffd98a, #ffbe5244 45%, #0000 100%),
+    radial-gradient(circle 4px at 62% 70%, #ffd98a, #ffbe5244 45%, #0000 100%),
+    radial-gradient(circle 6px at 88% 34%, #ffd98a, #ffbe5244 45%, #0000 100%);
+  pointer-events: none;
+}
 .note p { margin-top: 1.2rem; font-size: 1.06rem; max-width: 30em }
 .note .actions { margin-top: 2rem }
 .path { padding: 0; list-style: none; counter-reset: step }
@@ -701,7 +746,6 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
   height: 2.6rem;
   border: 1px solid var(--pink);
   border-radius: 50%;
-  background: var(--bg);
   color: var(--pink);
   font: italic 400 1.35rem/1 var(--serif);
 }
@@ -750,6 +794,7 @@ li::marker { color: var(--pink) }
 .miss { position: relative; display: grid; padding-block: clamp(3rem, 7vw, 5.5rem) 0; --u: max(calc(100vw / 960), 1.15px) }
 .miss > * { grid-area: 1 / 1 }
 .miss > .lake { --u: inherit; --hz: calc(100% - 172 * var(--u)); --ix: 76% }
+.miss > .lake::before { content: ""; position: absolute; inset: auto 0 0; height: calc(172 * var(--u)); background: linear-gradient(#0000, var(--bg) 72%) }
 .miss > .wrap { position: relative; padding-bottom: calc(300 * var(--u)) }
 .miss h2 { font-size: clamp(2.8rem, 6vw, 5rem) }
 .miss .actions { justify-content: center }
@@ -864,6 +909,7 @@ li::marker { color: var(--pink) }
   .inside { padding-bottom: 0 }
   .demo { box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line), 0 16px 34px #2a152024 }
   .sunset { height: calc(200 * var(--u)) }
+  .shore { --u: 1.2px }
   .quietly,.test,.split { grid-template-columns: minmax(0, 1fr); gap: 2.5rem }
   .quietly { justify-items: center }
   .lede { display: contents }
@@ -893,6 +939,7 @@ li::marker { color: var(--pink) }
   .shore-r { background-image: var(--day, url(art/dawn-shore-r-s.webp)) var(--night, url(art/dusk-shore-r-s.webp)) }
   .meadow { background-image: var(--day, url(art/dawn-meadow-s.webp)) var(--night, url(art/dusk-meadow-s.webp)) }
   .sunset .hills { background-image: url(art/dusk-hills-s.webp) }
+  .shore { background-image: url(art/dusk-ridge-s.webp) }
 }
 @media (max-width: 380px) {
   .nav nav a[href$="#faq"] { display: none }
@@ -990,6 +1037,7 @@ li::marker { color: var(--pink) }
   .js .lockscreen:not(.seen) .notice-card { opacity: 0; translate: 0 -1.1rem }
   .yours::before { animation: hover-a 9s ease-in-out infinite alternate }
   .yours::after { animation: hover-a 12s ease-in-out infinite alternate-reverse }
+  .note::after { animation: hover-a 10s ease-in-out infinite alternate }
   @keyframes hover-a { from { translate: -1.2% 3%; opacity: .45 } to { translate: 1.5% -4%; opacity: 1 } }
   details p,details ul { animation: swap .3s ease-out }
 }

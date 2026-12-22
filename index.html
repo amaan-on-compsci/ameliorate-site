@@ -145,7 +145,7 @@
             </div>
             <div id="list" hidden></div>
             <div id="draft" class="sheet" hidden>
-              <h3 id="recipient"></h3>
+              <div class="who"><h3 id="recipient"></h3></div>
               <div class="tones" role="group" aria-label="Kind of message">
                 <button type="button" data-tone="specific" aria-pressed="true">Follow up</button>
                 <button type="button" data-tone="light" aria-pressed="false">Say hi</button>
@@ -157,7 +157,7 @@
               <button class="log" id="back">Back to Today</button>
             </div>
             <div id="plan" class="sheet" hidden>
-              <h3 id="plan-title"></h3>
+              <div class="who"><h3 id="plan-title"></h3></div>
               <p>Move them to a day that works. No streak to break.</p>
               <div class="days" role="radiogroup" aria-labelledby="plan-title"></div>
               <label for="plan-note">Private note to yourself · optional</label>
@@ -231,7 +231,7 @@
 
     <!-- The sun sets here. On the light theme everything below is evening. -->
     <div class="sunset" aria-hidden="true"><i class="disc"></i><i class="plate hills"></i></div>
-    <div class="evening">
+    <div class="evening night">
     <section class="wrap quietly" aria-labelledby="features-title">
       <figure class="lockscreen reveal">
         <div class="lock" aria-hidden="true">
@@ -292,6 +292,7 @@
       </ul>
       <a href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
     </section>
+    <i class="shore" aria-hidden="true"></i>
 
     <section class="wrap test" id="test" aria-labelledby="test-title">
       <div class="note">

@@ -76,8 +76,10 @@ if 'shots' in jobs:
 if 'share' in jobs:
     chrome = os.environ.get('CHROME', 'google-chrome')
     # Served over http so the fonts load the way they do on the site.
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
-    handler.log_message = lambda *a: None
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+    handler = functools.partial(Quiet, directory=str(site))
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
