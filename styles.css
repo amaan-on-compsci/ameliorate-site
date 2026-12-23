@@ -595,6 +595,54 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
   background: linear-gradient(transparent, var(--bg) 82%);
   pointer-events: none;
 }
+/* Below the lake the page walks into the pines, the mist still among them. Each
+   picture holds a stand for both edges of the page, and an element shows one half.
+   Their size follows the words they frame, and never more than the page can spare. */
+.clearing { position: relative; isolation: isolate }
+.pines { position: absolute; inset: 0 0 -24%; z-index: -1; overflow-x: clip; pointer-events: none }
+.pines i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: min(84%, 48vw);
+  aspect-ratio: 400 / 440;
+  background: var(--day, url(art/dawn-pines-far.webp)) var(--night, url(art/dusk-pines-far.webp)) 0 0 / 200% 100% no-repeat;
+}
+.pines .near {
+  height: min(100%, 67vw);
+  aspect-ratio: 250 / 560;
+  background-image: var(--day, url(art/dawn-pines-near.webp)) var(--night, url(art/dusk-pines-near.webp));
+}
+.pines i:nth-child(even) { left: auto; right: 0; background-position: 100% 0 }
+/* Mist lies across their lower half and drifts. */
+.pines::after {
+  content: "";
+  position: absolute;
+  inset: 36% -12% 6%;
+  background:
+    radial-gradient(ellipse 22% 15% at 15% 42%, var(--bg), #0000 70%),
+    radial-gradient(ellipse 26% 12% at 85% 60%, var(--bg), #0000 70%),
+    radial-gradient(ellipse 18% 10% at 33% 80%, var(--bg), #0000 70%),
+    radial-gradient(ellipse 20% 11% at 71% 28%, var(--bg), #0000 70%);
+  opacity: var(--day, .85) var(--night, .5);
+}
+/* After dark a few fireflies wander between the trunks. */
+.pines b {
+  display: var(--day, none) var(--night, block);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 16px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#ffe9a8 0 8%, #ffb45470 20%, #ffb45400 68%);
+}
+.pines b:nth-of-type(1) { --x: 5%; --y: 47% }
+.pines b:nth-of-type(2) { --x: 13%; --y: 66% }
+.pines b:nth-of-type(3) { --x: 21%; --y: 54% }
+.pines b:nth-of-type(4) { --x: 80%; --y: 58% }
+.pines b:nth-of-type(5) { --x: 88%; --y: 43% }
+.pines b:nth-of-type(6) { --x: 95%; --y: 69% }
 .why { padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3.5rem, 7vw, 6rem); max-width: 60rem }
 .why h2 { font-size: clamp(2rem, 4.1vw, 3.5rem); line-height: 1.14 }
 .why h2 em { display: block }
@@ -1074,6 +1122,10 @@ li::marker { color: var(--pink) }
   .shore-r { background-image: var(--day, url(art/dawn-shore-r-s.webp)) var(--night, url(art/dusk-shore-r-s.webp)) }
   .meadow { background-image: var(--day, url(art/dawn-meadow-s.webp)) var(--night, url(art/dusk-meadow-s.webp)) }
   .sunset .hills { background-image: url(art/dusk-hills-s.webp) }
+  .why { padding-bottom: 5.5rem }
+  .pines { bottom: -14% }
+  .pines i { background-image: var(--day, url(art/dawn-pines-far-s.webp)) var(--night, url(art/dusk-pines-far-s.webp)) }
+  .pines .near { background-image: var(--day, url(art/dawn-pines-near-s.webp)) var(--night, url(art/dusk-pines-near-s.webp)) }
   .shore { background-image: url(art/dusk-ridge-s.webp) }
 }
 @media (max-width: 380px) {
@@ -1170,6 +1222,23 @@ li::marker { color: var(--pink) }
     /* The sun sinks behind the hills as the seam goes by. */
     .sunset .disc { animation: set linear both; animation-timeline: view(); animation-range: entry 20% exit 80% }
     @keyframes set { from { translate: -50% -120% } to { translate: -50% 150% } }
+    /* Walking past: the near pines pass faster than the page, the far ones slower. */
+    .pines i { animation: pass linear both; animation-timeline: view(); --by: 5% }
+    .pines .near { --by: -7% }
+    @keyframes pass { from { translate: 0 calc(-1 * var(--by)) } to { translate: 0 var(--by) } }
+  }
+  .pines::after { animation: mist 48s ease-in-out infinite alternate }
+  /* Both rest while the pines are off screen, and a phone keeps its mist still. */
+  .pines:not(.awake)::after,.pines:not(.awake) b { animation-play-state: paused }
+  @media (max-width: 700px) { .pines::after { animation: none } }
+  @keyframes mist { from { translate: -5% 0 } to { translate: 5% 0 } }
+  .pines b { animation: wander 11s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -2.3s) }
+  .pines b:nth-of-type(2n) { --i: 1; animation-duration: 14s }
+  .pines b:nth-of-type(3n) { --i: 2; animation-duration: 9s; animation-direction: reverse }
+  @keyframes wander {
+    25% { translate: 16px -12px; opacity: .9 }
+    50% { translate: 30px 5px; opacity: .12 }
+    75% { translate: 9px 14px; opacity: .8 }
   }
   .focus .screen { transition: opacity .5s ease, scale .7s cubic-bezier(.2,.8,.2,1) }
   .focus figcaption::before { transition: transform .35s ease }

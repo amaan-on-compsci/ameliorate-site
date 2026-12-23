@@ -81,6 +81,26 @@ function painter(day, seed) {
       ], col);
     }
   }
+  /** A tall pine: tree()'s drooping boughs, with more tiers and a slender crown. */
+  function pine(x, y, s, col, w) {
+    path([[x - s * 0.011, y - s * 0.03], [x, y - s], [x + s * 0.011, y - s * 0.03]], col);
+    const n = Math.round(22 + s / 4);
+    for (let t = 0; t < n; t++) {
+      const f = range(0.05, 0.98),
+        d = s * (0.012 + f * w) * range(0.6, 1.2) * (t % 2 ? 1 : -1),
+        a = y - s + s * f * 0.99,
+        h = s * (0.026 + f * 0.085);
+      path([
+        [x, a - h],
+        [x + d * 0.69, a - h * 0.26],
+        [x + d * 0.62, a - h * 0.24],
+        [x + d, a],
+        [x + d * 0.36, a - s * 0.005],
+        [x + d * 0.43, a + s * 0.01],
+        [x, a],
+      ], col);
+    }
+  }
   function leaf(x, y, l, a, col) {
     c.save();
     c.translate(x, y);
@@ -136,7 +156,47 @@ function painter(day, seed) {
     oval(X + 9, -20, 1.3, 1.3, '#ffe49b');
   }
 
+  /** Pines in mist for the clearing below the lake. One picture holds two stands,
+      the left half for the page's left edge and the right half for its right.
+      The short ones are farthest and palest; mist takes everyone's feet. */
+  function pines(near) {
+    const half = near ? 250 : 400, W = half * 2, H = near ? 560 : 440, el = canvas(W, H, 2);
+    const tones = day
+      ? near ? ['#a5b5bd', '#8ea4b0', '#7793a2'] : ['#d5d6d5', '#c4cccf', '#b3c0c6']
+      : near ? ['#35273d', '#3e2d46', '#48344f'] : ['#241a28', '#2b1f2f', '#322436'];
+    for (const side of [0, 1]) {
+      const stand = [];
+      for (let i = 0; i < (near ? 7 : 30); i++) {
+        const e = Math.pow(r(), near ? 1.15 : 1.7);
+        stand.push([e * half * (near ? 0.78 : 0.95) - (near ? 16 : 6), range(near ? 0.5 : 0.4, 1) * (H - 36) * (1 - 0.55 * e)]);
+      }
+      stand.sort((a, b) => a[1] - b[1]);
+      stand.forEach(([x, tall], i) =>
+        pine(side ? W - x : x, H - range(0, 30), tall, tones[Math.floor((i / stand.length) * 3)], range(0.085, 0.125)));
+    }
+    // The tops stand clear of the mist and catch the low sun, or the last of the dusk.
+    c.globalCompositeOperation = 'source-atop';
+    rect(0, 0, W, H * 0.62, grad(0, H * 0.62, day ? ['#f8cfa864', '#f8cfa800'] : ['#b4627c46', '#b4627c00']));
+    c.globalCompositeOperation = 'source-over';
+    if (!day)
+      for (let i = 0; i < (near ? 18 : 34); i++) {
+        const e = Math.pow(r(), 1.3) * half * 0.85, x = i % 2 ? W - e : e, y = range(H * 0.34, H * 0.86), s = 0.3 + r() ** 3 * 1.25;
+        glow(x, y, 6.5 * s, '#ffb4546e');
+        oval(x, y, s, s, '#ffdd93');
+      }
+    c.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < (near ? 7 : 12); i++)
+      glow(range(0, W), H - range(20, H * 0.55), range(70, 170), near ? '#00000066' : '#00000088', range(0.1, 0.22));
+    c.globalCompositeOperation = 'source-over';
+    fade(W, H, [[0, '#000'], [0.5, '#000'], [0.8, '#0005'], [0.94, '#0000']]);
+    fade(W, H, [[0, '#000'], [0.2, '#000c'], [0.42, '#0003'], [0.5, '#0000'], [0.58, '#0003'], [0.8, '#000c'], [1, '#000']], true);
+    return el;
+  }
+
   return {
+    pinesFar: () => pines(false),
+    pinesNear: () => pines(true),
+
     /** Stars and thin cloud. The sky's colour itself is a CSS gradient. */
     sky() {
       const W = 960, H = 430, el = canvas(W, H, 2);
@@ -372,18 +432,18 @@ function painter(day, seed) {
   };
 }
 
-const seeds = { sky: 26, ridge: 31, shoreL: 26, island: 7, shoreR: 44, meadow: 12, hills: 9 };
+const seeds = { sky: 26, ridge: 31, shoreL: 26, island: 7, shoreR: 44, meadow: 12, hills: 9, pinesFar: 5, pinesNear: 17 };
 for (const day of [true, false]) {
   for (const [name, seed] of Object.entries(seeds)) {
     if (only && !only.split(',').includes(name)) continue;
     if (day && name === 'hills') continue;
     const el = painter(day, seed)[name]();
     if (show) {
-      el.style.cssText = 'display:block;max-width:100%;margin:8px 0;background:' + (day ? '#f4dab4' : '#352347');
+      el.style.cssText = 'display:block;max-width:100%;margin:8px 0;background:' + (name.startsWith('pines') ? (day ? '#faf4ec' : '#130f14') : day ? '#f4dab4' : '#352347');
       document.body.append(el);
     } else {
       const pre = document.createElement('pre');
-      pre.dataset.name = (day ? 'dawn-' : 'dusk-') + name.replace(/[LR]$/, (s) => '-' + s.toLowerCase());
+      pre.dataset.name = (day ? 'dawn-' : 'dusk-') + name.replace(/[A-Z]/g, (s) => '-' + s.toLowerCase());
       pre.textContent = el.toDataURL();
       document.body.append(pre);
     }

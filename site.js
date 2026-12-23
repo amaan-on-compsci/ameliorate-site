@@ -168,6 +168,11 @@ if ('IntersectionObserver' in window && !still.matches) {
   reveals.forEach(el => el.classList.add('seen'));
 }
 
+// The mist and the fireflies among the pines only move while they are on screen.
+const pines = document.querySelector('.pines');
+if (pines && 'IntersectionObserver' in window)
+  new IntersectionObserver(([entry]) => pines.classList.toggle('awake', entry.isIntersecting)).observe(pines);
+
 // Always copy the public invitation. A personal email draft, hash or query
 // in the address bar should never accompany a forwarded test page.
 const copyTest = document.getElementById('copy-test');
