@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Ameliorate on Android</title>
-  <meta name="description" content="Help test Ameliorate, a quiet app for staying close to the people who matter, before it launches.">
+  <title>Help test Ameliorate</title>
+  <meta name="description" content="Help test Ameliorate, a quiet app for staying close to the people who matter, before it launches. The Android test is open now, and iPhone is on its way.">
   <meta name="theme-color" content="#130F14" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FAF4EC" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://amaan-on-compsci.github.io/ameliorate-site/join/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Who do you miss? · Test Ameliorate on Android">
-  <meta property="og:description" content="Try Ameliorate on Android for two weeks. Request an invite and tell me where you get stuck.">
+  <meta property="og:title" content="Who do you miss? · Help test Ameliorate">
+  <meta property="og:description" content="The Android test is open now, and iPhone is on its way. Ask for an invite or put your name on the iPhone list.">
   <meta property="og:url" content="https://amaan-on-compsci.github.io/ameliorate-site/join/">
   <meta property="og:image" content="https://amaan-on-compsci.github.io/ameliorate-site/join/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Who do you miss? Try Ameliorate on Android for two weeks. Two lit cabins face each other across a lake at dusk.">
+  <meta property="og:image:alt" content="Who do you miss? Android test open now. iPhone on its way. Two lit cabins face each other across a lake at dusk.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://amaan-on-compsci.github.io/ameliorate-site/join/share.png">
-  <meta name="twitter:image:alt" content="Who do you miss? Try Ameliorate on Android for two weeks.">
+  <meta name="twitter:image:alt" content="Who do you miss? Android test open now. iPhone on its way.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script>
@@ -34,6 +34,14 @@
         document.head.appendChild(link);
       });
     })(scheme ? scheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, matchMedia('(max-width: 700px)').matches ? '-s' : '');
+    // Which phone is asking. An iPhone is shown the iPhone path first and an Android phone the Android test.
+    // A choice made on the page wins while this tab is open, and a link ending in #iphone or #android opens that side.
+    (function (ua, pick) {
+      try { pick = sessionStorage.getItem('ameliorate-phone'); } catch (e) {}
+      if (/^#(iphone|android)$/.test(location.hash)) pick = location.hash.slice(1);
+      if (pick !== 'iphone' && pick !== 'android') pick = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : /Android/.test(ua) ? 'android' : 'any';
+      document.documentElement.dataset.phone = pick;
+    })(navigator.userAgent);
     // Arriving through a page transition, the opening skips its entrance: the dissolve is the entrance.
     addEventListener('pagereveal', function (event) { if (event.viewTransition) document.documentElement.classList.add('carried'); });
   </script>
@@ -63,7 +71,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
           <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
         </button>
-        <a class="btn primary join" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20"><span>Request <span class="an">an </span>invite</span></a>
+        <a class="btn primary join p-android" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20"><span>Request <span class="an">an </span>invite</span></a>
+        <a class="btn primary join p-ios iphone-soon" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the list</a>
+        <a class="btn primary join p-ios iphone-open" href="#iphone">Join the test</a>
       </nav>
     </div>
   </header>
@@ -93,32 +103,80 @@
       <div class="wrap">
         <h1 id="ask-title">Who do you <em>miss?</em></h1>
         <p>Ameliorate reminds you who you’ve been meaning to call and what you wanted to ask. Your notes stay on your phone.</p>
-        <p>Google Play will only publish it after at least 12 people stay in an <strong>Android test for two weeks</strong>. Could you be one of them?</p>
-        <div class="listed">
-          <h2 id="listed-title">Already on the tester list?</h2>
-          <ol aria-labelledby="listed-title">
-            <li><a class="btn primary" href="https://play.google.com/apps/testing/com.ameliorate.app">Open the test page</a><span>On your Android phone, signed in to the Google Play account you gave me.</span></li>
-            <li><span>Tap <strong>Become a tester</strong>.</span></li>
-            <li><a class="btn line" href="https://play.google.com/store/apps/details?id=com.ameliorate.app">Install from Google Play</a></li>
-            <li><span>Stay in the test for <strong>14 days</strong>. You help even on days you don’t open the app.</span></li>
-          </ol>
-          <p class="small">If Google Play says the app isn’t available, first check you’re signed in with the account you gave me. If you are, you’re not on the list yet, so ask below.</p>
-        </div>
-        <h2 class="unlisted">Not on the list yet?</h2>
-        <div class="actions">
-          <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
-          <div class="draft">
-            <p class="label">The button opens this email</p>
-            <p class="says">I’d like to test Ameliorate.<br>My Google Play email: <i aria-hidden="true"></i></p>
+        <div class="which">
+          <p class="label" id="which-join">Which phone is yours?</p>
+          <div class="phones" role="group" aria-labelledby="which-join">
+            <button type="button" data-pick="android" aria-pressed="false">Android <small><i class="lit"></i>Test open now</small></button>
+            <button type="button" data-pick="iphone" aria-pressed="false">iPhone <small class="iphone-soon"><i class="lit"></i>List open now</small><small class="iphone-open"><i class="lit"></i>Test open now</small></button>
           </div>
         </div>
-        <p class="small">Your address goes on the Google Play tester list so I can send your invitation. Ask and I’ll take you off it. No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40amaan0xb81e.com&amp;su=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0AMy%20Google%20Play%20email%3A%20" target="_blank" rel="noopener">Open the draft in Gmail</a>.</p>
+
+        <div class="side p-android" id="android">
+          <p>Google Play will only publish it after at least 12 people stay in an <strong>Android test for two weeks</strong>. Could you be one of them?</p>
+          <div class="listed">
+            <h2 id="listed-title">Already on the tester list?</h2>
+            <ol aria-labelledby="listed-title">
+              <li><a class="btn primary" href="https://play.google.com/apps/testing/com.ameliorate.app">Open the test page</a><span>On your Android phone, signed in to the Google Play account you gave me.</span></li>
+              <li><span>Tap <strong>Become a tester</strong>.</span></li>
+              <li><a class="btn line" href="https://play.google.com/store/apps/details?id=com.ameliorate.app">Install from Google Play</a></li>
+              <li><span>Stay in the test for <strong>14 days</strong>. You help even on days you don’t open the app.</span></li>
+            </ol>
+            <p class="small">If Google Play says the app isn’t available, first check you’re signed in with the account you gave me. If you are, you’re not on the list yet, so ask below.</p>
+          </div>
+          <h2 class="unlisted">Not on the list yet?</h2>
+          <div class="actions">
+            <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
+            <div class="draft">
+              <p class="label">The button opens this email</p>
+              <p class="says">I’d like to test Ameliorate.<br>My Google Play email: <i aria-hidden="true"></i></p>
+            </div>
+          </div>
+          <p class="small">Your address goes on the Google Play tester list so I can send your invitation. Ask and I’ll take you off it. No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40amaan0xb81e.com&amp;su=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0AMy%20Google%20Play%20email%3A%20" target="_blank" rel="noopener">Open the draft in Gmail</a>.</p>
+        </div>
+
+        <!-- iPhone. Links ending in #iphone land here from the homepage and from older invitations. -->
+        <div class="side p-iphone" id="iphone">
+          <!-- While the iPhone test is being set up: the list, and what comes back. -->
+          <div class="iphone-soon">
+            <h2 class="lead">iPhone is <em>on its way.</em></h2>
+            <p>I’d rather not promise a date. Put your name down and I’ll write when it opens.</p>
+            <div class="actions">
+              <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the iPhone list</a>
+              <div class="letters">
+                <div class="draft">
+                  <p class="label">The button opens this email</p>
+                  <p class="says">Please let me know when iPhone testing opens.</p>
+                </div>
+                <div class="draft reply">
+                  <p class="label">What I’ll send back when it opens</p>
+                  <p class="says">iPhone testing is open. Here’s your invitation.</p>
+                </div>
+              </div>
+            </div>
+            <p class="small">I keep the address you send from for that one email, and I’ll delete it if you ask. No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40amaan0xb81e.com&amp;su=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens." target="_blank" rel="noopener">Open the draft in Gmail</a>, or write to <span class="email">hello@amaan0xb81e.com</span> yourself.</p>
+          </div>
+          <!-- Once the iPhone test is open. Hidden until the iPhone switch in styles.css is turned. -->
+          <div class="iphone-open">
+            <h2 class="lead">The iPhone test is <em>open.</em></h2>
+            <p>It runs through TestFlight, Apple’s free app for trying apps before they launch. Joining takes a couple of minutes.</p>
+            <div class="listed">
+              <ol aria-label="Joining the iPhone test">
+                <li><a class="btn line" href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a><span>On your iPhone, from the App Store.</span></li>
+                <!-- THE TESTFLIGHT LINK. This href is the only place it lives: replace it with the public link from App Store Connect. -->
+                <li><a class="btn primary" href="https://testflight.apple.com/join/REPLACE-ME">Open your invitation</a><span>It opens in TestFlight.</span></li>
+                <li><span>Tap <strong>Accept</strong>, then <strong>Install</strong>.</span></li>
+                <li><span>Start with one name. Nicknames are enough, and you can skip contact access.</span></li>
+              </ol>
+              <p class="small">If the invitation says the test is full or won’t open, <a href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20send%20me%20an%20iPhone%20invitation.">email me</a> and I’ll send one to your address.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="glimpse" aria-labelledby="glimpse-title">
       <div class="wrap chapter">
         <h2 id="glimpse-title">A look <em>inside</em></h2>
-        <p>Four moments from the Android test build. The names are made up.</p>
+        <p>Four moments from the app. The names are made up.</p>
       </div>
       <ol class="shelf" tabindex="0" aria-label="App screens. Scroll sideways for more.">
         <li class="reveal">
@@ -149,22 +207,58 @@
       <p class="wrap more"><a href="../#preview">Try a working sample on the homepage <span aria-hidden="true">→</span></a></p>
     </section>
     <div class="wrap invite">
-      <h2>When your invite arrives</h2>
-      <ol class="path">
-        <li class="reveal">
-          <h3>Use the same account</h3>
-          <p>Open <a href="https://play.google.com/apps/testing/com.ameliorate.app">the test page</a> with the <strong>same Google Play account</strong> you gave me.</p>
-        </li>
-        <li class="reveal">
-          <h3>Opt in, then install</h3>
-          <p>Tap <strong>Become a tester</strong> on Google Play, then install Ameliorate. That tap is what enrolls you; the email only gets you the invite.</p>
-        </li>
-        <li class="reveal">
-          <h3>Stay opted in for 14 days</h3>
-          <p>You help even on days you don’t open the app, as long as you stay opted in. Nicknames are enough, and you can skip contact access.</p>
-        </li>
-      </ol>
-      <div class="disclosures">
+      <div class="steps p-android">
+        <h2>When your invite arrives</h2>
+        <ol class="path">
+          <li class="reveal">
+            <h3>Use the same account</h3>
+            <p>Open <a href="https://play.google.com/apps/testing/com.ameliorate.app">the test page</a> with the <strong>same Google Play account</strong> you gave me.</p>
+          </li>
+          <li class="reveal">
+            <h3>Opt in, then install</h3>
+            <p>Tap <strong>Become a tester</strong> on Google Play, then install Ameliorate. That tap is what enrolls you; the email only gets you the invite.</p>
+          </li>
+          <li class="reveal">
+            <h3>Stay opted in for 14 days</h3>
+            <p>You help even on days you don’t open the app, as long as you stay opted in. Nicknames are enough, and you can skip contact access.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="steps p-iphone iphone-soon">
+        <h2>What happens next</h2>
+        <ol class="path">
+          <li class="reveal">
+            <h3>Put your name down</h3>
+            <p>That’s all for today. The email is already written, and the address you send it from is where your invitation will go.</p>
+          </li>
+          <li class="reveal">
+            <h3>Hear back once</h3>
+            <p>When iPhone testing opens, I’ll reply with your invitation. Nothing in between: no newsletter, no reminders.</p>
+          </li>
+          <li class="reveal">
+            <h3>Install with TestFlight</h3>
+            <p>Your invitation will open in TestFlight, Apple’s free app for trying apps early, and Ameliorate installs from there.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="steps p-iphone iphone-open">
+        <h2>Once it’s on your phone</h2>
+        <ol class="path">
+          <li class="reveal">
+            <h3>Add one person</h3>
+            <p>A made-up friend is fine. On <strong>Today</strong>, tap <strong>Reach out</strong> and edit a draft. You can close it without sending.</p>
+          </li>
+          <li class="reveal">
+            <h3>Log a check-in</h3>
+            <p>Add the note “Job interview tomorrow.” Close the app, then look for your note in <strong>Reflect</strong>.</p>
+          </li>
+          <li class="reveal">
+            <h3>Tell me one thing</h3>
+            <p>Where did you hesitate? One sentence from <strong>Settings → Send feedback</strong> is plenty. Leave out real names and private notes.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="disclosures p-android">
       <details>
         <summary>Why 14 days?</summary>
         <p>Google Play asks a new developer for at least 12 people who stay opted in to a test for 14 days in a row before an app can be published. Opting in is what counts, so you help even on days you don’t open the app. Afterwards you can keep using Ameliorate or uninstall it.</p>
@@ -179,6 +273,31 @@
         <p>Log a check-in with the note “Job interview tomorrow.” Try saving a follow-up. Close the app, then look for your note in <strong>Reflect</strong>.</p>
         <p>Where did you hesitate? In <strong>Settings → Send feedback</strong>, tell me what you expected and what happened. Leave out real names, numbers and private notes.</p>
         <p>Still waiting for your invite? <a href="../#preview">Try the sample with fictional friends</a>.</p>
+      </details>
+      </div>
+      <div class="disclosures p-iphone iphone-soon">
+      <details>
+        <summary>When does iPhone testing open?</summary>
+        <p>I’d rather not promise a date. It opens once the iPhone version is ready for TestFlight, and everyone on the list gets one email that day.</p>
+      </details>
+      <details>
+        <summary>What happens to my email address?</summary>
+        <p>I keep it so I can send your invitation when iPhone testing opens, and for nothing else. You can ask me to delete it at any time. The <a href="../privacy.html">privacy policy</a> has the details.</p>
+      </details>
+      <details>
+        <summary>Is there anything I can try today?</summary>
+        <p>Yes. The homepage has <a href="../#preview">a working sample of Today</a> with made-up friends. It runs in your browser, and nothing you type there leaves the page.</p>
+        <p>And if you know someone with an Android phone, their test is open now and still needs people. <a href="#android">The Android invitation is here</a>.</p>
+      </details>
+      </div>
+      <div class="disclosures p-iphone iphone-open">
+      <details>
+        <summary>What is TestFlight?</summary>
+        <p>It’s Apple’s own app for trying apps before they reach the App Store. It installs Ameliorate, keeps it up to date during the test, and lets you leave the test whenever you like.</p>
+      </details>
+      <details>
+        <summary>What does the developer see?</summary>
+        <p>Your people and notes stay on your phone. Apple tells me how many people installed a test build and passes on any feedback or crash reports you choose to send through TestFlight. The <a href="../privacy.html">privacy policy</a> has the details.</p>
       </details>
       </div>
     </div>
@@ -204,10 +323,13 @@
         <h2 id="parting-title">Someone came <em>to mind.</em></h2>
         <p>Start with them. I built Ameliorate to turn “I should message them” into a small plan I’ll remember, and I’d like to hear whether it does that for you.</p>
         <div class="actions">
-          <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
+          <a class="btn primary p-android" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
+          <a class="btn primary alt p-any" href="#iphone"><span>Join the iPhone <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
+          <a class="btn primary p-ios iphone-soon" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the iPhone list</a>
+          <a class="btn primary p-ios iphone-open" href="#iphone">Join the iPhone test</a>
         </div>
-        <p class="small">It opens an email that’s already written. Add your Google Play address and send, or write to <span class="email">hello@amaan0xb81e.com</span> yourself.</p>
-        <p class="small" id="iphone">On iPhone? <a href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the waitlist</a> and I’ll email you when testing opens.</p>
+        <p class="small p-android">Requesting an invite opens an email that’s already written. Add your Google Play address and send, or write to <span class="email">hello@amaan0xb81e.com</span> yourself.</p>
+        <p class="small p-ios iphone-soon">It opens an email that’s already written. Send it, or write to <span class="email">hello@amaan0xb81e.com</span> yourself, and I’ll reply when iPhone testing opens.</p>
         <div class="actions pass">
           <button type="button" id="copy-test" class="jump" hidden>
             <span>Know someone who’d like this?</span>

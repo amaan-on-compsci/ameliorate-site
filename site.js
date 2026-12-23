@@ -51,6 +51,39 @@ themeButton.addEventListener('click', async () => {
   });
 });
 
+// Which phone. Each page's head has already set data-phone, so the right side is showing
+// before this runs. Here the choosers work, and a choice lasts while the tab is open.
+const choosers = document.querySelectorAll('.phones button');
+function showPhone(phone) {
+  if (phone) root.dataset.phone = phone;
+  const shown = root.dataset.phone === 'iphone' ? 'iphone' : 'android';
+  choosers.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.pick === shown)));
+}
+showPhone();
+choosers.forEach(button => button.addEventListener('click', () => {
+  try { sessionStorage.setItem('ameliorate-phone', button.dataset.pick); } catch {}
+  // A link that opened one side shouldn't bring it back on reload after the other was chosen.
+  if (/^#(iphone|android)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  root.classList.add('picked');
+  showPhone(button.dataset.pick);
+}));
+// A link on the page to #iphone or #android turns to that side, then goes to it.
+window.addEventListener('hashchange', () => {
+  const side = /^#(iphone|android)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (!side) return;
+  root.classList.add('picked');
+  showPhone(side.id);
+  side.scrollIntoView();
+});
+
+// Asking is a message across the water: a button that opens a request sends a light
+// from the near cabin to the far one, and its window stays lit.
+document.querySelectorAll('a.btn[href^="mailto:"]').forEach(ask => ask.addEventListener('click', () => {
+  for (const lake of ['checkin', 'missed']) {
+    document.dispatchEvent(new CustomEvent('ameliorate:' + lake, { detail: { count: 1, total: 1, fresh: true } }));
+  }
+}));
+
 // On the lake, the sun or moon is a second switch for people using a pointer.
 document.querySelector('.dusk-switch')?.addEventListener('click', () => themeButton.click());
 

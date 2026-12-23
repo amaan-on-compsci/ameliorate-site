@@ -1,3 +1,12 @@
+/* ━━━ THE IPHONE SWITCH ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   Every page carries its iPhone words twice: .iphone-soon for while the iPhone test is
+   being set up (the list), and .iphone-open for once it is running (TestFlight).
+   The rule below hides one of the two. To open iPhone testing, change .iphone-open to
+   .iphone-soon in its selector, and put the TestFlight link in join/index.html.
+   README.md, “When iPhone testing opens”, has the whole list.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.iphone-open { display: none !important }
+
 @font-face {
   font-family: Fraunces;
   src: url("fonts/Fraunces_600SemiBold.woff2") format("woff2");
@@ -101,6 +110,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 [hidden] { display: none !important }
+/* Which phone is asking. Each page's head sets data-phone before the first paint: iphone
+   or android when the browser says so or the visitor chose, any when it is neither.
+   .p-android is the Android side and .p-iphone the iPhone side; .p-ios is for an iPhone
+   only, and .p-any offers the iPhone side to someone whose phone we can't see. Without
+   JavaScript nothing is set, both sides show one after the other, and there is no chooser. */
+[data-phone=iphone] :is(.p-android, .p-any),
+[data-phone=android] :is(.p-iphone, .p-ios, .p-any),
+[data-phone=any] :is(.p-iphone, .p-ios),
+:root:not([data-phone]) :is(.p-ios, .which) { display: none !important }
 h1,h2,h3,p,ol,ul,figure { margin: 0 }
 h1,h2,h3,.brand { font: 600 1em/1.1 var(--serif); letter-spacing: -.035em; text-wrap: balance; color: var(--text) }
 h1 { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.015; letter-spacing: -.052em }
@@ -213,6 +231,53 @@ nav a:hover,.jump:hover { color: var(--pink); text-decoration: underline }
 .secondary { border: 1px solid var(--pink) }
 .secondary:hover { background: var(--blush) }
 .jump .icon { width: 1.1em }
+/* Where both phones are offered side by side, the second button is drawn in outline. */
+.btn.line,.btn.alt { background: none; color: var(--pink); box-shadow: inset 0 0 0 1.5px var(--pink); text-decoration: none }
+.btn.line:hover,.btn.primary.alt:hover { background: color-mix(in srgb, var(--pink) 10%, transparent); box-shadow: inset 0 0 0 1.5px var(--pink) }
+
+/* Which phone is yours? Two doors, each with its lamp: lit where a test is open.
+   The page opens on the visitor's own phone, and either can be chosen by hand. */
+.which { display: grid; justify-items: start; gap: .5rem }
+.which .label { margin: 0; font-size: .8rem; font-weight: 600; color: var(--secondary) }
+.phones {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 25rem);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--surface);
+  box-shadow: 0 6px 16px var(--shadow);
+}
+.phones::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px 50% 4px 4px;
+  border-radius: 2rem;
+  background: var(--blush);
+}
+[data-phone=iphone] .phones::before { translate: 100% 0 }
+.phones button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 52px;
+  padding: .4rem .5rem .45rem;
+  border-radius: 2rem;
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--secondary);
+}
+.phones small { display: inline-flex; align-items: center; gap: .4em; font-size: .74rem; font-weight: 400; white-space: nowrap; color: var(--muted) }
+.phones small i { width: .44rem; height: .44rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--muted) }
+.phones small .lit { background: var(--day, #d68a1c) var(--night, #ffe2a0); box-shadow: 0 0 .5rem .12rem #ffbe5270 }
+[data-phone=iphone] .phones [data-pick=iphone],:root:not([data-phone=iphone]) .phones [data-pick=android] { color: var(--pink) }
+[data-phone=iphone] .phones [data-pick=iphone] small,:root:not([data-phone=iphone]) .phones [data-pick=android] small { color: var(--secondary) }
+.phones button:hover { color: var(--pink) }
 
 /* The lake. Every length is a multiple of --u, the size of one painted unit. */
 main { overflow: clip; overflow-wrap: anywhere; container: page / inline-size }
@@ -366,6 +431,10 @@ html:not(.js) .touch { display: none }
 }
 .quiet { margin-top: 1rem; color: var(--text); gap: .45rem; font-size: .85rem }
 .quiet .icon { width: 1rem }
+.quiet a { color: inherit; white-space: nowrap }
+.quiet + .quiet { margin-top: .35rem }
+/* With a button for each phone, the header's own “How it works” is enough. */
+[data-phone=any] .intro .jump { display: none }
 .intro .jump { color: var(--text) }
 .stage {
   grid-area: 1 / 3;
@@ -857,7 +926,8 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .lookout .pines i { background-image: url(art/dusk-pines-far.webp), url(art/dusk-pines-far.webp), url(art/dusk-pines-far.webp) }
 .lookout .pines .near { background-image: url(art/dusk-pines-near.webp), url(art/dusk-pines-near.webp), url(art/dusk-pines-near.webp) }
 
-.test { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; align-items: start; padding-bottom: clamp(2rem, 4vw, 3.5rem) }
+.test { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; align-items: start; row-gap: clamp(2.2rem, 4vw, 3.2rem); padding-bottom: clamp(2rem, 4vw, 3.5rem) }
+.test .which { grid-column: 1 / -1 }
 .note h2 em { display: inline-block }
 .note { position: relative }
 .note::after {
@@ -875,6 +945,7 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 }
 .note p { margin-top: 1.2rem; font-size: 1.06rem; max-width: 30em }
 .note .actions { margin-top: 2rem }
+.test .aside { grid-column: 2; margin-top: -.6rem; padding-left: 4.2rem; max-width: 34em }
 .path { padding: 0; list-style: none; counter-reset: step }
 .path li { position: relative; margin: 0; padding: 0 0 2rem 4.2rem; counter-increment: step }
 .path li:last-child { padding-bottom: 0 }
@@ -943,6 +1014,7 @@ li::marker { color: var(--pink) }
 .miss h2 { font-size: clamp(2.8rem, 6vw, 5rem) }
 .miss .actions { justify-content: center }
 .grow + .actions { margin-top: 2.8rem }
+.miss .actions + .small { max-width: 33rem; margin: 1rem auto 0; color: color-mix(in srgb, var(--text) 88%, transparent); text-wrap: balance }
 .miss .jump { color: var(--text) }
 .grow { display: grid; justify-items: center; max-width: 24rem; margin: 1.5rem auto 0 }
 .grow .charm span:empty::before { content: "?"; font-style: italic; font-weight: 400; opacity: .7 }
@@ -969,7 +1041,16 @@ li::marker { color: var(--pink) }
 .asking > * { grid-area: 1 / 1 }
 .asking > .lake { --u: inherit; --hz: calc(100% - 132 * var(--u)); --sx: 69.8%; --ix: 65% }
 .asking > .wrap { position: relative; padding-block: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) calc(206 * var(--u)) }
-.asking > .wrap > * { max-width: 34rem }
+.asking > .wrap > *,.side > *,.side > div > * { max-width: 34rem }
+.asking > .wrap > .side,.side > [class^=iphone-] { max-width: none }
+.asking .which { margin-top: 1.5rem }
+/* One side for each phone. Only the chosen one shows, unless there is no chooser. */
+.side { margin-top: 1.3rem; scroll-margin-top: calc(var(--nav-h) + 8.5rem) }
+.side + .side { margin-top: 3rem }
+.side .lead { font-size: clamp(1.85rem, 3.1vw, 2.6rem); line-height: 1.12; letter-spacing: -.035em }
+.side .lead + p { margin-top: .7rem }
+/* A phone has already answered the question above the chooser, so its steps start sooner. */
+@media (hover: none) and (pointer: coarse) { .asking .which .label { display: none } }
 .asking h1 { max-width: 9ch }
 .asking p { color: var(--text) }
 .asking p + p,.asking .small { margin-top: .8rem }
@@ -986,6 +1067,7 @@ li::marker { color: var(--pink) }
   background: var(--surface);
   box-shadow: 0 10px 26px var(--shadow);
 }
+.listed ol:first-child { margin-top: 0 }
 .listed ol { display: grid; gap: .7rem; margin-top: .85rem; padding: 0; list-style: none; counter-reset: step }
 .listed li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-items: center; gap: .3rem .7rem; margin: 0; counter-increment: step }
 .listed li::before {
@@ -1004,8 +1086,6 @@ li::marker { color: var(--pink) }
 .listed li > span:only-child { grid-column: 2 / -1 }
 .listed li strong { color: var(--text) }
 .listed .btn { width: 100%; text-decoration: none }
-.listed .btn.line { color: var(--pink); box-shadow: inset 0 0 0 1.5px var(--pink) }
-.listed .btn.line:hover { background: color-mix(in srgb, var(--pink) 10%, transparent) }
 .asking .listed .small { margin-top: .85rem; font-size: .9rem; line-height: 1.55; color: var(--secondary) }
 .unlisted { margin-top: 1.7rem }
 .asking .unlisted + .actions { margin-top: .75rem }
@@ -1025,6 +1105,11 @@ li::marker { color: var(--pink) }
 }
 .asking .draft .label { font-size: .76rem; font-weight: 600; line-height: 1.5; color: var(--pink) }
 .asking .draft .says { margin-top: .15rem; font: italic 400 1.12rem/1.5 var(--serif) }
+/* Two letters on the iPhone side: the one the button writes, and the one that comes back. */
+.letters { display: grid; justify-items: start; gap: .6rem }
+.reply { justify-self: end; margin-left: 2.4rem; border-radius: 14px 14px 14px 3px; background: color-mix(in srgb, var(--blush) 62%, var(--surface)) }
+.asking .reply .label { color: var(--secondary) }
+.side .actions { align-items: flex-start }
 .draft i { display: inline-block; width: 5em; height: .9em; margin-left: .15em; border-bottom: 1.5px dotted var(--muted) }
 .invite { margin-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2.5rem) }
 /* On a wide screen the invitation shows the app itself: a phone standing in the meadow,
@@ -1054,8 +1139,9 @@ li::marker { color: var(--pink) }
 }
 /* With room to spare the note sits beside the button it explains, and the lake stays in view. */
 @media (min-width: 1240px) {
-  .asking > .wrap > .actions { max-width: 42rem; flex-wrap: nowrap; column-gap: 1.4rem }
+  .side .actions { max-width: 42rem; flex-wrap: nowrap; column-gap: 1.4rem }
   .draft { rotate: 1.2deg }
+  .reply { rotate: -1deg }
 }
 /* A wrong address still lands by the water. */
 .lost .asking { min-height: calc(100svh - 5.5rem) }
@@ -1083,13 +1169,14 @@ li::marker { color: var(--pink) }
 .btn { text-align: center }
 .invite .disclosures { max-width: 46rem; margin: 2.4rem auto 0; border-top: 1px solid var(--line) }
 .doc h2,.invite h2 { margin: 2.25rem 0 .8rem; font-size: 1.85rem }
-.invite > h2:first-child { margin-top: 0 }
+.invite .steps > h2 { margin-top: 0 }
+.steps + .steps { margin-top: clamp(3rem, 6vw, 4.5rem) }
 .invite .path { margin-top: 1.75rem }
 .doc p + p,.invite p + p { margin-top: .8rem }
 @media (min-width: 1001px) {
   /* On a wide screen the three steps run left to right along one line, in the order they happen. */
   .invite { --gap: clamp(2rem, 4.5vw, 4.5rem); max-width: none }
-  .invite > h2:first-child { text-align: center; font-size: clamp(2.1rem, 3.1vw, 2.75rem) }
+  .invite .steps > h2 { text-align: center; font-size: clamp(2.1rem, 3.1vw, 2.75rem) }
   .invite .path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 3.2rem }
   .invite .path li { padding: 3.9rem 0 0 }
   .invite .path li::before { top: 0 }
@@ -1179,6 +1266,8 @@ li::marker { color: var(--pink) }
   .quietly h2 { order: -1; text-align: center }
   .traits { margin-top: 0 }
   .test { gap: 3rem }
+  .test .which { margin-bottom: -.8rem }
+  .test .aside { grid-column: auto; margin-top: -1rem }
   .cabin { display: none }
 }
 @media (max-width: 700px) {
@@ -1248,6 +1337,12 @@ li::marker { color: var(--pink) }
   .btn.primary { transition: background-color .18s, translate .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s }
   .btn.primary:hover { translate: 0 -2px; box-shadow: 0 10px 22px #ae406738 }
   .btn.primary:active { translate: 0 0 }
+  .phones::before { transition: translate .4s cubic-bezier(.3,.8,.2,1) }
+  .phones button { transition: color .25s }
+  /* Chosen by hand, the other side eases in. On arrival it is simply there. */
+  .picked :is(.note, .path, .side, .steps, .disclosures) { animation: swap .45s ease-out }
+  /* The reply arrives a moment after the letter that asked for it. */
+  .picked .side .reply { animation: swap .6s ease-out .35s backwards }
 
   .lake[data-live]:not(.still) .plate,.lake[data-live]:not(.still) .orb,.lake[data-live] .held { transform: translate3d(calc(var(--px, 0) * var(--depth, 0) * 1px), 0, 0) }
   .lake .stars { --depth: -3 }

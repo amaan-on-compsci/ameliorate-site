@@ -24,6 +24,14 @@
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
+    // Which phone is asking. An iPhone is shown the iPhone path first and an Android phone the Android test.
+    // A choice made on the page wins while this tab is open, and a link ending in #iphone or #android opens that side.
+    (function (ua, pick) {
+      try { pick = sessionStorage.getItem('ameliorate-phone'); } catch (e) {}
+      if (/^#(iphone|android)$/.test(location.hash)) pick = location.hash.slice(1);
+      if (pick !== 'iphone' && pick !== 'android') pick = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : /Android/.test(ua) ? 'android' : 'any';
+      document.documentElement.dataset.phone = pick;
+    })(navigator.userAgent);
   </script>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
@@ -45,7 +53,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
           <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
         </button>
-        <a class="btn primary join" href="join/">Join the test</a>
+        <a class="btn primary join" href="join/"><span class="p-android">Join the test</span><span class="p-ios">Join the <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
       </nav>
     </div>
   </header>
@@ -64,12 +72,13 @@
     <ul>
       <li><strong>Contacts.</strong> With your permission, Ameliorate reads names, phone numbers, email addresses and dates from the contacts your phone makes available. It uses them on your device to show the import list and find birthdays. It saves only the people you confirm, with their available name, phone number, email address and birthday. It does not edit your phone contacts.</li>
       <li><strong>Notifications.</strong> Reminders are scheduled on your phone. Reminders and names are off by default. If you turn on names, your lock screen may show first names and the labels you saved for special dates.</li>
-      <li><strong>App lock.</strong> If you turn it on, your phone handles identity checks. Ameliorate does not receive your fingerprint or face data.</li>
+      <li><strong>App lock.</strong> If you turn it on, your phone handles identity checks. Ameliorate does not receive your fingerprint or face data. The iPhone version, which is not out yet, will also blur itself in the iPhone app switcher while the lock is on.</li>
       <li><strong>Photos.</strong> If you choose a picture for someone, Ameliorate keeps its own copy of it on your phone. The copy is not part of a backup file, so the picture may need to be selected again after a transfer.</li>
     </ul>
 
     <h2 id="backups">Backups and transfers</h2>
     <p><strong>Phone backups.</strong> Earlier Android builds, including build 5, allowed automatic backups. The new Android build disables automatic cloud backup. Some phones may still transfer app data directly to another device. Check your phone’s backup settings for existing copies.</p>
+    <p><strong>iPhone backups.</strong> The iPhone version is not out yet. When it is, its data will be part of your iPhone’s own backup, to iCloud or to a computer, if you have backups turned on. The app cannot opt out of that. The backup belongs to your Apple Account and follows Apple’s terms, and the developer cannot see it.</p>
     <p><strong>Manual exports.</strong> In Settings → Privacy and backup, you can make a backup: an unencrypted JSON file with your contacts, notes, activity and settings. App lock does not protect that file. Anyone with a copy can read it. If you choose a storage or sharing service, its privacy policy applies.</p>
     <p><strong>Restoring.</strong> Restoring a backup replaces your records and settings, including reminder settings. This device keeps its current app lock setting. If your phone already allows notifications, the backup can turn reminders and names back on. Export your current records first if you want to keep them.</p>
     <p><strong>Undoing a restore.</strong> Before a restore, the app saves a copy of what it replaces on your phone, in case you chose the wrong file. You can go back to it in Settings → Privacy and backup for 14 days, or until five newer copies have replaced it. The app then deletes it. If you delete a person, they are removed from these copies too.</p>
@@ -83,14 +92,14 @@
     <p>Share draft passes your text to the app you choose. A draft can include details from a follow-up. Review it before sharing. On the web, copying a draft puts the text on your clipboard.</p>
 
     <h2>Testing and feedback</h2>
-    <p>Requesting an Android invite opens your email app. When you send the request, the developer uses your Google Play email address to add you to the tester list in Google Play and send you an invitation. Joining the iPhone waitlist by email lets the developer contact you when testing opens.</p>
+    <p>Requesting an Android invite opens your email app. When you send the request, the developer uses your Google Play email address to add you to the tester list in Google Play and send you an invitation. Joining the iPhone list by email lets the developer write to you when iPhone testing opens. Your address is kept for that and deleted if you ask.</p>
     <p>Send feedback opens an editable email draft with the app version and platform. It does not attach your contacts, notes, check-ins or backups. The developer receives your address and what you choose to send. Please leave out other people’s details. You can use the contact below to ask to be removed from a tester list.</p>
 
     <h2>External links</h2>
     <p>The optional "support" link opens Buy Me a Coffee in your browser. Anything you do there is covered by Buy Me a Coffee's privacy policy.</p>
 
     <h2>This website</h2>
-    <p>The preview uses fictional people and resets when you reload. If you switch the site’s theme, your browser remembers that choice for this tab using session storage.</p>
+    <p>The preview uses fictional people and resets when you reload. If you switch the site’s theme, or choose Android or iPhone on the test pages, your browser remembers that choice for this tab using session storage. To show the right steps first, the pages check on your device whether your browser says it is an iPhone or an Android phone. That answer is not sent anywhere.</p>
     <p>This site is a static page hosted on GitHub Pages. It uses no cookies, analytics, or third-party fonts or scripts. GitHub may process basic technical information (such as your IP address) to serve the page, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</p>
 
     <h2>Children</h2>

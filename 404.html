@@ -15,6 +15,14 @@
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
+    // Which phone is asking. An iPhone is shown the iPhone path first and an Android phone the Android test.
+    // A choice made on the page wins while this tab is open, and a link ending in #iphone or #android opens that side.
+    (function (ua, pick) {
+      try { pick = sessionStorage.getItem('ameliorate-phone'); } catch (e) {}
+      if (/^#(iphone|android)$/.test(location.hash)) pick = location.hash.slice(1);
+      if (pick !== 'iphone' && pick !== 'android') pick = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : /Android/.test(ua) ? 'android' : 'any';
+      document.documentElement.dataset.phone = pick;
+    })(navigator.userAgent);
     // The lake's two largest layers start loading beside the stylesheet instead of after it.
     (function (night, small) {
       ['sky', 'meadow'].forEach(function (layer) {
@@ -73,7 +81,7 @@
         <p>That address doesn’t lead anywhere. The link may be old, or a letter went missing on the way.</p>
         <div class="actions">
           <a class="btn primary" href="./">Go to the homepage</a>
-          <a class="jump" href="join/">Join the Android test <span aria-hidden="true">→</span></a>
+          <a class="jump" href="join/"><span class="p-android">Join the test</span><span class="p-ios">Join the <span class="iphone-soon">list</span><span class="iphone-open">test</span></span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -82,7 +90,7 @@
     <span>© 2026 Ameliorate</span>
     <nav aria-label="Footer">
       <a href="./">Home</a>
-      <a href="join/">Join the test</a>
+      <a href="join/"><span class="p-android">Join the test</span><span class="p-ios">Join the <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
       <a href="privacy.html">Privacy</a>
     </nav>
   </footer>

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#130F14" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FAF4EC" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="Ameliorate · Stay close to the people you love">
-  <meta property="og:description" content="A short daily list of people to reach out to, with the little things you wanted to ask them. Free Android test, no account.">
+  <meta property="og:description" content="A short daily list of people to reach out to, with the little things you wanted to ask them. Free, with no account. The Android test is open now, and iPhone is on its way.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://amaan-on-compsci.github.io/ameliorate-site/">
   <meta property="og:url" content="https://amaan-on-compsci.github.io/ameliorate-site/">
@@ -38,6 +38,14 @@
         document.head.appendChild(link);
       });
     })(scheme ? scheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, matchMedia('(max-width: 700px)').matches ? '-s' : '');
+    // Which phone is asking. An iPhone is shown the iPhone path first and an Android phone the Android test.
+    // A choice made on the page wins while this tab is open, and a link ending in #iphone or #android opens that side.
+    (function (ua, pick) {
+      try { pick = sessionStorage.getItem('ameliorate-phone'); } catch (e) {}
+      if (/^#(iphone|android)$/.test(location.hash)) pick = location.hash.slice(1);
+      if (pick !== 'iphone' && pick !== 'android') pick = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : /Android/.test(ua) ? 'android' : 'any';
+      document.documentElement.dataset.phone = pick;
+    })(navigator.userAgent);
     // Arriving through a page transition, the opening skips its entrance: the dissolve is the entrance.
     addEventListener('pagereveal', function (event) { if (event.viewTransition) document.documentElement.classList.add('carried'); });
   </script>
@@ -63,7 +71,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
           <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14.5A9 9 0 0 1 9.4 3.2a9 9 0 1 0 11.4 11.3Z"/></svg>
         </button>
-        <a class="btn primary join" href="join/">Join the test</a>
+        <a class="btn primary join" href="join/"><span class="p-android">Join the test</span><span class="p-ios">Join the <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
       </nav>
     </div>
   </header>
@@ -104,10 +112,15 @@
         <h1 id="hero-title">Stay close to <br>the people <br><em>you love.</em></h1>
         <p>Ameliorate gives you a short list of people to reach out to today, with the little things you wanted to ask them.</p>
         <div class="actions">
-          <a class="btn primary" href="join/">Join the Android test</a>
+          <a class="btn primary p-android" href="join/">Join the Android test</a>
+          <a class="btn primary alt p-any" href="join/#iphone"><span>Join the iPhone <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
+          <a class="btn primary p-ios iphone-soon" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the iPhone list</a>
+          <a class="btn primary p-ios iphone-open" href="join/#iphone">Join the iPhone test</a>
           <a class="jump" href="#inside">See how it works <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
         </div>
-        <p class="quiet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Free. No account, no ads, no tracking.</p>
+        <p class="quiet p-ios iphone-soon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg><span>One email, when testing opens. <a href="join/#iphone">What happens next</a></span></p>
+        <p class="quiet p-ios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Free. No account, no ads, no tracking.</p>
+        <p class="quiet p-android"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Free. No account, no ads, no tracking.</p>
       </div>
       <div class="stage">
         <section class="demo" id="preview" aria-label="Ameliorate preview with sample people">
@@ -156,7 +169,7 @@
                 <div class="choices">
                   <button class="log" id="reach" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a9 9 0 1 1 4 3L3 21Z"/></svg>Reach out</button>
                   <button class="log" id="log" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span>Log check-in</span></button>
-                  <a class="log" id="next" href="join/" hidden>Join the Android test</a>
+                  <a class="log" id="next" href="join/" hidden><span class="p-android">Join the Android test</span><span class="p-ios">Join the iPhone <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
                 </div>
                 <button class="later" id="later" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>Another day</button>
                 <button class="later" id="again" hidden>Start over</button>
@@ -210,7 +223,7 @@
     <section class="inside" id="inside" aria-labelledby="inside-title">
       <div class="wrap chapter">
         <h2 id="inside-title">A look <em>inside</em></h2>
-        <p>Four moments from the Android test build. The names are made up.</p>
+        <p>Four moments from the app. The names are made up.</p>
       </div>
       <ol class="shelf" tabindex="0" aria-label="App screens. Scroll sideways for more.">
         <li class="reveal">
@@ -321,17 +334,24 @@
     </section>
     </div>
 
-    <section class="wrap test" id="test" aria-labelledby="test-title">
-      <div class="note">
+    <section class="wrap test" id="test" aria-label="The test">
+      <!-- Two ways in, one for each phone. The page opens on the visitor's own. -->
+      <div class="which">
+        <p class="label" id="which-home">Which phone is yours?</p>
+        <div class="phones" role="group" aria-labelledby="which-home">
+          <button type="button" data-pick="android" aria-pressed="false">Android <small><i class="lit"></i>Test open now</small></button>
+          <button type="button" data-pick="iphone" aria-pressed="false">iPhone <small class="iphone-soon"><i class="lit"></i>List open now</small><small class="iphone-open"><i class="lit"></i>Test open now</small></button>
+        </div>
+      </div>
+      <div class="note p-android">
         <h2 id="test-title">Two weeks. <em>A few minutes.</em></h2>
         <p>I see posts from friends I haven’t actually talked to in months. I built Ameliorate to turn “I should message them” into a small plan I’ll remember.</p>
         <p>Before Google Play will publish it, I need at least 12 people to stay in an Android test for two weeks. A few minutes today and another look tomorrow would help a lot. I’d especially like to hear where it feels awkward, slow or too personal.</p>
         <div class="actions">
           <a class="btn primary" href="join/">Join the Android test</a>
-          <a class="jump" href="join/#iphone">On iPhone? Join the waitlist <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <ol class="path">
+      <ol class="path p-android">
         <li class="reveal">
           <h3>Ask for an invite</h3>
           <p>Email me the address you use on Google Play. That’s the only thing I need from you.</p>
@@ -343,6 +363,59 @@
         <li class="reveal">
           <h3>Stay opted in for 14 days</h3>
           <p>You help even on days you don’t open the app, as long as you stay opted in. Nicknames are enough, and you can skip contact access.</p>
+        </li>
+        <li class="reveal">
+          <h3>Tell me one thing</h3>
+          <p>Where did you hesitate? One sentence from Settings → Send feedback is plenty.</p>
+        </li>
+      </ol>
+
+      <!-- iPhone, while its test is being set up: the list. -->
+      <div class="note p-iphone iphone-soon">
+        <h2>iPhone is <em>on its way.</em></h2>
+        <p>I built Ameliorate to turn “I should message them” into a small plan I’ll remember, and I’d like it on your phone too. Put your name down and I’ll write to you when the iPhone test opens.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the iPhone list</a>
+          <a class="jump" href="join/#iphone">More about the iPhone list <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <ol class="path p-iphone iphone-soon">
+        <li class="reveal">
+          <h3>Put your name down</h3>
+          <p>That’s all for today. The email is already written, and the address you send it from is where your invitation will go.</p>
+        </li>
+        <li class="reveal">
+          <h3>Hear back once</h3>
+          <p>When iPhone testing opens, I’ll reply with your invitation. Nothing in between: no newsletter, no reminders.</p>
+        </li>
+        <li class="reveal">
+          <h3>Install with TestFlight</h3>
+          <p>Your invitation will open in TestFlight, Apple’s free app for trying apps early, and Ameliorate installs from there.</p>
+        </li>
+      </ol>
+      <p class="small aside p-iphone iphone-soon">While you wait, <a href="#preview">the sample at the top of this page</a> works in your browser. And if you know someone with an Android phone, their test still needs people: <a href="join/#android">pass them the invitation</a>.</p>
+
+      <!-- iPhone, once its test is open. Hidden until the iPhone switch in styles.css is turned. -->
+      <div class="note p-iphone iphone-open">
+        <h2>Now on <em>iPhone.</em></h2>
+        <p>I see posts from friends I haven’t actually talked to in months. I built Ameliorate to turn “I should message them” into a small plan I’ll remember.</p>
+        <p>The iPhone test is open through Apple’s TestFlight. A few minutes today and another look tomorrow would help a lot. I’d especially like to hear where it feels awkward, slow or too personal.</p>
+        <div class="actions">
+          <a class="btn primary" href="join/#iphone">Join the iPhone test</a>
+        </div>
+      </div>
+      <ol class="path p-iphone iphone-open">
+        <li class="reveal">
+          <h3>Get TestFlight</h3>
+          <p>It’s Apple’s free app for trying apps before they launch.</p>
+        </li>
+        <li class="reveal">
+          <h3>Open your invitation</h3>
+          <p>The link is on the test page. Open it on your iPhone and TestFlight takes it from there.</p>
+        </li>
+        <li class="reveal">
+          <h3>Start with one name</h3>
+          <p>Nicknames are enough, and you can skip contact access.</p>
         </li>
         <li class="reveal">
           <h3>Tell me one thing</h3>
@@ -384,7 +457,8 @@
           </details>
           <details>
             <summary>Is there an iPhone version?</summary>
-            <p>Android comes first. You can <a href="join/#iphone">request an email when iPhone testing opens</a>.</p>
+            <p class="iphone-soon">It’s on its way. The iPhone test will run through Apple’s TestFlight, and I’d rather not promise a date. <a href="join/#iphone">Put your name on the iPhone list</a> and I’ll email you when it opens.</p>
+            <p class="iphone-open">Yes. The iPhone test is open through Apple’s TestFlight, and <a href="join/#iphone">you can join it here</a>.</p>
           </details>
           <details>
             <summary>How do I move my data to a new phone?</summary>
@@ -424,9 +498,12 @@
           <p class="first" id="grow-line" hidden><small>A way to start</small><q></q></p>
         </form>
         <div class="actions">
-          <a class="btn primary" href="join/">Join the Android test</a>
-          <a class="jump" href="join/#iphone">On iPhone? Join the waitlist <span aria-hidden="true">→</span></a>
+          <a class="btn primary p-android" href="join/">Join the Android test</a>
+          <a class="btn primary alt p-any" href="join/#iphone"><span>Join the iPhone <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
+          <a class="btn primary p-ios iphone-soon" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the iPhone list</a>
+          <a class="btn primary p-ios iphone-open" href="join/#iphone">Join the iPhone test</a>
         </div>
+        <p class="small p-ios iphone-soon">One email from me, when iPhone testing opens. <a href="join/#iphone">What happens next</a></p>
       </div>
     </section>
     </div>
@@ -436,7 +513,7 @@
     <span>© 2026 Ameliorate</span>
     <nav aria-label="Footer">
       <a href="./">Home</a>
-      <a href="./join/">Join the test</a>
+      <a href="./join/"><span class="p-android">Join the test</span><span class="p-ios">Join the <span class="iphone-soon">list</span><span class="iphone-open">test</span></span></a>
       <a href="./privacy.html">Privacy</a>
       <a href="https://buymeacoffee.com/amaan0xb81e" rel="noopener">Support</a>
     </nav>
