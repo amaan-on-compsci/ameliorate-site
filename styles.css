@@ -198,7 +198,7 @@ nav a:hover,.jump:hover { color: var(--pink); text-decoration: underline }
 .theme:hover { background: color-mix(in srgb, var(--text) 9%, transparent) }
 .theme .sun,[data-scheme=dark] .moon { display: none }
 [data-scheme=dark] .sun { display: block }
-.nav .join { display: none; min-height: 44px; padding: .55em 1.2em; color: white; font-size: .9rem }
+.nav .join { display: none; min-height: 44px; padding: .55em 1.2em; color: white; font-size: .9rem; white-space: nowrap }
 .nav .join:hover { color: white; text-decoration: none }
 .scrolled .nav .join { display: flex }
 .foot { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem }
@@ -206,7 +206,7 @@ nav a:hover,.jump:hover { color: var(--pink); text-decoration: underline }
 /* Buttons */
 .actions { flex-wrap: wrap; gap: .6rem 1.75rem; margin-top: 2rem }
 .btn,.jump,.log,.later { justify-content: center; gap: .52em; font-weight: 600 }
-.btn { border-radius: 999px; padding: .85em 1.55em; min-height: 52px }
+.btn { border-radius: 999px; padding: .85em 1.55em; min-height: 52px; letter-spacing: .01em }
 .btn svg { width: 1.08em; height: 1.08em }
 .primary,.log { color: white; background: #ae4067 }
 .primary:hover,.log:enabled:hover { background: #973052 }
@@ -520,6 +520,7 @@ textarea,.demo input,.grow input {
   font-size: 1rem;
   padding: .8rem;
 }
+::placeholder { color: var(--muted); opacity: 1 }
 textarea { resize: vertical; margin-block: .8rem .2rem }
 /* A text field is already a clear target, so its focus ring sits closer and thinner. */
 textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-visible { outline-width: 2px; outline-offset: 1px }
@@ -665,7 +666,7 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
   height: calc(250 * var(--u));
   overflow: hidden;
   background:
-    radial-gradient(ellipse calc(230 * var(--u)) calc(120 * var(--u)) at 62% calc(100% - 96 * var(--u)), var(--day, #fff3d2e6) var(--night, #ff936b66), transparent 72%),
+    radial-gradient(ellipse calc(230 * var(--u)) calc(120 * var(--u)) at 62% calc(100% - 96 * var(--u)), var(--day, #fff3d2e6) var(--night, #c9799a33), transparent 72%),
     linear-gradient(#130f14, #130f14) 0 100% / 100% calc(60 * var(--u)) no-repeat,
     var(--day, linear-gradient(var(--bg), #f8e6cc 30%, #f6cfa4 56%, #eba88c 80%, #cf8489))
     var(--night, linear-gradient(var(--bg), #1b1424 34%, #2c1d3b 60%, #5a3858 86%, #8e5870));
@@ -708,7 +709,7 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 }
 
 .quietly,.yours,.test,.split { padding-block: clamp(3rem, 6vw, 5.5rem) }
-.quietly { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 37rem); justify-content: center; align-items: center; gap: 3rem clamp(3rem, 8vw, 7.5rem); padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem) }
+.quietly { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 41rem); justify-content: space-between; align-items: center; gap: 3rem clamp(3rem, 8vw, 7.5rem); padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem) }
 .lockscreen { justify-self: center; width: min(100%, 21rem) }
 .lock {
   container-type: inline-size;
@@ -746,6 +747,8 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .traits { display: grid; gap: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: 0; list-style: none }
 .traits li { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 1.8rem); margin: 0; padding-block: 1.5rem; border-top: 1px solid var(--line) }
 .traits .charm { position: relative; left: auto; top: auto; translate: none; flex: none; width: clamp(3.6rem, 7vw, 5.2rem); min-width: 0 }
+.traits .charm span { display: grid; width: 27%; color: #4a2f2a }
+.traits .charm .icon { width: 100%; height: auto; stroke-width: 2.1 }
 .traits h3 { font-size: 1.45rem; line-height: 1.2 }
 .traits p { margin-top: .4rem; font-size: .98rem }
 
@@ -867,6 +870,7 @@ li::marker { color: var(--pink) }
 .miss > .wrap { position: relative; padding-bottom: calc(300 * var(--u)) }
 .miss h2 { font-size: clamp(2.8rem, 6vw, 5rem) }
 .miss .actions { justify-content: center }
+.grow + .actions { margin-top: 2.8rem }
 .miss .jump { color: var(--text) }
 .grow { display: grid; justify-items: center; max-width: 24rem; margin: 1.5rem auto 0 }
 .grow label { margin-top: 1rem; max-width: 19em; color: var(--text); text-wrap: balance }
@@ -899,7 +903,7 @@ li::marker { color: var(--pink) }
 .asking .small { color: var(--text) }
 .asking .jump { color: var(--text) }
 .asking .actions { margin-top: 1.5rem }
-.invite { margin-top: clamp(3.5rem, 7vw, 6rem) }
+.invite { margin-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2.5rem) }
 /* On a wide screen the invitation shows the app itself: a phone standing in the meadow,
    in front of the fireflies and behind the flowers. The sun and far cabin move over for it. */
 .held { display: none }
@@ -932,15 +936,16 @@ li::marker { color: var(--pink) }
 .glimpse .shelf figcaption { text-align: center }
 .more { margin-top: clamp(1.5rem, 3vw, 2.5rem); text-align: center }
 .invite .actions { margin-top: 1.35rem }
-/* The invitation ends the way the homepage does, in the evening, with the ask once more.
-   Its sky is plum in the middle and back to near black where the footer begins. */
-.night.parting { background: var(--starfield), linear-gradient(#130f14, #130f14 6rem, #221931 56%, #130f14) }
-.parting .test { align-items: center; padding-bottom: clamp(1rem, 3vw, 2.5rem) }
-.parting aside { padding: .5rem 0 .7rem clamp(1.6rem, 3vw, 2.6rem); border-left: 1px solid var(--line) }
-.parting aside h2 { font-size: 1.85rem }
-.parting aside p { margin-top: .6rem }
-.parting aside .actions { margin-top: 1.4rem }
-.parting .shore { margin-top: 0 }
+/* The invitation ends where the homepage does, at the lake by night, with the ask once
+   more. Both cabins have their lamps on: someone is home on each shore. */
+.parting .lamp { opacity: .55 }
+.parting .island .lamp { opacity: .75 }
+.parting .wrap > p { max-width: 33rem; margin: 1.4rem auto 0; font-size: 1.1rem; color: var(--text) }
+.parting .actions { margin-top: 1.9rem }
+.parting .wrap > .small { max-width: 33rem; margin-top: 1rem; font-size: .92rem; color: var(--secondary); text-wrap: balance }
+.parting .wrap > .small + .small { margin-top: .35rem }
+/* Arriving from “On iPhone?” on the homepage, the line that answers it stands out. */
+.parting #iphone:target { color: var(--text) }
 .btn { text-align: center }
 .invite details { border-top: 1px solid var(--line); margin-top: .5rem }
 .doc h2,.invite h2 { margin: 2.25rem 0 .8rem; font-size: 1.85rem }
@@ -956,7 +961,8 @@ li::marker { color: var(--pink) }
   .invite .path li::before { top: 0 }
   .invite .path li:not(:last-child)::after { left: 3.3rem; right: calc(.7rem - var(--gap)); top: 1.3rem; bottom: auto; width: auto; height: 1px }
   .invite .path p { max-width: 24em }
-  .invite details { max-width: 43rem; margin: 3.2rem auto 0 }
+  .invite details { margin-top: 3.2rem }
+  .invite details p { max-width: 43rem }
 }
 .doc ul { margin-block: 1rem }
 .summary { margin-block: 1.5rem 2rem; padding: 1.15rem 1.4rem; border-left: 3px solid var(--pink); background: var(--wash) }
@@ -1041,7 +1047,6 @@ li::marker { color: var(--pink) }
   .quietly h2 { order: -1; justify-self: start }
   .traits { margin-top: 0 }
   .test { gap: 3rem }
-  .parting aside { padding: 2rem 0 0; border-left: 0; border-top: 1px solid var(--line) }
   .cabin { display: none }
 }
 @media (max-width: 700px) {
@@ -1050,9 +1055,13 @@ li::marker { color: var(--pink) }
   .brand img { width: 34px; height: 34px }
   .nav nav a[href$="#inside"] { display: none }
   .scrolled .nav nav a:not(.btn) { display: none }
+  .nav .join { padding-inline: 1.05em }
+  .nav .join .an { display: none }
   nav { gap: .85rem }
   nav a,.jump { font-size: .85rem }
   .foot { flex-direction: column-reverse; gap: .75rem }
+  /* Two even columns, so the four promises line up instead of centring row by row. */
+  .nots { display: grid; grid-template-columns: auto auto; justify-items: start }
   .intro h1 { font-size: clamp(2.6rem, 11.7vw, 3.6rem) }
   .hero .btn { font-size: .91rem; padding-inline: 1.12em }
   .quiet { margin-top: .7rem; font-size: .8rem }
@@ -1069,6 +1078,10 @@ li::marker { color: var(--pink) }
 }
 @media (max-width: 380px) {
   .nav nav a[href$="#faq"] { display: none }
+  .brand { font-size: 1.16rem; gap: .32rem }
+  .brand img { width: 30px; height: 30px }
+  .theme { width: 40px; height: 40px }
+  .nav .join { padding-inline: .85em; font-size: .86rem }
   .hero .actions { flex-direction: column; gap: .3rem }
   .quiet { margin-top: .2rem }
   .demo { --inset: .85rem }
