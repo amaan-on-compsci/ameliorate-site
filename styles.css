@@ -1001,7 +1001,7 @@ li::marker { color: var(--pink) }
     --ix: calc(var(--sx) - 46 * var(--u));
   }
   /* The sky's birds fly over the sun here. Left of it they would cross the words on a wide screen. */
-  .asking.shown > .lake .stars { left: calc(var(--x0) + 75 * var(--u)); top: calc(var(--hz) - 464 * var(--u)) }
+  .asking.shown > .lake .stars { left: calc(var(--x0) + 85 * var(--u)); top: calc(var(--hz) - 464 * var(--u)) }
   .held {
     --depth: -22;
     display: block;
