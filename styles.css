@@ -1000,8 +1000,9 @@ li::marker { color: var(--pink) }
   .shelf {
     display: flex;
     width: auto;
-    margin-top: 2.2rem;
-    padding: .6rem 7% 2.5rem;
+    /* Room above the phones for their shadows, which a scrolling row would otherwise cut in a line. */
+    margin-top: 0;
+    padding: 2.8rem 7% 2.5rem;
     gap: 1.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
