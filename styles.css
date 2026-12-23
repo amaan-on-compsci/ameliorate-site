@@ -869,6 +869,8 @@ li::marker { color: var(--pink) }
 .asking .jump { color: var(--text) }
 .asking .actions { margin-top: 1.5rem }
 .invite { margin-top: clamp(3.5rem, 7vw, 6rem) }
+/* A wrong address still lands by the water. */
+.lost .asking { min-height: calc(100svh - 5.5rem) }
 /* The invitation shows the app before it explains the steps. */
 .glimpse { padding-top: clamp(2.5rem, 6vw, 5rem) }
 .glimpse .shelf figcaption { text-align: center }

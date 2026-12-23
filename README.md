@@ -17,6 +17,8 @@ Everything in `art/` is generated, so edit the source and repaint instead of tou
 
 `scene.js` draws the fireflies, the glints on the water and the light that crosses to the far cabin when a preview check-in is logged, or when a name is typed under “Who do you miss?” at the closing lake. It stops when the lake is off screen and holds still for reduced motion.
 
+`404.html` is what GitHub Pages shows for a wrong address. It can be served from any depth, so it is the one page with a `<base>` naming the site’s folder. Change that if the site ever moves.
+
 Keep the three canonical addresses in `sitemap.xml`. The link previews are 1200 × 630: `share.png` for the homepage and policy, and `join/share.png` for the invitation. Both are photographed from `tools/share.html`. Copy test page link uses the canonical page, even from a private preview or a URL with tracking parameters. The email draft and the Play opt-in are separate steps.
 
 Before publishing, check both themes and reduced motion at desktop and phone widths. Select each flower, log and undo a check-in, open Reach out and Another day, inspect People and Reflect, finish all three and restart. Switch the theme on the homepage and on the invitation, and scroll the light theme past the sunset to check the evening half and the header. Verify that the invite and privacy links still work without JavaScript.
