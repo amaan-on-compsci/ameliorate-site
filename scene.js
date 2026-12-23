@@ -69,7 +69,7 @@
         const edge = i % 3 === 0 ? rand(0.3, 0.7) : Math.random() < 0.5 ? rand(0, 0.3) : rand(0.7, 1);
         return {
           x: edge * W,
-          y: horizon + rand(18, Math.min(H - horizon - 10, reach)),
+          y: horizon + rand(18, Math.min(H - horizon - 34 * u, reach)),
           r: rand(1.6, 4.2) * Math.max(1, u * 0.8),
           a: rand(0, 6.3), b: rand(0, 6.3), c: rand(0, 6.3),
           wander: rand(14, 44), pace: rand(0.12, 0.34), blink: rand(0.5, 1.3),

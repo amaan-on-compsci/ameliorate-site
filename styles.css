@@ -148,9 +148,9 @@ img { max-width: 100%; height: auto }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  backdrop-filter: blur(14px) saturate(1.3);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent);
   opacity: 0;
 }
@@ -496,6 +496,8 @@ textarea,.demo input,.grow input {
   padding: .8rem;
 }
 textarea { resize: vertical; margin-block: .8rem .2rem }
+/* A text field is already a clear target, so its focus ring sits closer and thinner. */
+textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-visible { outline-width: 2px; outline-offset: 1px }
 .demo input { margin-top: .4rem }
 .tones,.days { display: flex; margin-top: .9rem; border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
 .tones button {
@@ -561,7 +563,9 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
   position: relative;
   grid-area: 1 / 1 / 2 / -1;
   align-self: end;
-  height: calc(64 * var(--u));
+  /* One pixel lower than the lake, so its last row never shows as a line. */
+  height: calc(64 * var(--u) + 1px);
+  margin-bottom: -1px;
   background: linear-gradient(transparent, var(--bg) 82%);
   pointer-events: none;
 }
@@ -930,7 +934,7 @@ li::marker { color: var(--pink) }
   .asking { --u: 1.2px }
   .asking > .lake { --hz: calc(100% - 128 * var(--u)); --sx: 71%; --ix: 76% }
   .asking > .lake .shore-r { display: none }
-  .asking > .wrap { padding-bottom: calc(196 * var(--u)) }
+  .asking > .wrap { padding-bottom: calc(252 * var(--u)) }
   /* On a narrow screen the right bank would stand in front of the far cabin. */
   .miss > .lake .shore-r { display: none }
   .hero::after { grid-area: 2 / 1 }
