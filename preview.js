@@ -84,10 +84,12 @@ function action(text, person, onClick, what = '’s check-in') {
 }
 
 // The lake outside the phone listens for this and sends a light across.
+// An Android phone also answers with a light tap, as the app does.
 function tell(fresh) {
   document.dispatchEvent(new CustomEvent('ameliorate:checkin', {
     detail: { count: historyIds.length, total: people.length, fresh },
   }));
+  if (fresh && !calm.matches && navigator.vibrate) navigator.vibrate(nextDue() < 0 ? [12, 80, 18] : 10);
 }
 
 function showToday(id) {

@@ -54,10 +54,8 @@
 /* The evening half is one night sky: near black under the hills, plum by the time it
    reaches the lake. The stars sit on three tiles that never line up, and stay faint
    enough to pass behind a line of text without reading as a mark on it. */
-.evening.night {
-  --sky-top: #0000;
-  --sky-2: #221931;
-  background:
+:root {
+  --starfield:
     radial-gradient(circle at 12% 21%, #fff3dc73 0 .6px, #0000 1.2px) 0 0 / 613px 431px,
     radial-gradient(circle at 71% 63%, #fff3dc4d 0 .6px, #0000 1.2px) 0 0 / 613px 431px,
     radial-gradient(circle at 43% 88%, #fff3dc40 0 .8px, #0000 1.4px) 0 0 / 613px 431px,
@@ -66,9 +64,15 @@
     radial-gradient(circle at 58% 79%, #fff3dc59 0 .7px, #0000 1.3px) 0 0 / 467px 587px,
     radial-gradient(circle at 6% 71%, #fff3dc47 0 .6px, #0000 1.2px) 0 0 / 733px 379px,
     radial-gradient(circle at 49% 9%, #ffe9c459 0 .7px, #0000 1.3px) 0 0 / 733px 379px,
-    radial-gradient(circle at 83% 38%, #fff3dc33 0 .6px, #0000 1.2px) 0 0 / 733px 379px,
-    linear-gradient(#130f14, #130f14 6rem, #221931);
+    radial-gradient(circle at 83% 38%, #fff3dc33 0 .6px, #0000 1.2px) 0 0 / 733px 379px;
 }
+.evening.night {
+  --sky-top: #0000;
+  --sky-2: #221931;
+  background: var(--starfield), linear-gradient(#130f14, #130f14 6rem, #221931);
+}
+/* On the dark theme the same sky is already out above the seam. */
+.lakeside main { background: var(--day, none) var(--night, var(--starfield)) }
 /* Brighter stars keep to the open sky between sections. */
 .night .test,.night .split,.night .yours { position: relative }
 .night .test::before,.night .split::before {
@@ -920,6 +924,8 @@ li::marker { color: var(--pink) }
   .asking > .lake { --hz: calc(100% - 128 * var(--u)); --sx: 71%; --ix: 76% }
   .asking > .lake .shore-r { display: none }
   .asking > .wrap { padding-bottom: calc(196 * var(--u)) }
+  /* On a narrow screen the right bank would stand in front of the far cabin. */
+  .miss > .lake .shore-r { display: none }
   .hero::after { grid-area: 2 / 1 }
   .intro { grid-area: 1 / 1; text-align: center; padding: calc(var(--nav-h) + 1.4rem) 5% 0 }
   .intro h1 { max-width: 10em; margin: auto; font-size: clamp(2.85rem, 9vw, 4rem) }
