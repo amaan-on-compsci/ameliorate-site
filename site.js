@@ -61,7 +61,9 @@ function noteScroll() {
   if (scrolled !== wasScrolled) root.classList.toggle('scrolled', wasScrolled = scrolled);
 }
 window.addEventListener('scroll', noteScroll, { passive: true });
-noteScroll();
+// The first look waits for the first frame. Asking where the page sits any sooner
+// makes the browser lay the whole page out, then again after the scripts' changes.
+requestAnimationFrame(noteScroll);
 
 // The header turns to evening as the sunset's hills pass under it.
 const seam = document.querySelector('.sunset');
@@ -72,8 +74,10 @@ if (seam) {
     header.classList.toggle('evening', box.bottom - box.height * 0.45 < header.offsetHeight * 0.6);
   };
   window.addEventListener('scroll', dusk, { passive: true });
-  window.addEventListener('resize', dusk);
-  dusk();
+  requestAnimationFrame(() => {
+    window.addEventListener('resize', dusk);
+    dusk();
+  });
 }
 
 // A look inside: on a wide screen the four screens become one large phone and its

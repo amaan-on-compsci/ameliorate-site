@@ -226,6 +226,7 @@
       } });
     });
 
+    // This also takes the first measurements, once the page has been laid out.
     new ResizeObserver(() => {
       measure();
       if (!running && W) draw(0);
@@ -243,7 +244,6 @@
         if (running) pointer = { x: event.clientX, y: event.clientY, at: performance.now() };
       }, { passive: true });
     }
-    measure();
     update();
   }
 })();

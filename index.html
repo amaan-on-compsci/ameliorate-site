@@ -22,6 +22,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Fraunces_400Regular_Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/PlusJakartaSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/PlusJakartaSans_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
@@ -153,8 +156,10 @@
                 <div class="choices">
                   <button class="log" id="reach" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a9 9 0 1 1 4 3L3 21Z"/></svg>Reach out</button>
                   <button class="log" id="log" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span>Log check-in</span></button>
+                  <a class="log" id="next" href="join/" hidden>Join the Android test</a>
                 </div>
                 <button class="later" id="later" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>Another day</button>
+                <button class="later" id="again" hidden>Start over</button>
               </div>
             </div>
             <div id="list" hidden></div>

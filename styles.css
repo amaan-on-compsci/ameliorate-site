@@ -209,7 +209,7 @@ nav a:hover,.jump:hover { color: var(--pink); text-decoration: underline }
 .btn { border-radius: 999px; padding: .85em 1.55em; min-height: 52px; letter-spacing: .01em }
 .btn svg { width: 1.08em; height: 1.08em }
 .primary,.log { color: white; background: #ae4067 }
-.primary:hover,.log:enabled:hover { background: #973052 }
+.primary:hover,.log:enabled:hover,a.log:hover { background: #973052 }
 .secondary { border: 1px solid var(--pink) }
 .secondary:hover { background: var(--blush) }
 .jump .icon { width: 1.1em }
@@ -500,6 +500,7 @@ html:not(.js) .touch { display: none }
 .log { width: 100%; min-height: 46px; border-radius: 1.2rem; margin-top: .7rem; font-size: .96rem }
 #reach:not([hidden]) + #log,.log.ghost { background: transparent; color: var(--text); border: 1px solid var(--line) }
 #reach:not([hidden]) + #log:enabled:hover,.log.ghost:enabled:hover { background: var(--blush) }
+a.log { text-decoration: none }
 .later { width: 100%; min-height: 44px; color: var(--secondary); font-size: .84rem; font-weight: 400 }
 .later:enabled:hover { color: var(--pink) }
 .later .icon { width: 1.05rem }
@@ -1000,7 +1001,7 @@ li::marker { color: var(--pink) }
     --ix: calc(var(--sx) - 46 * var(--u));
   }
   /* The sky's birds fly over the sun here. Left of it they would cross the words on a wide screen. */
-  .asking.shown > .lake .stars { left: calc(var(--x0) + 75 * var(--u)) }
+  .asking.shown > .lake .stars { left: calc(var(--x0) + 75 * var(--u)); top: calc(var(--hz) - 464 * var(--u)) }
   .held {
     --depth: -22;
     display: block;
@@ -1034,7 +1035,11 @@ li::marker { color: var(--pink) }
 .parting .wrap > .small { max-width: 33rem; margin-top: 1rem; font-size: .92rem; color: color-mix(in srgb, var(--text) 88%, transparent); text-wrap: balance }
 .parting .wrap > .small + .small { margin-top: .35rem }
 .parting .pass { margin-top: .5rem }
-.parting .pass .jump { font-size: .88rem; color: var(--secondary) }
+/* The question and the thing to press: side by side, or one above the other on a narrow phone. */
+.parting .pass .jump { font-size: .88rem; color: var(--secondary); flex-wrap: wrap; row-gap: 0; padding-block: .5rem }
+.parting .pass .jump span { white-space: nowrap }
+.parting .pass .jump:not(:hover) span + span { color: var(--text) }
+.parting .pass .jump .icon { display: inline-block; vertical-align: -.22em; margin-right: .45em }
 /* Arriving from “On iPhone?” on the homepage, the line that answers it stands out. */
 .parting #iphone:target { color: var(--text) }
 .btn { text-align: center }

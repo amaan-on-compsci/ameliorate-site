@@ -19,6 +19,8 @@ Everything in `art/` is generated, so edit the source and repaint instead of tou
 
 `scene.js` draws the fireflies, the glints on the water and the light that crosses to the far cabin when a preview check-in is logged, or when a name is typed under “Who do you miss?” at the closing lake. It stops when the lake is off screen and holds still for reduced motion.
 
+The three scripts measure nothing while they start. The first sizes are read in the first frame (`requestAnimationFrame`, `ResizeObserver`). Reading `scrollY`, `offsetHeight`, `window.innerWidth` or `document.fonts.ready` any sooner makes the browser lay the whole page out before it can show it, and once more after the scripts’ changes, which a slow phone feels as a later first picture. The homepage and the invitation preload all four font files for the same reason: with the fonts already there, the first layout sets the words once, in their own letters, instead of in a stand-in font and then again.
+
 `404.html` is what GitHub Pages shows for a wrong address. It can be served from any depth, so it is the one page with a `<base>` naming the site’s folder. Change that if the site ever moves.
 
 Keep the three canonical addresses in `sitemap.xml`. The link previews are 1200 × 630: `share.png` for the homepage and policy, and `join/share.png` for the invitation. Both are photographed from `tools/share.html`. The invitation’s “Copy the link” button copies the canonical page, even from a private preview or a URL with tracking parameters. The email draft and the Play opt-in are separate steps.
