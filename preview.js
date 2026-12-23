@@ -335,7 +335,7 @@ function flowerFor(name) {
 const grow = $('grow');
 if (grow) {
   const field = $('grow-name'), portrait = grow.querySelector('.charm'), note = $('grow-note');
-  let turn = 0;
+  let turn = 0, sent = '', pause = 0;
   grow.hidden = false;
   grow.addEventListener('submit', event => event.preventDefault());
   field.addEventListener('input', () => {
@@ -352,5 +352,13 @@ if (grow) {
     note.textContent = name
       ? name + ' would get a ' + kind + '. Nothing you type leaves this page.'
       : 'Nothing you type leaves this page.';
+    // Once the name settles, the lake behind sends a light to the far cabin.
+    clearTimeout(pause);
+    pause = setTimeout(() => {
+      document.dispatchEvent(new CustomEvent('ameliorate:missed', {
+        detail: { count: name ? 1 : 0, total: 1, fresh: !!name && name !== sent },
+      }));
+      sent = name;
+    }, name ? 700 : 0);
   });
 }

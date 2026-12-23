@@ -368,7 +368,8 @@
     </section>
 
     <section class="miss" aria-labelledby="miss-title">
-      <div class="lake still" aria-hidden="true">
+      <!-- The same lake by night. A name typed below sends a light to the far cabin. -->
+      <div class="lake still" data-live="missed" aria-hidden="true">
         <i class="sky"></i>
         <i class="plate stars"></i>
         <svg class="orb" viewBox="-40 -40 80 80">
@@ -376,9 +377,10 @@
           <path class="moon-disc" d="M3.68-10.37A11 11 0 1 1-10.36 3.68C0 9 10-1 3.67-10.4Z"/>
         </svg>
         <i class="plate ridge"></i>
-        <i class="plate island"></i>
+        <i class="plate island"><b class="lamp"></b></i>
         <i class="plate shore-r"></i>
-        <i class="plate shore-l"></i>
+        <i class="plate shore-l"><b class="lamp"></b></i>
+        <canvas class="motes"></canvas>
         <i class="plate meadow"></i>
       </div>
       <div class="wrap">

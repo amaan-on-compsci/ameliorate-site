@@ -15,7 +15,7 @@ Everything in `art/` is generated, so edit the source and repaint instead of tou
 - `python3 tools/build-art.py share` repaints the two link previews from the same lake.
 - `screen-*.webp` are four of the Play screenshots without their status bar. On a wide screen `site.js` shows them one at a time beside their captions; without JavaScript, and on phones, they stay a plain row. `preview.js` uses the app’s own first lines and the same name-to-flower hash, so update them when the app changes.
 
-`scene.js` draws the fireflies, the glints on the water and the light that crosses to the far cabin when a preview check-in is logged. It stops when the lake is off screen and holds still for reduced motion.
+`scene.js` draws the fireflies, the glints on the water and the light that crosses to the far cabin when a preview check-in is logged, or when a name is typed under “Who do you miss?” at the closing lake. It stops when the lake is off screen and holds still for reduced motion.
 
 Keep the three canonical addresses in `sitemap.xml`. The link previews are 1200 × 630: `share.png` for the homepage and policy, and `join/share.png` for the invitation. Both are photographed from `tools/share.html`. Copy test page link uses the canonical page, even from a private preview or a URL with tracking parameters. The email draft and the Play opt-in are separate steps.
 

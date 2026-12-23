@@ -833,6 +833,7 @@ li::marker { color: var(--pink) }
 .miss { position: relative; display: grid; padding-block: clamp(3rem, 7vw, 5.5rem) 0; --u: max(calc(100vw / 960), 1.15px) }
 .miss > * { grid-area: 1 / 1 }
 .miss > .lake { --u: inherit; --hz: calc(100% - 172 * var(--u)); --ix: 76% }
+.miss .motes { height: calc(322 * var(--u)) }
 .miss > .lake::before { content: ""; position: absolute; inset: auto 0 0; height: calc(172 * var(--u)); background: linear-gradient(#0000, var(--bg) 72%) }
 .miss > .wrap { position: relative; padding-bottom: calc(300 * var(--u)) }
 .miss h2 { font-size: clamp(2.8rem, 6vw, 5rem) }
@@ -1006,7 +1007,7 @@ li::marker { color: var(--pink) }
   .btn.primary:hover { translate: 0 -2px; box-shadow: 0 10px 22px #ae406738 }
   .btn.primary:active { translate: 0 0 }
 
-  .lake[data-live] .plate,.lake[data-live] .orb { transform: translate3d(calc(var(--px, 0) * var(--depth, 0) * 1px), 0, 0) }
+  .lake[data-live]:not(.still) .plate,.lake[data-live]:not(.still) .orb { transform: translate3d(calc(var(--px, 0) * var(--depth, 0) * 1px), 0, 0) }
   .lake .stars { --depth: -3 }
   .lake .orb { --depth: -4 }
   .lake .ridge { --depth: -7 }
