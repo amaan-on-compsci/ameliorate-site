@@ -214,10 +214,22 @@ function painter(day, seed) {
           oval(x, y, 1.6, 0.29, '#fff4d1af');
         }
       }
-      // A small flock, left of the sun, as in the app.
-      for (let i = 0; i < 8; i++) {
-        const x = 456 + r() * 38, y = H - 106 + r() * 15, s = range(1.0, 2.8);
-        path([[x - s, y - 0.35 * s], [x, y + s * 0.4], [x + s * 0.82, y - s * 0.52]], day ? '#40304498' : '#ffdfbab0', 0.54);
+      // A small flock in a loose arc, left of the sun and level with it, as in the app.
+      // Each bird is placed by hand: where it is, half its span, and how far it banks.
+      // Two curved wings meet at the body, so it still reads as a bird at phone size.
+      for (const [x, y, s, bank] of [[0, 0, 3.5, -0.1], [10.5, -6.2, 4.3, -0.16], [23, -9.5, 5.4, -0.06], [33.5, -3.6, 4.1, 0.1], [44.5, 0.8, 3.2, 0.05]]) {
+        c.save();
+        c.translate(444 + x, H - 64 + y);
+        c.rotate(bank);
+        c.beginPath();
+        c.moveTo(-s, -0.2 * s);
+        c.quadraticCurveTo(-0.52 * s, -0.66 * s, 0, 0);
+        c.quadraticCurveTo(0.52 * s, -0.66 * s, s, -0.2 * s);
+        c.quadraticCurveTo(0.46 * s, -0.4 * s, 0, 0.2 * s);
+        c.quadraticCurveTo(-0.46 * s, -0.4 * s, -s, -0.2 * s);
+        c.fillStyle = day ? '#40304498' : '#ffdfbab0';
+        c.fill();
+        c.restore();
       }
       fade(W, H, [[0, '#0000'], [0.04, '#000'], [0.96, '#000'], [1, '#0000']], true);
       return el;

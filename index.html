@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#130F14" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FAF4EC" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="Ameliorate · Stay close to the people you love">
-  <meta property="og:description" content="A calm, private app for staying close to the people you care about.">
+  <meta property="og:description" content="A short daily list of people to reach out to, with the little things you wanted to ask them. Free Android test, no account.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://amaan-on-compsci.github.io/ameliorate-site/">
   <meta property="og:url" content="https://amaan-on-compsci.github.io/ameliorate-site/">
@@ -22,6 +22,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Fraunces_400Regular_Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/PlusJakartaSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/PlusJakartaSans_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
@@ -153,8 +156,10 @@
                 <div class="choices">
                   <button class="log" id="reach" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a9 9 0 1 1 4 3L3 21Z"/></svg>Reach out</button>
                   <button class="log" id="log" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span>Log check-in</span></button>
+                  <a class="log" id="next" href="join/" hidden>Join the Android test</a>
                 </div>
                 <button class="later" id="later" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>Another day</button>
+                <button class="later" id="again" hidden>Start over</button>
               </div>
             </div>
             <div id="list" hidden></div>
@@ -320,7 +325,7 @@
       <div class="note">
         <h2 id="test-title">Two weeks. <em>A few minutes.</em></h2>
         <p>I see posts from friends I haven’t actually talked to in months. I built Ameliorate to turn “I should message them” into a small plan I’ll remember.</p>
-        <p>I’m looking for people to try it on Android for two weeks. A few minutes today and another look tomorrow would help a lot. I’d especially like to hear where it feels awkward, slow or too personal.</p>
+        <p>Before Google Play will publish it, I need at least 12 people to stay in an Android test for two weeks. A few minutes today and another look tomorrow would help a lot. I’d especially like to hear where it feels awkward, slow or too personal.</p>
         <div class="actions">
           <a class="btn primary" href="join/">Join the Android test</a>
           <a class="jump" href="join/#iphone">On iPhone? Join the waitlist <span aria-hidden="true">→</span></a>
@@ -333,11 +338,11 @@
         </li>
         <li class="reveal">
           <h3>Opt in, then install</h3>
-          <p>Open the invite with that same account. Sending the email alone doesn’t enroll you.</p>
+          <p>Open the invite with that same account and opt in. Opting in is what enrolls you; the email only gets you the invite.</p>
         </li>
         <li class="reveal">
           <h3>Stay opted in for 14 days</h3>
-          <p>Use it as much or as little as you like. Nicknames are enough, and you can skip contact access.</p>
+          <p>You help even on days you don’t open the app, as long as you stay opted in. Nicknames are enough, and you can skip contact access.</p>
         </li>
         <li class="reveal">
           <h3>Tell me one thing</h3>
@@ -383,8 +388,8 @@
           </details>
           <details>
             <summary>How do I move my data to a new phone?</summary>
-            <p>On your old phone, go to <strong>Settings → Privacy and backup → Export JSON</strong>. Save the file somewhere private. It contains readable contact details and notes.</p>
-            <p>On the new phone, choose <strong>Restore JSON</strong> on the same screen. Restoring replaces existing data, so save a separate copy first if you’ve already used the new phone. Check your people and notes before erasing the old phone. You may need to choose photos again.</p>
+            <p>On your old phone, go to <strong>Settings → Privacy and backup</strong> and make a backup file. Save it somewhere private. It contains readable contact details and notes.</p>
+            <p>On the new phone, restore that file on the same screen. Restoring replaces existing data, so save a separate copy first if you’ve already used the new phone. Check your people and notes before erasing the old phone. You may need to choose photos again.</p>
           </details>
           <details>
             <summary>How do I delete my data?</summary>

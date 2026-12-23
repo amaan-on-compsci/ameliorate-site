@@ -38,16 +38,18 @@ const tabs = [...document.querySelectorAll('[data-view]')];
 const tones = [...document.querySelectorAll('[data-tone]')];
 const today = $('today'), list = $('list'), draft = $('draft'), plan = $('plan');
 const log = $('log'), reach = $('reach'), later = $('later'), feedback = $('feedback');
+const next = $('next'), again = $('again');
 const message = draft.querySelector('textarea');
 const days = plan.querySelector('.days');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const historyIds = [];      // checked in, newest first
 const plans = new Map();    // id → { day, note }
 const edits = new Map();    // "id tone" → text typed over a suggestion
-let selected = 0, tone = 'specific';
+let selected = 0, tone = 'specific', nextReady = 0;
 const screens = document.querySelector('.screens');
-let tallest = 0, lastWidth = window.innerWidth;
+let tallest = 0, lastWidth = 0, measured = false;
 function keepHeight(again) {
+  if (!measured) return;
   if (again) {
     tallest = 0;
     screens.style.minHeight = '';
@@ -58,11 +60,10 @@ function keepHeight(again) {
 }
 window.addEventListener('resize', () => {
   // A phone's address bar also resizes the window. Only a new width changes the layout.
-  if (window.innerWidth === lastWidth) return;
+  if (!measured || window.innerWidth === lastWidth) return;
   lastWidth = window.innerWidth;
   keepHeight(true);
 });
-document.fonts?.ready.then(() => keepHeight(true));
 
 const due = id => !historyIds.includes(id) && !plans.has(id);
 const nextDue = () => people.findIndex((_, i) => due(i));
@@ -109,13 +110,14 @@ function showToday(id) {
   $('context').querySelector('i').hidden = !person;
   $('memory').textContent = person?.note ?? (saved
     ? reached + ' reached, ' + saved + ' saved for another day.'
-    : 'You reached everyone this week.');
-  $('start-label').hidden = $('opener').hidden = reach.hidden = later.hidden = !person;
-  if (person) $('opener').textContent = edits.get(id + ' specific') ?? person.drafts.specific;
-  log.querySelector('span').textContent = person ? 'Log check-in' : 'Start over';
-  log.querySelector('svg').toggleAttribute('hidden', !person);
-  log.setAttribute('aria-label', person ? 'Log check-in with ' + person.name : 'Start the preview over');
+    : 'You reached everyone this week. In the app, these are your own people.');
+  $('start-label').hidden = $('opener').hidden = reach.hidden = log.hidden = later.hidden = !person;
+  // Once everyone is reached, the card offers the real thing, and starting over sits under it.
+  if (!person && next.hidden) nextReady = performance.now() + 600;
+  next.hidden = again.hidden = !!person;
   if (person) {
+    $('opener').textContent = edits.get(id + ' specific') ?? person.drafts.specific;
+    log.setAttribute('aria-label', 'Log check-in with ' + person.name);
     reach.setAttribute('aria-label', 'Reach out to ' + person.name);
     later.setAttribute('aria-label', 'Pick another day for ' + person.name);
   }
@@ -276,7 +278,7 @@ $('plan-save').addEventListener('click', () => {
   showToday(nextDue());
   showView('today');
   feedback.append(people[id].name + ' is saved for ' + day + '.', action('Undo', people[id], () => unplan(id), '’s plan'));
-  (nextDue() < 0 ? log : later).focus({ preventScroll: true });
+  (nextDue() < 0 ? next : later).focus({ preventScroll: true });
 });
 $('plan-cancel').addEventListener('click', () => closeSheet(later));
 plan.addEventListener('keydown', event => {
@@ -290,17 +292,22 @@ flowers.forEach((button, id) => {
   });
 });
 tabs.forEach(tab => tab.addEventListener('click', () => showView(tab.dataset.view)));
+// The link arrives where “Log check-in” was just pressed, so a quick second tap
+// meant for the list doesn’t leave the page.
+next.addEventListener('click', event => {
+  if (performance.now() < nextReady) event.preventDefault();
+});
+again.addEventListener('click', () => {
+  historyIds.length = 0;
+  plans.clear();
+  edits.clear();
+  showToday(0);
+  showView('today');
+  feedback.textContent = 'Preview restarted.';
+  tell(false);
+  log.focus({ preventScroll: true });
+});
 log.addEventListener('click', () => {
-  if (nextDue() < 0) {
-    historyIds.length = 0;
-    plans.clear();
-    edits.clear();
-    showToday(0);
-    showView('today');
-    feedback.textContent = 'Preview restarted.';
-    tell(false);
-    return;
-  }
   const id = selected;
   historyIds.unshift(id);
   if (!calm.matches) {
@@ -315,11 +322,21 @@ log.addEventListener('click', () => {
   showView('today');
   feedback.append(people[id].name + ' checked in.', action('Undo', people[id], () => undo(id)));
   tell(true);
+  // The button just pressed is gone after the last person, so focus moves to what replaced it.
+  if (nextDue() < 0) next.focus({ preventScroll: true });
 });
 
 showToday(0);
 showView('today');
 for (const button of [...tabs, ...flowers, log, reach, later]) button.disabled = false;
+// The phone is first measured in the first frame, after the page has been laid out once.
+// Asking for the window's width or the fonts any sooner makes the browser lay it out twice.
+requestAnimationFrame(() => {
+  measured = true;
+  lastWidth = window.innerWidth;
+  document.fonts?.ready.then(() => keepHeight(true));
+  keepHeight();
+});
 
 // Who do you miss? The same hash the app uses, so a name grows the same flower here,
 // and the first line is the one the app offers for a new person.

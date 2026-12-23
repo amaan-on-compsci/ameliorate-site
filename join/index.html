@@ -39,6 +39,9 @@
   </script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="preload" href="../fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/Fraunces_400Regular_Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/PlusJakartaSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/PlusJakartaSans_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../art/screen-today.webp" as="image" type="image/webp" media="(min-width: 1001px)">
   <script src="../site.js" defer></script>
   <script src="../scene.js" defer></script>
@@ -90,7 +93,7 @@
       <div class="wrap">
         <h1 id="ask-title">Who do you <em>miss?</em></h1>
         <p>Ameliorate reminds you who you’ve been meaning to call and what you wanted to ask. Your notes stay on your phone.</p>
-        <p>Could you try it on <strong>Android for two weeks</strong>? Send me the email address you use on Google Play and I’ll send you an invite.</p>
+        <p>Google Play will only publish it after at least 12 people stay in an <strong>Android test for two weeks</strong>. Could you be one of them?</p>
         <div class="actions">
           <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
           <div class="draft">
@@ -98,7 +101,7 @@
             <p class="says">I’d like to test Ameliorate.<br>My Google Play email: <i aria-hidden="true"></i></p>
           </div>
         </div>
-        <p class="small">No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40amaan0xb81e.com&amp;su=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0AMy%20Google%20Play%20email%3A%20" target="_blank" rel="noopener">Open the draft in Gmail</a>.</p>
+        <p class="small">Your address goes on the Google Play tester list so I can send your invitation. Ask and I’ll take you off it. No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40amaan0xb81e.com&amp;su=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0AMy%20Google%20Play%20email%3A%20" target="_blank" rel="noopener">Open the draft in Gmail</a>.</p>
       </div>
     </section>
     <section class="glimpse" aria-labelledby="glimpse-title">
@@ -143,11 +146,11 @@
         </li>
         <li class="reveal">
           <h3>Opt in, then install</h3>
-          <p>Opt in on Google Play, then install Ameliorate. Sending an email alone doesn’t enroll you.</p>
+          <p>Opt in on Google Play, then install Ameliorate. Opting in is what enrolls you; the email only gets you the invite.</p>
         </li>
         <li class="reveal">
           <h3>Stay opted in for 14 days</h3>
-          <p>Use it as much or as little as you like. Nicknames are enough, and you can skip contact access.</p>
+          <p>You help even on days you don’t open the app, as long as you stay opted in. Nicknames are enough, and you can skip contact access.</p>
         </li>
       </ol>
       <div class="disclosures">
@@ -196,8 +199,8 @@
         <p class="small" id="iphone">On iPhone? <a href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the waitlist</a> and I’ll email you when testing opens.</p>
         <div class="actions pass">
           <button type="button" id="copy-test" class="jump" hidden>
-          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
-          Copy test page link
+            <span>Know someone who’d like this?</span>
+            <span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copy the link</span>
           </button>
         </div>
         <p id="copy-status" role="status" class="small"></p>
