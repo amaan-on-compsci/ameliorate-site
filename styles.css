@@ -1262,7 +1262,10 @@ li::marker { color: var(--pink) }
 
   /* Each one keeps its own layer from the start, so easing in never has to make one mid-scroll. */
   .js .reveal { will-change: opacity, translate; transition: opacity .8s ease-out, translate .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--n, 0) * 90ms) }
-  .js .reveal:not(.seen) { opacity: 0; translate: 0 1.6rem }
+  /* Almost, not quite, invisible while it waits: the browser draws nothing for a layer at
+     zero, so a section's pictures were only prepared at the moment it appeared, and the
+     scroll paused for them. At a hundredth they are ready before they are needed. */
+  .js .reveal:not(.seen) { opacity: .01; translate: 0 1.6rem }
   /* The thought that slipped away comes back into focus a moment after its sentence
      arrives. It happens once, and its line is a block so the compositor can do it:
      a blur tied to the scroll, on text inside a line, made scrolling stall. */
