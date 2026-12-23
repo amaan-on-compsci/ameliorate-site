@@ -649,7 +649,8 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .why p { max-width: 33rem; margin: 1.75rem auto 0; font-size: 1.12rem }
 .sprig { width: 6rem; margin-bottom: .6rem }
 
-.inside { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem) }
+/* Positioned, so the pines that reach down from the clearing pass behind its words. */
+.inside { position: relative; padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem) }
 .shelf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
