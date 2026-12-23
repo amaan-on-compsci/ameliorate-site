@@ -35,6 +35,9 @@
     let W = 0, H = 0, ratio = 1, u = 1.5, horizon = 0, home, away, sunX = 0;
     let flies = [], glints = [], crossings = [], sparks = [];
     let px = 0, pxGoal = 0, running = false, visible = true, frame = 0, last = 0, half = false;
+    // One firefly takes an interest in the pointer while it is over the water.
+    let pointer = null;
+    const friend = { x: 0, y: 0, tx: 0, ty: 0, glow: 0, out: false };
 
     function measure() {
       const ridge = lake.querySelector('.ridge');
@@ -118,6 +121,19 @@
         stamp(x, y, f.r, glow * strength);
       }
 
+      const near = pointer && now - pointer.at < 2600 && canvas.getBoundingClientRect();
+      const x = near ? pointer.x - near.left : 0, y = near ? pointer.y - near.top : 0;
+      const over = !!near && x > 0 && x < W && y > horizon + 10 * u && y < H;
+      if (over) { friend.tx = x; friend.ty = y; }
+      friend.glow += ((over ? 1 : 0) - friend.glow) * 0.045;
+      if (friend.glow > 0.02) {
+        // It turns up beside the pointer, then keeps a little above it.
+        if (!friend.out) { friend.x = friend.tx + 46; friend.y = friend.ty + 30; friend.out = true; }
+        friend.x += (friend.tx + Math.sin(t * 1.3) * 14 - friend.x) * 0.05;
+        friend.y += (friend.ty - 20 + Math.cos(t * 1.7) * 9 - friend.y) * 0.05;
+        stamp(friend.x, friend.y, 3.2 * Math.max(1, u * 0.8), friend.glow * (0.78 + 0.22 * Math.sin(t * 2.3)));
+      } else friend.out = false;
+
       for (const c of crossings) {
         const p = Math.min(1, (now - c.start) / c.time);
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
@@ -168,7 +184,7 @@
       }
       last = now;
       // Drifting fireflies need half the frames. A crossing light gets all of them.
-      if (crossings.length || sparks.length || (half = !half)) draw(now);
+      if (crossings.length || sparks.length || friend.glow > 0.02 || (pointer && now - pointer.at < 2600) || (half = !half)) draw(now);
       frame = requestAnimationFrame(tick);
     }
 
@@ -180,6 +196,8 @@
         frame = requestAnimationFrame(tick);
       } else if (!should) {
         running = false;
+        pointer = null;
+        friend.glow = 0;
         cancelAnimationFrame(frame);
         // At rest the fireflies hold still instead of vanishing.
         if (W) draw(0);
@@ -218,9 +236,11 @@
     }).observe(lake);
     document.addEventListener('visibilitychange', update);
     still.addEventListener('change', update);
-    if (!lake.classList.contains('still') && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const slides = !lake.classList.contains('still');
       window.addEventListener('pointermove', (event) => {
-        pxGoal = (event.clientX / window.innerWidth - 0.5) * 2;
+        if (slides) pxGoal = (event.clientX / window.innerWidth - 0.5) * 2;
+        if (running) pointer = { x: event.clientX, y: event.clientY, at: performance.now() };
       }, { passive: true });
     }
     measure();
