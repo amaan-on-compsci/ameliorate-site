@@ -25,6 +25,16 @@
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
+    // The lake's two largest layers start loading beside the stylesheet instead of after it.
+    (function (night, small) {
+      ['sky', 'meadow'].forEach(function (layer) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = 'art/' + (night ? 'dusk-' : 'dawn-') + layer + small + '.webp';
+        document.head.appendChild(link);
+      });
+    })(scheme ? scheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, matchMedia('(max-width: 700px)').matches ? '-s' : '');
     // Arriving through a page transition, the opening skips its entrance: the dissolve is the entrance.
     addEventListener('pagereveal', function (event) { if (event.viewTransition) document.documentElement.classList.add('carried'); });
   </script>
@@ -391,9 +401,9 @@
         <form class="grow" id="grow" hidden>
           <div class="charm bloom coral big" aria-hidden="true"><i></i><span></span></div>
           <label for="grow-name">Type a name to see the flower they’d get in the app, and a way to start.</label>
-          <input id="grow-name" type="text" aria-describedby="grow-line grow-note" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="A name or a nickname">
-          <p class="first" id="grow-line" hidden><small>A way to start</small><q></q></p>
+          <input id="grow-name" type="text" aria-describedby="grow-note grow-line" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="A name or a nickname">
           <p class="small" id="grow-note">Nothing you type leaves this page.</p>
+          <p class="first" id="grow-line" hidden><small>A way to start</small><q></q></p>
         </form>
         <div class="actions">
           <a class="btn primary" href="join/">Request an Android invite</a>

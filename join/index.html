@@ -24,6 +24,16 @@
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
+    // The lake's two largest layers start loading beside the stylesheet instead of after it.
+    (function (night, small) {
+      ['sky', 'meadow'].forEach(function (layer) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = '../art/' + (night ? 'dusk-' : 'dawn-') + layer + small + '.webp';
+        document.head.appendChild(link);
+      });
+    })(scheme ? scheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, matchMedia('(max-width: 700px)').matches ? '-s' : '');
     // Arriving through a page transition, the opening skips its entrance: the dissolve is the entrance.
     addEventListener('pagereveal', function (event) { if (event.viewTransition) document.documentElement.classList.add('carried'); });
   </script>

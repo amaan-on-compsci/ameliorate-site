@@ -361,9 +361,9 @@ if (grow) {
       portrait.classList.add(kind);
     }
     portrait.querySelector('i').style.rotate = (turn += 24) + 'deg';
-    note.textContent = name
-      ? name + ' would get a ' + kind + '. Nothing you type leaves this page.'
-      : 'Nothing you type leaves this page.';
+    // Two sentences on two lines, so neither breaks in the middle.
+    note.replaceChildren(...(name ? [name + ' would get a ' + kind + '.', document.createElement('br')] : []),
+      'Nothing you type leaves this page.');
     // The app's own first hello for someone new, in its words.
     line.hidden = !name;
     line.querySelector('q').textContent = name

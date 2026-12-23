@@ -153,8 +153,13 @@ img { max-width: 100%; height: auto }
   backdrop-filter: blur(16px) saturate(1.2);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent);
   opacity: 0;
+  /* A browser prepares its blur the first time it draws one, which can take a fifth of a
+     second. The glass is drawn once, all but invisibly, while the page opens, so that
+     wait never lands on the first scroll. */
+  animation: prime 1.2s steps(1, end);
 }
-.scrolled .nav::before { opacity: 1 }
+@keyframes prime { from { opacity: .01 } }
+.scrolled .nav::before { opacity: 1; animation: none }
 .nav a,.foot a,.actions a { text-decoration: none }
 .brand { color: var(--text); gap: .55rem; font-size: 1.5rem }
 nav { gap: clamp(1rem, 2.4vw, 2.25rem) }
@@ -848,7 +853,7 @@ li::marker { color: var(--pink) }
 .grow input { margin-top: .8rem; text-align: center; border-radius: 999px; background: color-mix(in srgb, var(--surface) 86%, transparent) }
 .charm.big { position: relative; left: auto; top: auto; translate: none; width: 8.5rem; margin-top: .6rem; font-size: 2.1rem }
 .small { font-size: .92rem; color: var(--muted) }
-.grow .first { margin-top: 1.1rem; max-width: 18em; font: italic 400 1.3rem/1.4 var(--serif); color: var(--text); text-wrap: balance }
+.grow .first { margin-top: 1.5rem; max-width: 18em; font: italic 400 1.3rem/1.4 var(--serif); color: var(--text); text-wrap: balance }
 .grow .first small { display: block; margin-bottom: .25rem; font: 600 .78rem/1.4 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--pink) }
 .grow .small { margin-top: .5rem; max-width: 22em; color: var(--secondary); text-wrap: balance }
 .evening .foot { border-top: 0 }
@@ -879,13 +884,21 @@ li::marker { color: var(--pink) }
    in front of the fireflies and behind the flowers. The sun and far cabin move over for it. */
 .held { display: none }
 @media (min-width: 1001px) {
-  .asking.shown > .lake { --sx: 59%; --ix: 53% }
+  /* The sun and the far cabin keep their distance from the phone at every width. */
+  .asking.shown > .lake {
+    --held-w: clamp(15rem, 23vw, 24rem);
+    --held-r: calc(max(6.5%, (100% - 75rem) / 2) + 1.5%);
+    --sx: calc(100% - var(--held-r) - var(--held-w) - 62 * var(--u));
+    --ix: calc(var(--sx) - 46 * var(--u));
+  }
+  /* The sky's birds fly over the sun here. Left of it they would cross the words on a wide screen. */
+  .asking.shown > .lake .stars { left: calc(var(--x0) + 75 * var(--u)) }
   .held {
     --depth: -22;
     display: block;
-    right: calc(max(6.5%, (100% - 75rem) / 2) + 1.5%);
+    right: var(--held-r);
     bottom: calc(80 * var(--u));
-    width: clamp(15rem, 23vw, 24rem);
+    width: var(--held-w);
     rotate: 3deg;
   }
   /* At night the lit screen is turned down a little, and its light spills onto the dark. */
