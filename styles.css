@@ -69,7 +69,7 @@
 .evening.night {
   --sky-top: #0000;
   --sky-2: #221931;
-  background: var(--starfield), linear-gradient(#130f14, #130f14 6rem, #221931);
+  background: var(--starfield), linear-gradient(#130f14, #130f14 6rem, #1d1528 30rem, #221931 72rem);
 }
 /* On the dark theme the same sky is already out above the seam. */
 .lakeside main { background: var(--day, none) var(--night, var(--starfield)) }
@@ -643,14 +643,15 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .pines b:nth-of-type(4) { --x: 80%; --y: 58% }
 .pines b:nth-of-type(5) { --x: 88%; --y: 43% }
 .pines b:nth-of-type(6) { --x: 95%; --y: 69% }
-.why { padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3.5rem, 7vw, 6rem); max-width: 60rem }
+.why { padding-block: clamp(3rem, 6.5vw, 5.5rem) clamp(3.5rem, 7vw, 6rem); max-width: 60rem }
 .why h2 { font-size: clamp(2rem, 4.1vw, 3.5rem); line-height: 1.14 }
 .why h2 em { display: block }
 .why p { max-width: 33rem; margin: 1.75rem auto 0; font-size: 1.12rem }
 .sprig { width: 6rem; margin-bottom: .6rem }
 
-/* Positioned, so the pines that reach down from the clearing pass behind its words. */
-.inside { position: relative; padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem) }
+/* Positioned, so the pines that reach down from the clearing pass behind its words
+   and the phone's shadow falls across the sky that follows. */
+.inside { position: relative; z-index: 1; padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem) }
 .shelf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -712,7 +713,7 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .sunset {
   --u: max(calc(100vw / 960), 1.15px);
   position: relative;
-  height: calc(250 * var(--u));
+  height: calc(218 * var(--u));
   overflow: hidden;
   background:
     radial-gradient(ellipse calc(230 * var(--u)) calc(120 * var(--u)) at 62% calc(100% - 96 * var(--u)), var(--day, #fff3d2e6) var(--night, #c9799a33), transparent 72%),
@@ -792,7 +793,7 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .notice-card p { flex: 1; color: var(--secondary) }
 .notice-card strong { display: block; font-size: .74rem }
 .when { align-self: start; color: var(--muted); font-size: .7rem }
-.caption { margin-top: 1.3rem; text-align: center; color: var(--muted); font-size: .85rem }
+.caption { margin-top: 1.3rem; text-align: center; color: var(--secondary); font-size: .88rem }
 .traits { display: grid; gap: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: 0; list-style: none }
 .traits li { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 1.8rem); margin: 0; padding-block: 1.5rem; border-top: 1px solid var(--line) }
 .traits .charm { position: relative; left: auto; top: auto; translate: none; flex: none; width: clamp(3.6rem, 7vw, 5.2rem); min-width: 0 }
@@ -805,7 +806,7 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .yours p { max-width: 34rem; margin: 1.1rem auto 1.6rem; font-size: 1.06rem }
 .nots { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 0 0 1.6rem; padding: 0; list-style: none; font-weight: 600 }
 .nots li { display: flex; align-items: center; gap: .5rem; margin: 0; color: var(--text) }
-.nots li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--leaf) }
+.nots li::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #ffe2a0; box-shadow: 0 0 .5rem .12rem #ffbe5270 }
 /* A few fireflies stay with the promise. */
 .yours::before,.yours::after {
   content: "";
@@ -822,17 +823,32 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 }
 .yours::after { inset: 12% -22% -8%; transform: scaleX(-1); opacity: .6 }
 .evening .yours,.evening .quietly,.evening .test,.evening .split { isolation: isolate }
-/* The far shore, with its lights on. */
-.shore {
-  --u: max(calc(100vw / 960), 1.15px);
-  display: block;
-  height: calc(114 * var(--u));
-  margin-top: -1rem;
-  background: url(art/dusk-ridge.webp) 50% 0 / calc(960 * var(--u)) calc(246 * var(--u)) no-repeat;
-  opacity: .55;
-  -webkit-mask-image: linear-gradient(#000 76%, #0000);
-  mask-image: linear-gradient(#000 76%, #0000);
+/* The same pines after dark, and between them the far shore across the water with
+   its lights on. The last of the dusk still shows behind the ridges. */
+.lookout { --u: max(calc(100vw / 960), 1.15px); padding-bottom: calc(150 * var(--u)) }
+.lookout::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(150 * var(--u));
+  z-index: -1;
+  height: calc(210 * var(--u));
+  background:
+    radial-gradient(ellipse 34% 60% at 55% 100%, #d98f8a52, #0000 72%),
+    linear-gradient(#0000, #6a40643d);
 }
+.shore {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: calc(246 * var(--u));
+  background: url(art/dusk-ridge.webp) 50% 0 / calc(960 * var(--u)) 100% no-repeat;
+  opacity: .85;
+  -webkit-mask-image: linear-gradient(#000 58%, #0000 96%);
+  mask-image: linear-gradient(#000 58%, #0000 96%);
+}
+.lookout .yours { padding-bottom: clamp(4.5rem, 8vw, 7rem) }
+.lookout .pines { bottom: -4% }
+.lookout .pines::after { content: none }
 
 .test { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; align-items: start; padding-bottom: clamp(2rem, 4vw, 3.5rem) }
 .note h2 em { display: inline-block }
@@ -922,13 +938,14 @@ li::marker { color: var(--pink) }
 .grow + .actions { margin-top: 2.8rem }
 .miss .jump { color: var(--text) }
 .grow { display: grid; justify-items: center; max-width: 24rem; margin: 1.5rem auto 0 }
+.grow .charm span:empty::before { content: "?"; font-style: italic; font-weight: 400; opacity: .7 }
 .grow label { margin-top: 1rem; max-width: 19em; color: var(--text); text-wrap: balance }
 .grow input { margin-top: .8rem; text-align: center; border-radius: 999px; background: color-mix(in srgb, var(--surface) 86%, transparent) }
 .charm.big { position: relative; left: auto; top: auto; translate: none; width: 8.5rem; margin-top: .6rem; font-size: 2.1rem }
 .small { font-size: .92rem; color: var(--muted) }
 .grow .first { margin-top: 1.5rem; max-width: 18em; font: italic 400 1.3rem/1.4 var(--serif); color: var(--text); text-wrap: balance }
 .grow .first small { display: block; margin-bottom: .25rem; font: 600 .78rem/1.4 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--pink) }
-.grow .small { margin-top: .5rem; max-width: 22em; color: var(--secondary); text-wrap: balance }
+.grow .small { margin-top: .6rem; max-width: 22em; font-size: .9rem; color: color-mix(in srgb, var(--text) 82%, transparent); text-wrap: balance }
 .evening .foot { border-top: 0 }
 
 /* Invitations and the store policy */
@@ -951,7 +968,19 @@ li::marker { color: var(--pink) }
 .asking p + p,.asking .small { margin-top: .8rem }
 .asking .small { color: var(--text) }
 .asking .jump { color: var(--text) }
-.asking .actions { margin-top: 1.5rem }
+.asking .actions { margin-top: 1.5rem; row-gap: 1.1rem }
+/* What the button opens, shown before it is pressed. */
+.draft {
+  width: fit-content;
+  padding: .6rem 1.2rem .7rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 3px 14px 14px 14px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 10px 26px var(--shadow);
+}
+.asking .draft .label { font-size: .76rem; font-weight: 600; line-height: 1.5; color: var(--pink) }
+.asking .draft .says { margin-top: .15rem; font: italic 400 1.12rem/1.5 var(--serif) }
+.draft i { display: inline-block; width: 5em; height: .9em; margin-left: .15em; border-bottom: 1.5px dotted var(--muted) }
 .invite { margin-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2.5rem) }
 /* On a wide screen the invitation shows the app itself: a phone standing in the meadow,
    in front of the fireflies and behind the flowers. The sun and far cabin move over for it. */
@@ -978,6 +1007,11 @@ li::marker { color: var(--pink) }
   .held .screen { box-shadow: 0 0 0 1px #6a55604d, 0 30px 60px var(--deep), 0 8px 18px var(--deep), 0 0 110px var(--day, #fff6e055) var(--night, #ffcf9a30) }
   .held img { filter: var(--day, none) var(--night, brightness(.9)) }
 }
+/* With room to spare the note sits beside the button it explains, and the lake stays in view. */
+@media (min-width: 1240px) {
+  .asking > .wrap > .actions { max-width: 42rem; flex-wrap: nowrap; column-gap: 1.4rem }
+  .draft { rotate: 1.2deg }
+}
 /* A wrong address still lands by the water. */
 .lost .asking { min-height: calc(100svh - 5.5rem) }
 /* The invitation shows the app before it explains the steps. */
@@ -991,12 +1025,14 @@ li::marker { color: var(--pink) }
 .parting .island .lamp { opacity: .75 }
 .parting .wrap > p { max-width: 33rem; margin: 1.4rem auto 0; font-size: 1.1rem; color: var(--text) }
 .parting .actions { margin-top: 1.9rem }
-.parting .wrap > .small { max-width: 33rem; margin-top: 1rem; font-size: .92rem; color: var(--secondary); text-wrap: balance }
+.parting .wrap > .small { max-width: 33rem; margin-top: 1rem; font-size: .92rem; color: color-mix(in srgb, var(--text) 88%, transparent); text-wrap: balance }
 .parting .wrap > .small + .small { margin-top: .35rem }
+.parting .pass { margin-top: .5rem }
+.parting .pass .jump { font-size: .88rem; color: var(--secondary) }
 /* Arriving from “On iPhone?” on the homepage, the line that answers it stands out. */
 .parting #iphone:target { color: var(--text) }
 .btn { text-align: center }
-.invite details { border-top: 1px solid var(--line); margin-top: .5rem }
+.invite .disclosures { max-width: 46rem; margin: 2.4rem auto 0; border-top: 1px solid var(--line) }
 .doc h2,.invite h2 { margin: 2.25rem 0 .8rem; font-size: 1.85rem }
 .invite > h2:first-child { margin-top: 0 }
 .invite .path { margin-top: 1.75rem }
@@ -1010,8 +1046,7 @@ li::marker { color: var(--pink) }
   .invite .path li::before { top: 0 }
   .invite .path li:not(:last-child)::after { left: 3.3rem; right: calc(.7rem - var(--gap)); top: 1.3rem; bottom: auto; width: auto; height: 1px }
   .invite .path p { max-width: 24em }
-  .invite details { margin-top: 3.2rem }
-  .invite details p { max-width: 43rem }
+  .invite .disclosures { margin-top: 3.4rem }
 }
 .doc ul { margin-block: 1rem }
 .summary { margin-block: 1.5rem 2rem; padding: 1.15rem 1.4rem; border-left: 3px solid var(--pink); background: var(--wash) }
@@ -1089,11 +1124,10 @@ li::marker { color: var(--pink) }
   .inside { padding-bottom: 0 }
   .demo { box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line), 0 16px 34px #2a152024 }
   .sunset { height: calc(200 * var(--u)) }
-  .shore { --u: 1.2px }
   .quietly,.test,.split { grid-template-columns: minmax(0, 1fr); gap: 2.5rem }
   .quietly { justify-items: center }
   .lede { display: contents }
-  .quietly h2 { order: -1; justify-self: start }
+  .quietly h2 { order: -1; text-align: center }
   .traits { margin-top: 0 }
   .test { gap: 3rem }
   .cabin { display: none }
@@ -1124,6 +1158,13 @@ li::marker { color: var(--pink) }
   .meadow { background-image: var(--day, url(art/dawn-meadow-s.webp)) var(--night, url(art/dusk-meadow-s.webp)) }
   .sunset .hills { background-image: url(art/dusk-hills-s.webp) }
   .why { padding-bottom: 5.5rem }
+  .lock { aspect-ratio: .8 }
+  .lock .notice-card { top: 36% }
+  .lock .lake.mini { --hz: 78% }
+  .traits li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; padding-block: 1.35rem }
+  .traits li > div:last-child { display: contents }
+  .traits .charm { width: 3.3rem }
+  .traits p { grid-column: 1 / -1; margin-top: .75rem }
   .pines { bottom: -14% }
   .pines i { background-image: var(--day, url(art/dawn-pines-far-s.webp)) var(--night, url(art/dusk-pines-far-s.webp)) }
   .pines .near { background-image: var(--day, url(art/dawn-pines-near-s.webp)) var(--night, url(art/dusk-pines-near-s.webp)) }

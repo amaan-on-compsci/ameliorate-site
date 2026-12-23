@@ -93,14 +93,12 @@
         <p>Could you try it on <strong>Android for two weeks</strong>? Send me the email address you use on Google Play and I’ll send you an invite.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
-          <button type="button" id="copy-test" class="jump" hidden>
-            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
-            Copy test page link
-          </button>
+          <div class="draft">
+            <p class="label">The button opens this email</p>
+            <p class="says">I’d like to test Ameliorate.<br>My Google Play email: <i aria-hidden="true"></i></p>
+          </div>
         </div>
-        <p id="copy-status" role="status" class="small"></p>
-        <input id="test-link" aria-label="Test page link" type="url" readonly hidden>
-        <p class="small">The button opens an email that’s already written. No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40amaan0xb81e.com&amp;su=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0AMy%20Google%20Play%20email%3A%20" target="_blank" rel="noopener">Open the draft in Gmail</a>, or write to <span class="email">hello@amaan0xb81e.com</span>.</p>
+        <p class="small">No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40amaan0xb81e.com&amp;su=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0AMy%20Google%20Play%20email%3A%20" target="_blank" rel="noopener">Open the draft in Gmail</a>.</p>
       </div>
     </section>
     <section class="glimpse" aria-labelledby="glimpse-title">
@@ -152,6 +150,15 @@
           <p>Use it as much or as little as you like. Nicknames are enough, and you can skip contact access.</p>
         </li>
       </ol>
+      <div class="disclosures">
+      <details>
+        <summary>Why 14 days?</summary>
+        <p>Google Play asks a new developer for at least 12 people who stay opted in to a test for 14 days in a row before an app can be published. Opting in is what counts, so you help even on days you don’t open the app. Afterwards you can keep using Ameliorate or uninstall it.</p>
+      </details>
+      <details>
+        <summary>What happens to my email address?</summary>
+        <p>I use it to add you to the tester list in Google Play and to send your invitation. You can ask me to take you off the list at any time. The <a href="../privacy.html">privacy policy</a> has the details.</p>
+      </details>
       <details id="first-try">
         <summary>What should I try first?</summary>
         <p>Add a made-up friend. On <strong>Today</strong>, tap <strong>Reach out</strong> and edit a draft. You can close it without sending.</p>
@@ -159,6 +166,7 @@
         <p>Where did you hesitate? In <strong>Settings → Send feedback</strong>, tell me what you expected and what happened. Leave out real names, numbers and private notes.</p>
         <p>Still waiting for your invite? <a href="../#preview">Try the sample with fictional friends</a>.</p>
       </details>
+      </div>
     </div>
     <!-- The sun sets here too, and the invitation ends at the same lake by night. -->
     <div class="sunset" aria-hidden="true"><i class="disc"></i><i class="plate hills"></i></div>
@@ -184,8 +192,16 @@
         <div class="actions">
           <a class="btn primary" href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20Android%20test&amp;body=I%E2%80%99d%20like%20to%20test%20Ameliorate.%0D%0AMy%20Google%20Play%20email%3A%20">Request an Android invite</a>
         </div>
-        <p class="small">It opens an email that’s already written. Add your Google Play address and send.</p>
+        <p class="small">It opens an email that’s already written. Add your Google Play address and send, or write to <span class="email">hello@amaan0xb81e.com</span> yourself.</p>
         <p class="small" id="iphone">On iPhone? <a href="mailto:hello@amaan0xb81e.com?subject=Ameliorate%20iPhone%20waitlist&amp;body=Please%20let%20me%20know%20when%20iPhone%20testing%20opens.">Join the waitlist</a> and I’ll email you when testing opens.</p>
+        <div class="actions pass">
+          <button type="button" id="copy-test" class="jump" hidden>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+          Copy test page link
+          </button>
+        </div>
+        <p id="copy-status" role="status" class="small"></p>
+        <input id="test-link" aria-label="Test page link" type="url" readonly hidden>
       </div>
     </section>
     </div>
