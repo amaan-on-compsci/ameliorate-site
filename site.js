@@ -122,13 +122,8 @@ if (inside) {
     if (should && !timer) timer = setInterval(() => show((current + 1) % moments.length), 5200);
     if (!should && timer) { clearInterval(timer); timer = 0; }
   }
-  const shelf = inside.querySelector('.shelf');
   function arrange() {
     inside.classList.toggle('focus', wide.matches);
-    // The row only needs keyboard focus while it scrolls sideways.
-    if (wide.matches) shelf.removeAttribute('tabindex');
-    else shelf.tabIndex = 0;
-    shelf.setAttribute('aria-label', wide.matches ? 'App screens' : 'App screens. Scroll sideways for more.');
     if (!wide.matches) hold();
     label();
     current = -1;
@@ -144,6 +139,17 @@ if (inside) {
   }, { threshold: 0.35 }).observe(inside);
   arrange();
 }
+
+// A row of screens only needs keyboard focus while it scrolls sideways.
+function reach() {
+  for (const shelf of document.querySelectorAll('.shelf')) {
+    if (wide.matches) shelf.removeAttribute('tabindex');
+    else shelf.tabIndex = 0;
+    shelf.setAttribute('aria-label', wide.matches ? 'App screens' : 'App screens. Scroll sideways for more.');
+  }
+}
+wide.addEventListener('change', reach);
+reach();
 
 // Sections ease in the first time they are seen.
 const reveals = document.querySelectorAll('.reveal');

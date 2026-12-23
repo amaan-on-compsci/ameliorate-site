@@ -869,6 +869,10 @@ li::marker { color: var(--pink) }
 .asking .jump { color: var(--text) }
 .asking .actions { margin-top: 1.5rem }
 .invite { margin-top: clamp(3.5rem, 7vw, 6rem) }
+/* The invitation shows the app before it explains the steps. */
+.glimpse { padding-top: clamp(2.5rem, 6vw, 5rem) }
+.glimpse .shelf figcaption { text-align: center }
+.more { margin-top: clamp(1.5rem, 3vw, 2.5rem); text-align: center }
 .invite .actions { margin-top: 1.35rem }
 .btn { text-align: center }
 .invite details { border-top: 1px solid var(--line); margin-top: .5rem }

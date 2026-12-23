@@ -13,7 +13,7 @@ Everything in `art/` is generated, so edit the source and repaint instead of tou
 - `tools/paint.html` paints the lake in separate layers (sky, ridges and water, two cabins, the right bank, the meadow, the hills under the sunset) with the brushes from the app’s `scripts/render-landscapes.mjs`. `styles.css` stacks them at any width. Every length there is a multiple of `--u`, one painted unit.
 - The portraits are the app’s charm bakes at twice the size. A CSS mask takes the tint and the light sits on top, as in the app.
 - `python3 tools/build-art.py share` repaints the two link previews from the same lake.
-- `screen-*.webp` are four of the Play screenshots without their status bar. On a wide screen `site.js` shows them one at a time beside their captions; without JavaScript, and on phones, they stay a plain row. `preview.js` uses the app’s own first lines and the same name-to-flower hash, so update them when the app changes.
+- `screen-*.webp` are four of the Play screenshots without their status bar. On a wide screen `site.js` shows them one at a time beside their captions; without JavaScript, and on phones, they stay a plain row. The invitation shows the same four as a row under its opening. `preview.js` uses the app’s own first lines and the same name-to-flower hash, so update them when the app changes.
 
 `scene.js` draws the fireflies, the glints on the water and the light that crosses to the far cabin when a preview check-in is logged, or when a name is typed under “Who do you miss?” at the closing lake. It stops when the lake is off screen and holds still for reduced motion.
 
