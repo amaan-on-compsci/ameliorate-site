@@ -141,15 +141,15 @@ if (inside) {
 }
 
 // A row of screens only needs keyboard focus while it scrolls sideways.
-function reach() {
+function tendShelves() {
   for (const shelf of document.querySelectorAll('.shelf')) {
     if (wide.matches) shelf.removeAttribute('tabindex');
     else shelf.tabIndex = 0;
     shelf.setAttribute('aria-label', wide.matches ? 'App screens' : 'App screens. Scroll sideways for more.');
   }
 }
-wide.addEventListener('change', reach);
-reach();
+wide.addEventListener('change', tendShelves);
+tendShelves();
 
 // Sections ease in the first time they are seen.
 const reveals = document.querySelectorAll('.reveal');
