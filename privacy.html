@@ -65,19 +65,20 @@
       <li><strong>Contacts.</strong> With your permission, Ameliorate reads names, phone numbers, email addresses and dates from the contacts your phone makes available. It uses them on your device to show the import list and find birthdays. It saves only the people you confirm, with their available name, phone number, email address and birthday. It does not edit your phone contacts.</li>
       <li><strong>Notifications.</strong> Reminders are scheduled on your phone. Reminders and names are off by default. If you turn on names, your lock screen may show first names and the labels you saved for special dates.</li>
       <li><strong>App lock.</strong> If you turn it on, your phone handles identity checks. Ameliorate does not receive your fingerprint or face data.</li>
-      <li><strong>Photos.</strong> If you choose a picture for someone, Ameliorate stores a reference to it. The picture itself may need to be selected again after a transfer.</li>
+      <li><strong>Photos.</strong> If you choose a picture for someone, Ameliorate keeps its own copy of it on your phone. The copy is not part of a backup file, so the picture may need to be selected again after a transfer.</li>
     </ul>
 
     <h2 id="backups">Backups and transfers</h2>
     <p><strong>Phone backups.</strong> Earlier Android builds, including build 5, allowed automatic backups. The new Android build disables automatic cloud backup. Some phones may still transfer app data directly to another device. Check your phone’s backup settings for existing copies.</p>
     <p><strong>Manual exports.</strong> In Settings → Privacy and backup, you can make a backup: an unencrypted JSON file with your contacts, notes, activity and settings. App lock does not protect that file. Anyone with a copy can read it. If you choose a storage or sharing service, its privacy policy applies.</p>
     <p><strong>Restoring.</strong> Restoring a backup replaces your records and settings, including reminder settings. This device keeps its current app lock setting. If your phone already allows notifications, the backup can turn reminders and names back on. Export your current records first if you want to keep them.</p>
+    <p><strong>Undoing a restore.</strong> Before a restore, the app saves a copy of what it replaces on your phone, in case you chose the wrong file. You can go back to it in Settings → Privacy and backup for 14 days, or until five newer copies have replaced it. The app then deletes it. If you delete a person, they are removed from these copies too.</p>
 
     <h2 id="deletion">Removing your data</h2>
     <p>Records remain in the app until you delete or replace them. Archiving a person keeps the record. Clearing app storage or uninstalling removes the local database. Delete exported files separately and check your device backup settings for other copies.</p>
 
     <h2>Calls and messages</h2>
-    <p>When you start a call or message, Ameliorate passes the number and any draft text to your chosen app or service. For WhatsApp, the number and draft can be part of the link that opens the service, even before you send a message. Ameliorate does not read your call history or inbox.</p>
+    <p>When you start a call, message or email, Ameliorate passes the number or email address and any draft text to your chosen app or service. For WhatsApp, the number and draft can be part of the link that opens the service, even before you send a message. Ameliorate does not read your call history or inbox.</p>
 
     <p>Share draft passes your text to the app you choose. A draft can include details from a follow-up. Review it before sharing. On the web, copying a draft puts the text on your clipboard.</p>
 
