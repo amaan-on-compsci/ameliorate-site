@@ -27,7 +27,7 @@
 
   let W = 0, H = 0, ratio = 1, u = 1.5, horizon = 0, home, away, sunX = 0;
   let flies = [], glints = [], crossings = [], sparks = [];
-  let px = 0, pxGoal = 0, running = false, visible = true, frame = 0, last = 0;
+  let px = 0, pxGoal = 0, running = false, visible = true, frame = 0, last = 0, half = false;
 
   function measure() {
     const ridge = lake.querySelector('.ridge');
@@ -35,7 +35,8 @@
     if (!box.width) return;
     W = box.width;
     H = box.height;
-    ratio = Math.min(window.devicePixelRatio || 1, W < 700 ? 2 : 1.5);
+    // Soft glows need no more than this, and a phone has less to draw.
+    ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * ratio);
     canvas.height = Math.round(H * ratio);
     u = ridge.offsetWidth / 960;
@@ -159,7 +160,8 @@
       lake.style.setProperty('--px', px.toFixed(3));
     }
     last = now;
-    draw(now);
+    // Drifting fireflies need half the frames. A crossing light gets all of them.
+    if (crossings.length || sparks.length || (half = !half)) draw(now);
     frame = requestAnimationFrame(tick);
   }
 
