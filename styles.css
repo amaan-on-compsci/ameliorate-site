@@ -932,6 +932,15 @@ li::marker { color: var(--pink) }
 .glimpse .shelf figcaption { text-align: center }
 .more { margin-top: clamp(1.5rem, 3vw, 2.5rem); text-align: center }
 .invite .actions { margin-top: 1.35rem }
+/* The invitation ends the way the homepage does, in the evening, with the ask once more.
+   Its sky is plum in the middle and back to near black where the footer begins. */
+.night.parting { background: var(--starfield), linear-gradient(#130f14, #130f14 6rem, #221931 56%, #130f14) }
+.parting .test { align-items: center; padding-bottom: clamp(1rem, 3vw, 2.5rem) }
+.parting aside { padding: .5rem 0 .7rem clamp(1.6rem, 3vw, 2.6rem); border-left: 1px solid var(--line) }
+.parting aside h2 { font-size: 1.85rem }
+.parting aside p { margin-top: .6rem }
+.parting aside .actions { margin-top: 1.4rem }
+.parting .shore { margin-top: 0 }
 .btn { text-align: center }
 .invite details { border-top: 1px solid var(--line); margin-top: .5rem }
 .doc h2,.invite h2 { margin: 2.25rem 0 .8rem; font-size: 1.85rem }
@@ -1021,6 +1030,7 @@ li::marker { color: var(--pink) }
   .quietly h2 { order: -1; justify-self: start }
   .traits { margin-top: 0 }
   .test { gap: 3rem }
+  .parting aside { padding: 2rem 0 0; border-left: 0; border-top: 1px solid var(--line) }
   .cabin { display: none }
 }
 @media (max-width: 700px) {
@@ -1051,7 +1061,7 @@ li::marker { color: var(--pink) }
   .hero .actions { flex-direction: column; gap: .3rem }
   .quiet { margin-top: .2rem }
   .demo { --inset: .85rem }
-  .asking .btn,.invite .btn { font-size: .94rem }
+  .asking .btn,.invite .btn,.parting .btn { font-size: .94rem }
 }
 @container page (width < 17rem) {
   .asking h1,.doc h1,.intro h1 { font-size: 2.1rem }
