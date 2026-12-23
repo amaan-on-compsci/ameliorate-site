@@ -638,6 +638,22 @@ textarea { resize: vertical; margin-block: .8rem .2rem }
     var(--night, linear-gradient(var(--bg), #1b1424 34%, #2c1d3b 60%, #5a3858 86%, #8e5870));
 }
 .sunset > * { position: absolute }
+/* On the dark theme the day is already over, so the seam's sky has its stars out. */
+.sunset::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 46%;
+  background:
+    radial-gradient(circle at 6% 58%, #fff3dc 0 .9px, #0000 1.6px),
+    radial-gradient(circle at 17% 22%, #fff3dcb3 0 .8px, #0000 1.4px),
+    radial-gradient(circle at 29% 71%, #ffe9c4cc 0 1px, #0000 1.7px),
+    radial-gradient(circle at 38% 36%, #fff3dc99 0 .7px, #0000 1.3px),
+    radial-gradient(circle at 52% 14%, #fff3dc 0 1.1px, #0000 1.8px),
+    radial-gradient(circle at 71% 48%, #fff3dcb3 0 .8px, #0000 1.4px),
+    radial-gradient(circle at 84% 20%, #fff3dc 0 .9px, #0000 1.6px),
+    radial-gradient(circle at 95% 63%, #ffe9c499 0 .8px, #0000 1.4px);
+  opacity: var(--day, 0) var(--night, 1);
+}
 .sunset .disc {
   left: 62%;
   bottom: calc(86 * var(--u));
