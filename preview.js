@@ -321,7 +321,8 @@ showToday(0);
 showView('today');
 for (const button of [...tabs, ...flowers, log, reach, later]) button.disabled = false;
 
-// Who do you miss? The same hash the app uses, so a name grows the same flower here.
+// Who do you miss? The same hash the app uses, so a name grows the same flower here,
+// and the first line is the one the app offers for a new person.
 const kinds = ['bloom', 'daisy', 'bloom', 'blossom'];
 function flowerFor(name) {
   const key = name.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -332,9 +333,20 @@ function flowerFor(name) {
   hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
   return kinds[(hash ^ (hash >>> 16)) & 3];
 }
+// What the app would call them: “Sana” for “Sana Khan”, but “Dr Patel” and “Aunt Mary”.
+const withSurname = ['dr', 'mr', 'mrs', 'ms', 'miss', 'mx', 'prof', 'professor', 'rev'];
+const withName = ['aunt', 'auntie', 'aunty', 'uncle', 'grandma', 'grandpa', 'coach', 'sir'];
+function firstName(name) {
+  const words = name.split(' ').map(word => word.replace(/[,;:]+$/, ''));
+  const title = words[0].toLowerCase().replace(/\.$/, '');
+  if (words[1] && withName.includes(title)) return words[0] + ' ' + words[1];
+  if (words[1] && withSurname.includes(title)) return words[0] + ' ' + words[words.length - 1];
+  return words[0];
+}
 const grow = $('grow');
 if (grow) {
   const field = $('grow-name'), portrait = grow.querySelector('.charm'), note = $('grow-note');
+  const line = $('grow-line');
   let turn = 0, sent = '', pause = 0;
   grow.hidden = false;
   grow.addEventListener('submit', event => event.preventDefault());
@@ -352,6 +364,11 @@ if (grow) {
     note.textContent = name
       ? name + ' would get a ' + kind + '. Nothing you type leaves this page.'
       : 'Nothing you type leaves this page.';
+    // The app's own first hello for someone new, in its words.
+    line.hidden = !name;
+    line.querySelector('q').textContent = name
+      ? 'Hey ' + firstName(name) + ', you crossed my mind today. Just sending a little hello.'
+      : '';
     // Once the name settles, the lake behind sends a light to the far cabin.
     clearTimeout(pause);
     pause = setTimeout(() => {

@@ -6,7 +6,8 @@
 scene   the layered lake and the sunset hills from tools/paint.html (needs Chrome).
         PAINT='?only=hills,ridge' repaints just those layers.
 charms  the 3D portrait bakes, at twice the app's size (needs Node)
-shots   the four Play screenshots the page shows, cropped below the status bar
+shots   the five Play screenshots the pages show, cropped below the status bar,
+        and the app icon as apple-touch-icon.png
 share   the link preview cards, share.png and join/share.png, photographed from
         tools/share.html (needs Chrome; run it after scene)
 
@@ -67,11 +68,15 @@ if 'charms' in jobs:
             save(light, f'charm-{shape}', 76, width=288, alpha_quality=88)
 
 if 'shots' in jobs:
-    for i, name in ((2, 'letter'), (3, 'plan'), (4, 'reflect'), (8, 'hello')):
+    for i, name in ((1, 'today'), (2, 'letter'), (3, 'plan'), (4, 'reflect'), (8, 'hello')):
         shot = Image.open(app / 'assets' / 'store' / 'screenshots' / f'play-phone-{i:02d}-{name}.png').convert('RGB')
         # The capture's status bar belongs to a different phone than the reader's.
         shot = shot.crop((0, 84, shot.width, shot.height))
         save(shot, f'screen-{name}', 80, width=720)
+    # An iPhone asks for a PNG when a page is bookmarked or saved to the home screen.
+    icon = Image.open(app / 'assets' / 'icon.png').convert('RGB').resize((180, 180), Image.LANCZOS)
+    icon.save(site / 'apple-touch-icon.png', optimize=True)
+    print(f'apple-touch-icon.png  180x180  {(site / "apple-touch-icon.png").stat().st_size / 1024:.0f} KB')
 
 if 'share' in jobs:
     chrome = os.environ.get('CHROME', 'google-chrome')

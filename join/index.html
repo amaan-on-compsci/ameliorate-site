@@ -20,12 +20,16 @@
   <meta name="twitter:image" content="https://amaan-on-compsci.github.io/ameliorate-site/join/share.png">
   <meta name="twitter:image:alt" content="Who do you miss? Try Ameliorate on Android for two weeks.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
+    // Arriving through a page transition, the opening skips its entrance: the dissolve is the entrance.
+    addEventListener('pagereveal', function (event) { if (event.viewTransition) document.documentElement.classList.add('carried'); });
   </script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="preload" href="../fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../art/screen-today.webp" as="image" type="image/webp" media="(min-width: 1001px)">
   <script src="../site.js" defer></script>
   <script src="../scene.js" defer></script>
 </head>
@@ -50,12 +54,13 @@
     </div>
   </header>
   <main id="main">
-    <section class="asking" aria-labelledby="ask-title">
-      <div class="lake" data-live aria-hidden="true">
+    <section class="asking shown" aria-labelledby="ask-title">
+      <!-- The lake is decoration, apart from the phone standing in its meadow. -->
+      <div class="lake" data-live>
         <i class="sky"></i>
         <i class="plate stars"></i>
         <i class="twinkles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
-        <svg class="orb" viewBox="-40 -40 80 80">
+        <svg class="orb" viewBox="-40 -40 80 80" aria-hidden="true">
           <circle class="sun-disc" r="11"/>
           <path class="moon-disc" d="M3.68-10.37A11 11 0 1 1-10.36 3.68C0 9 10-1 3.67-10.4Z"/>
         </svg>
@@ -63,7 +68,10 @@
         <i class="plate island"><b class="lamp"></b></i>
         <i class="plate shore-r"></i>
         <i class="plate shore-l"><b class="lamp"></b></i>
-        <canvas class="motes"></canvas>
+        <canvas class="motes" aria-hidden="true"></canvas>
+        <figure class="held">
+          <div class="screen"><img src="../art/screen-today.webp" width="720" height="1224" loading="lazy" decoding="async" alt="Today in the app. One person, Maya, with a first line that reads “Hey Maya, you crossed my mind today. Just sending a little hello.” and buttons to reach out, log a check-in or pick another day."></div>
+        </figure>
         <i class="plate meadow"></i>
         <i class="touch dusk-switch"></i>
         <i class="touch send-light"></i>

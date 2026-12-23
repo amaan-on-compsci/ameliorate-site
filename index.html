@@ -20,10 +20,13 @@
   <meta name="twitter:image:alt" content="Ameliorate. Stay close to the people you love. Two lit cabins face each other across a lake at dawn.">
   <meta name="twitter:image" content="https://amaan-on-compsci.github.io/ameliorate-site/share.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/Fraunces_600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // A theme chosen earlier in this tab applies before the first paint.
     try { var scheme = sessionStorage.getItem('ameliorate-scheme'); if (scheme) document.documentElement.dataset.scheme = scheme; } catch (e) {}
+    // Arriving through a page transition, the opening skips its entrance: the dissolve is the entrance.
+    addEventListener('pagereveal', function (event) { if (event.viewTransition) document.documentElement.classList.add('carried'); });
   </script>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
@@ -387,8 +390,9 @@
         <h2 id="miss-title">Who do you <em>miss?</em></h2>
         <form class="grow" id="grow" hidden>
           <div class="charm bloom coral big" aria-hidden="true"><i></i><span></span></div>
-          <label for="grow-name">Type a name and see the flower they’d get in the app.</label>
-          <input id="grow-name" type="text" aria-describedby="grow-note" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="A name or a nickname">
+          <label for="grow-name">Type a name to see the flower they’d get in the app, and a way to start.</label>
+          <input id="grow-name" type="text" aria-describedby="grow-line grow-note" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="A name or a nickname">
+          <p class="first" id="grow-line" hidden><small>A way to start</small><q></q></p>
           <p class="small" id="grow-note">Nothing you type leaves this page.</p>
         </form>
         <div class="actions">
