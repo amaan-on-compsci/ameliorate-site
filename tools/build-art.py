@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Repaint the website's artwork into art/.
 
-  python3 tools/build-art.py [scene] [charms] [shots] [share]
+  python3 tools/build-art.py [scene] [glow] [charms] [shots] [share]
 
 scene   the layered lake and the sunset hills from tools/paint.html (needs Chrome).
         PAINT='?only=hills,ridge' repaints just those layers.
+glow    firefly.webp, the small glow the pines' fireflies are stamped from
 charms  the 3D portrait bakes, at twice the app's size (needs Node)
 shots   the five Play screenshots the pages show, cropped below the status bar,
         and the app icon as apple-touch-icon.png
@@ -14,7 +15,7 @@ share   the link preview cards, share.png and join/share.png, photographed from
 With no names it does everything. The app checkout is expected beside this
 one (../ameliorate) or at $AMELIORATE_APP. Needs Pillow with WebP.
 """
-import base64, functools, http.server, io, os, re, subprocess, sys, tempfile, threading
+import base64, functools, http.server, io, math, os, re, subprocess, sys, tempfile, threading
 from pathlib import Path
 from PIL import Image
 
@@ -22,7 +23,7 @@ site = Path(__file__).resolve().parent.parent
 app = Path(os.environ.get('AMELIORATE_APP', site.parent / 'ameliorate'))
 art = site / 'art'
 art.mkdir(exist_ok=True)
-jobs = sys.argv[1:] or ['scene', 'charms', 'shots', 'share']
+jobs = sys.argv[1:] or ['scene', 'glow', 'charms', 'shots', 'share']
 
 
 def save(image, name, quality=80, width=None, **more):
@@ -48,6 +49,32 @@ if 'scene' in jobs:
         save(image, name, 76 if soft else 82, alpha_quality=80 if soft else 92)
         # Phones draw the same scene at about half the size.
         save(image, name + '-s', 74, width=image.width // 2, alpha_quality=80)
+
+if 'glow' in jobs:
+    # A bright grain, then amber fading out by two thirds of the way to the corner. A
+    # picture, because the same glow as a four-stop CSS gradient made the browser build
+    # a new shader the first time one scrolled into view, and the page stalled for it.
+    size, stops = 32, ((0, (255, 233, 168, 1)), (0.08, (255, 233, 168, 1)), (0.2, (255, 180, 84, 0.44)), (0.68, (255, 180, 84, 0)))
+    reach = size / 2 * math.sqrt(2)
+
+    def colour(d):
+        for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
+            if d <= p1:
+                t = (d - p0) / (p1 - p0) if p1 > p0 else 0
+                return [a + (b - a) * t for a, b in zip(c0, c1)]
+        return list(stops[-1][1])
+
+    glow = Image.new('RGBA', (size, size))
+    for y in range(size):
+        for x in range(size):
+            # Sixteen samples a pixel keep the grain round.
+            samples = [colour(math.hypot(x + (i + 0.5) / 4 - size / 2, y + (j + 0.5) / 4 - size / 2) / reach)
+                       for i in range(4) for j in range(4)]
+            alpha = sum(s[3] for s in samples) / 16
+            rgb = [sum(s[k] * s[3] for s in samples) / (alpha * 16) if alpha else stops[-1][1][k] for k in range(3)]
+            glow.putpixel((x, y), (*map(round, rgb), round(alpha * 255)))
+    glow.save(art / 'firefly.webp', 'WEBP', lossless=True, method=6)
+    print(f'firefly.webp  {size}x{size}  {(art / "firefly.webp").stat().st_size} bytes')
 
 if 'charms' in jobs:
     with tempfile.TemporaryDirectory() as tmp:

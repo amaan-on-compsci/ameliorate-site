@@ -189,7 +189,7 @@ if (copyTest) {
     status.textContent = '';
     try {
       await navigator.clipboard.writeText(address);
-      status.textContent = 'Test page link copied.';
+      status.textContent = 'Link copied. Send it to them.';
     } catch {
       manual.value = address;
       manual.hidden = false;

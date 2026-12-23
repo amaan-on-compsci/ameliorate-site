@@ -109,7 +109,7 @@ function showToday(id) {
   $('context').querySelector('i').hidden = !person;
   $('memory').textContent = person?.note ?? (saved
     ? reached + ' reached, ' + saved + ' saved for another day.'
-    : 'You reached everyone this week.');
+    : 'You reached everyone this week. In the app, these are your own people.');
   $('start-label').hidden = $('opener').hidden = reach.hidden = later.hidden = !person;
   if (person) $('opener').textContent = edits.get(id + ' specific') ?? person.drafts.specific;
   log.querySelector('span').textContent = person ? 'Log check-in' : 'Start over';

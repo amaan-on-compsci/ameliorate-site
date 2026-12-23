@@ -626,16 +626,17 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
     radial-gradient(ellipse 20% 11% at 71% 28%, var(--bg), #0000 70%);
   opacity: var(--day, .85) var(--night, .5);
 }
-/* After dark a few fireflies wander between the trunks. */
+/* After dark a few fireflies wander between the trunks. Each is a small picture of a
+   glow, because the same glow as a four-stop gradient cost the first one to scroll
+   into view a quarter of a second. */
 .pines b {
   display: var(--day, none) var(--night, block);
   position: absolute;
   left: var(--x);
   top: var(--y);
   width: 16px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(#ffe9a8 0 8%, #ffb45470 20%, #ffb45400 68%);
+  height: 16px;
+  background: url(art/firefly.webp) 0 0 / 100% 100%;
 }
 .pines b:nth-of-type(1) { --x: 5%; --y: 47% }
 .pines b:nth-of-type(2) { --x: 13%; --y: 66% }
@@ -849,6 +850,11 @@ textarea:focus-visible,.demo input[type=text]:focus-visible,.grow input:focus-vi
 .lookout .yours { padding-bottom: clamp(4.5rem, 8vw, 7rem) }
 .lookout .pines { bottom: -4% }
 .lookout .pines::after { content: none }
+/* The pines are painted fading into mist from half-way down. Here a lake is behind
+   them, not mist, and it showed through. Three coats of the same picture make the
+   trunks solid and still leave the feet soft. */
+.lookout .pines i { background-image: url(art/dusk-pines-far.webp), url(art/dusk-pines-far.webp), url(art/dusk-pines-far.webp) }
+.lookout .pines .near { background-image: url(art/dusk-pines-near.webp), url(art/dusk-pines-near.webp), url(art/dusk-pines-near.webp) }
 
 .test { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; align-items: start; padding-bottom: clamp(2rem, 4vw, 3.5rem) }
 .note h2 em { display: inline-block }
@@ -1168,6 +1174,8 @@ li::marker { color: var(--pink) }
   .pines { bottom: -14% }
   .pines i { background-image: var(--day, url(art/dawn-pines-far-s.webp)) var(--night, url(art/dusk-pines-far-s.webp)) }
   .pines .near { background-image: var(--day, url(art/dawn-pines-near-s.webp)) var(--night, url(art/dusk-pines-near-s.webp)) }
+  .lookout .pines i { background-image: url(art/dusk-pines-far-s.webp), url(art/dusk-pines-far-s.webp), url(art/dusk-pines-far-s.webp) }
+  .lookout .pines .near { background-image: url(art/dusk-pines-near-s.webp), url(art/dusk-pines-near-s.webp), url(art/dusk-pines-near-s.webp) }
   .shore { background-image: url(art/dusk-ridge-s.webp) }
 }
 @media (max-width: 380px) {
