@@ -159,7 +159,7 @@ img { max-width: 100%; height: auto }
 }
 .nav .wrap,.foot,.demo-head { justify-content: space-between }
 .foot,.foot nav { flex-wrap: wrap; row-gap: .5rem }
-.nav { position: relative; z-index: 20; height: var(--nav-h); display: grid; align-items: center }
+.nav { container: header / inline-size; position: relative; z-index: 20; height: var(--nav-h); display: grid; align-items: center }
 .js .nav { position: sticky; top: 0 }
 .nav::before {
   content: "";
@@ -1037,7 +1037,8 @@ li::marker { color: var(--pink) }
 }
 .doc h1,.asking h1 { font-size: clamp(2.9rem, 5.5vw, 4.5rem); margin-bottom: 1.5rem }
 /* The invitation is asked from the near shore. */
-.asking { --u: max(calc(100vw / 760), 1.15px); display: grid; font-size: 1.06rem; line-height: 1.75 }
+/* The two sides differ in height. Without this, choosing one scrolls the chooser out of sight. */
+.asking { overflow-anchor: none; --u: max(calc(100vw / 760), 1.15px); display: grid; font-size: 1.06rem; line-height: 1.75 }
 .asking > * { grid-area: 1 / 1 }
 .asking > .lake { --u: inherit; --hz: calc(100% - 132 * var(--u)); --sx: 69.8%; --ix: 65% }
 .asking > .wrap { position: relative; padding-block: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) calc(206 * var(--u)) }
@@ -1320,6 +1321,11 @@ li::marker { color: var(--pink) }
   .quiet { margin-top: .2rem }
   .demo { --inset: .85rem }
   .asking .btn,.invite .btn,.parting .btn { font-size: .94rem }
+}
+/* A phone with the page enlarged. Privacy is still in the footer, and once the page moves the name folds into its icon to leave room for the join button. */
+@container header (width < 19rem) {
+  .nav nav a:not(.btn) { display: none }
+  .scrolled .nav .brand { font-size: 0; gap: 0 }
 }
 @container page (width < 17rem) {
   .asking h1,.doc h1,.intro h1 { font-size: 2.1rem }
