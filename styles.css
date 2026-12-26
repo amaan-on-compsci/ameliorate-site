@@ -125,6 +125,34 @@ h1 { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.015; letter-spacing: -.
 h2 { font-size: clamp(2.4rem, 4.3vw, 4rem) }
 h3 { font-size: 1.65rem }
 em { color: var(--pink); font-weight: 400 }
+/* Keep the opening in italics. The other landscape headings use the surrounding ink. */
+.home :is(#why-title, #inside-title, #features-title, #private-title, #miss-title) em {
+  color: inherit;
+  font: inherit;
+}
+@media screen and (forced-colors: none) {
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) and (color: color-mix(in srgb, red, red)) {
+    .home #hero-title em, .home #why-title em, .home #miss-title {
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .home #hero-title em {
+      background-image: linear-gradient(96deg, var(--text), var(--pink) 52%);
+      padding: .1em .12em .25em .25em;
+      margin: -.1em -.12em -.25em -.25em;
+    }
+    .home #why-title em {
+      background-image: linear-gradient(168deg, var(--text) 12%, var(--muted) 82%);
+      padding-bottom: .2em;
+      margin-bottom: -.2em;
+    }
+    .home #miss-title {
+      background-image: radial-gradient(ellipse 78% 230% at 66% 190%, #ffc48a, color-mix(in srgb, #ffc48a 62%, var(--text)) 40%, var(--text) 92%);
+      padding-bottom: .12em;
+    }
+  }
+}
 p,li { color: var(--secondary); text-wrap: pretty }
 strong { color: var(--text); font-weight: 600 }
 a { color: var(--pink); font-weight: 600; text-underline-offset: .25em; text-decoration-thickness: 1px }
